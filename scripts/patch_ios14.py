@@ -79,6 +79,8 @@ for d in dirs:
         s = unwrap(s, ".textInputAutocapitalization(", mode="drop")
         s = re.sub(r"\.navigationBarDrawer\(displayMode:\s*\.\w+\)", "", s)
         s = re.sub(r"(\.searchable\(text:\s*\$\w+),\s*placement:\s*[^,]+,\s*prompt:", r"\1, prompt:", s)
+        s = re.sub(r"(\.searchable\(text:\s*\$\w+),\s*placement:\s*,\s*prompt:", r"\1, prompt:", s)
+        s = re.sub(r",\s*placement:\s*,\s*", ", ", s)
         s = s.replace(".overlay(alignment:", ".compatOverlay(alignment:")
         s = re.sub(r"\.overlay\s*\{\n", ".compatOverlay {\n", s)
         s = re.sub(r"\.overlay \{\n", ".compatOverlay {\n", s)
