@@ -81,7 +81,7 @@ extension View {
 
 // MARK: - swipeActions (iOS 15+) — degrade to no swipe actions
 extension View {
-    public func swipeActions<V: View>(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, @ViewBuilder actions: () -> V) -> some View { self }
+    public func compatSwipeActions<V: View>(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, @ViewBuilder actions: () -> V) -> some View { self }
 }
 
 // MARK: - Text.monospaced() / monospacedDigit() (iOS 15+) — visual no-op
@@ -111,7 +111,7 @@ public enum CompatDateFormatStyle { case numeric, abbreviated, long, complete }
 public enum CompatTimeFormatStyle { case omitted, shortened, short, standard, medium, complete }
 
 extension Date {
-    public func formatted(date: CompatDateFormatStyle, time: CompatTimeFormatStyle) -> String {
+    public func compatFormatted(date: CompatDateFormatStyle, time: CompatTimeFormatStyle) -> String {
         let formatter = DateFormatter()
         switch date {
         case .numeric: formatter.dateStyle = .short
@@ -157,7 +157,7 @@ extension View {
 
 // MARK: - refreshable / interactiveDismissDisabled (iOS 15+)
 extension View {
-    public func refreshable(action: @escaping () async -> Void) -> some View { self }
+    public func compatRefreshable(action: @escaping () async -> Void) -> some View { self }
     public func compatInteractiveDismissDisabled(_ disabled: Bool = true) -> some View { self }
 }
 
@@ -198,10 +198,10 @@ public enum PresentationDetent: Hashable {
 }
 
 extension View {
-    public func presentationDetents(_ detents: Set<PresentationDetent>) -> some View { self }
-    public func presentationDetents(_ detents: Set<PresentationDetent>, selection: Binding<PresentationDetent>) -> some View { self }
+    public func compatPresentationDetents(_ detents: Set<PresentationDetent>) -> some View { self }
+    public func compatPresentationDetents(_ detents: Set<PresentationDetent>, selection: Binding<PresentationDetent>) -> some View { self }
     public func presentationDragIndicator(_ visibility: CompatVisibility) -> some View { self }
-    public func presentationBackground<S: ShapeStyle>(_ style: S) -> some View { self }
+    public func compatPresentationBackground<S: ShapeStyle>(_ style: S) -> some View { self }
     public func presentationCornerRadius(_ radius: CGFloat?) -> some View { self }
 }
 
@@ -365,7 +365,7 @@ public func presentShare(_ text: String) {
 }
 
 // MARK: - NavigationPath / NavigationStack (iOS 16+) — functional NavigationView backport
-public struct NavigationPath {
+public struct NavigationPath: Equatable, Hashable {
     var elements: [AnyHashable] = []
     public init() {}
     public init<S: Sequence>(_ seq: S) where S.Element: Hashable { elements = seq.map { AnyHashable($0) } }
@@ -470,7 +470,7 @@ public struct NavigationLinkCompat<Value: Hashable, Label: View>: View {
 }
 
 extension View {
-    public func navigationDestination<D: Hashable>(for data: D.Type, destination: @escaping (D) -> some View) -> some View {
+    public func compatNavigationDestination<D: Hashable>(for data: D.Type, destination: @escaping (D) -> some View) -> some View {
         self.onAppear {
             CompatNavRegistry.shared.destinations[ObjectIdentifier(D.self)] = { any in
                 AnyView(destination(any.base as! D))
@@ -478,7 +478,7 @@ extension View {
         }
     }
 
-    public func navigationDestination<D: View>(isPresented: Binding<Bool>, @ViewBuilder destination: () -> D) -> some View {
+    public func compatNavigationDestination<D: View>(isPresented: Binding<Bool>, @ViewBuilder destination: () -> D) -> some View {
         self.background(
             NavigationLink(isActive: isPresented, destination: destination, label: { EmptyView() })
                 .opacity(0)
@@ -486,7 +486,7 @@ extension View {
         )
     }
 
-    public func navigationDestination<V: Hashable, D: View>(item: Binding<V?>, @ViewBuilder destination: @escaping (V) -> D) -> some View {
+    public func compatNavigationDestination<V: Hashable, D: View>(item: Binding<V?>, @ViewBuilder destination: @escaping (V) -> D) -> some View {
         self.background(
             NavigationLink(
                 isActive: Binding(
