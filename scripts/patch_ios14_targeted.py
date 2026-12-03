@@ -175,3 +175,30 @@ if mdf.exists():
     s = s.replace("Text(updated, format: Date.FormatStyle(date: .abbreviated, time: .shortened))",
                   "Text(Self.expiryFormatter.string(from: updated))")
     mdf.write_text(s, encoding="utf-8", newline="\n")
+
+
+# --- swift-version-specific fixes surfaced by the iOS14 target ---
+replace_in("apple/ClashClient/Extension/Module/ModuleRewriteProgram.swift", [
+    ("""    private struct JQBuild {
+        private var byFile: [String: ModuleJQ.Program] = [:]""",
+     """    private struct JQBuild {
+        init(room: ModuleProgramRoom) { self.room = room }
+
+        private var byFile: [String: ModuleJQ.Program] = [:]"""),
+])
+
+replace_in("apple/ClashClientUI/Sources/ClashClientUI/Features/Tunnel/ClashTunnelRouteShaping.swift", [
+    ("""    private static func samePrefix(_ a: [UInt8], _ b: [UInt8], _ length: Int) -> Bool {
+        a.count == b.count && (0..<min(length, a.count * 8)).allSatisfy { (a[$0 / 8] ^ b[$0 / 8]) & UInt8(0x80 >> ($0 % 8)) == 0 }
+    }""",
+     """    private static func samePrefix(_ a: [UInt8], _ b: [UInt8], _ length: Int) -> Bool {
+        guard a.count == b.count else { return false }
+        let bitCount = min(length, a.count * 8)
+        for i in 0..<bitCount {
+            let differingBits = a[i / 8] ^ b[i / 8]
+            let mask = UInt8(0x80 >> (i % 8))
+            if differingBits & mask != 0 { return false }
+        }
+        return true
+    }"""),
+])
