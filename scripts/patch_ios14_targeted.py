@@ -202,3 +202,9 @@ replace_in("apple/ClashClientUI/Sources/ClashClientUI/Features/Tunnel/ClashTunne
         return true
     }"""),
 ])
+
+
+replace_in("apple/ClashClientUI/Sources/ClashClientUI/Components/ClashSelectionMark.swift", [
+    (".foregroundColor(tint.map(AnyShapeStyle.init) ?? Color.tint)",
+     ".foregroundColor(tint ?? Color.tint)"),
+])
