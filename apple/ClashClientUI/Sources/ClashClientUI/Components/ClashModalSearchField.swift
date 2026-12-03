@@ -15,7 +15,7 @@ public struct ClashModalSearchField: View {
 #if os(macOS)
         HStack(spacing: 4) {
             Image(systemName: ClashSymbol.magnifyingglass.rawValue)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .font(.callout)
             TextField(
                 "",

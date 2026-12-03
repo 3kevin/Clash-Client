@@ -2990,7 +2990,7 @@ final class VPNController: ObservableObject {
         }
         let place = checkpoint.rawValue
         ClashLogStore.shared.append({ "vpn start dropped  at=\(place) reason=\(why)" }(), stream: .app, level: .warning)
-        if stale == .background {
+        if stale == .compatBackground {
             lastError = String(localized: "The connection was canceled after a long time in the background. Connect again.")
         }
         return stale

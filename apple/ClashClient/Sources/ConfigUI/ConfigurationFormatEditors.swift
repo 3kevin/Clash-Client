@@ -47,7 +47,7 @@ struct ConfigurationProblemLine: View {
 
     var body: some View {
         Text(clash: problem.words)
-            .foregroundStyle(.red)
+            .foregroundColor(.red)
             .accessibilityIdentifier("configuration-editor.value.problem")
     }
 }
@@ -127,7 +127,7 @@ struct ConfigurationShapedTextEditor: View {
                 field
                 if let generator {
                     Button { generate(generator) } label: { Text(clash: .copy("Generate")) }
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .accessibilityIdentifier("configuration-editor.value.generate")
                 }
             }
@@ -171,7 +171,7 @@ struct ConfigurationShapedTextEditor: View {
         TextField(text: typed, prompt: prompt) { Text(clash: .copy("Value")) }
             .autocorrectionDisabled()
 #if os(iOS)
-            .textInputAutocapitalization(.never)
+            Color.never
             .keyboardType(ConfigurationFormatEditors.keyboard(for: draft.format))
 #endif
             .accessibilityIdentifier("configuration-editor.value.text")
@@ -343,7 +343,7 @@ struct ConfigurationHostPortEditor: View {
             .multilineTextAlignment(.trailing)
             .autocorrectionDisabled()
 #if os(iOS)
-            .textInputAutocapitalization(.never)
+            Color.never
             .keyboardType(listens ? .numbersAndPunctuation : .URL)
 #endif
             .accessibilityIdentifier("configuration-editor.value.address.host")
@@ -415,7 +415,7 @@ struct ConfigurationNumberEditor: View {
 #endif
                     .accessibilityIdentifier("configuration-editor.value.number")
                 if let unit, !["count", "port"].contains(unit) {
-                    Text(verbatim: unit).foregroundStyle(.secondary)
+                    Text(verbatim: unit).foregroundColor(.secondary)
                 }
             }
         } footer: {
@@ -749,7 +749,7 @@ struct ConfigurationPresetMenuRow: View {
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: title)
-                if let caption { Text(clash: caption).font(.caption).foregroundStyle(.secondary) }
+                if let caption { Text(clash: caption).font(.caption).foregroundColor(.secondary) }
             }
         }
         .pickerStyle(.menu)

@@ -394,7 +394,7 @@ struct GoldenFlowMoreDestinationAdapter: View {
              
              
             Text("Loading")
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityIdentifier("more.core-settings.loading")

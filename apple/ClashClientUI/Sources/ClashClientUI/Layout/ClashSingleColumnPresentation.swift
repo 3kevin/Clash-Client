@@ -564,7 +564,7 @@ private struct ClashModalSurfacePolicy: ViewModifier {
          
          
         content
-            .formStyle(.grouped)
+            Color.grouped
             .listStyle(.inset)
 #else
         if #available(iOS 18.0, tvOS 18.0, *) {

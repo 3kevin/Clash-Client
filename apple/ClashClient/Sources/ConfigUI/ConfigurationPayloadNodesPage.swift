@@ -63,7 +63,7 @@ struct ConfigurationPayloadNodesPage: View {
             Section {
                 if rows.isEmpty {
                      
-                    Text(clash: .copy("No nodes in this set yet.")).foregroundStyle(.secondary)
+                    Text(clash: .copy("No nodes in this set yet.")).foregroundColor(.secondary)
                     Button { addingType = "ss" } label: {
                         Label { Text(clash: .copy("Add Node")) } icon: { Image(systemName: ClashSymbol.plus.name) }
                     }
@@ -78,7 +78,7 @@ struct ConfigurationPayloadNodesPage: View {
                             Text(verbatim: row.name).lineLimit(1)
                             Spacer()
                             Text(verbatim: Self.protocolName(row.type, in: types))
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .accessibilityIdentifier("configuration-editor.original-providers.payload.node")
@@ -137,7 +137,7 @@ struct ConfigurationPayloadNodesPage: View {
                 dialerCandidates: { ConfigurationOriginalNodePage.candidates(excluding: row.name, in: session) }
             )
         } else {
-            List { Text(clash: .copy("This node no longer exists.")).foregroundStyle(.secondary) }
+            List { Text(clash: .copy("This node no longer exists.")).foregroundColor(.secondary) }
         }
     }
 

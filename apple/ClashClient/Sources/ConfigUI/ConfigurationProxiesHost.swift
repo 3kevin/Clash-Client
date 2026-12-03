@@ -325,7 +325,7 @@ struct ProxiesAddNodesSheet: View {
         ClashFeatureNavigationContainer {
             List {
                 if let failure {
-                    Section { Text(verbatim: failure).foregroundStyle(.red) }
+                    Section { Text(verbatim: failure).foregroundColor(.red) }
                         .accessibilityIdentifier("proxies.add.failure")
                 }
                 ProfileQuickAddCard(

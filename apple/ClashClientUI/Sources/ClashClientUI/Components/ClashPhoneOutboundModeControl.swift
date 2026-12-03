@@ -110,7 +110,7 @@ private struct ClashPhoneOutboundModeControl<Icon: View>: View {
             }
         }
         .padding(Shared.inset)
-        .background {
+        .compatBackground {
             ClashPhoneModeSelection(shape: selection)
                 .matchedGeometryEffect(id: lensAt, in: segments, isSource: false)
         }
@@ -229,7 +229,7 @@ private struct ClashPhoneModeSelection: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .clashPrimaryActionButtonStyle()
-        .buttonBorderShape(.capsule)
+        Color.capsule
         .clipShape(shape)
         .overlay(
             shape.strokeBorder(

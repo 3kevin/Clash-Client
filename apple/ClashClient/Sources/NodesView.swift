@@ -53,10 +53,10 @@ struct NodesView: View {
             presenting: testAllDecision
         ) { decision in
             if decision.action == .confirm {
-                Button("Test All", role: .destructive) { Task { await nodes.testAll() } }
-                Button("Cancel", role: .cancel) {}
+                Button("Test All") { Task { await nodes.testAll() } }
+                Button("Cancel") {}
             } else {
-                Button("OK", role: .cancel) {}
+                Button("OK") {}
             }
         } message: { decision in
             Text(clash: .copy(decision.message))
@@ -254,7 +254,7 @@ struct NodesContent: View {
 
                         Text(groupFooter(group))
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.horizontal, ClashTheme.Spacing.standard)
@@ -296,7 +296,7 @@ struct NodesContent: View {
                 Text(group.name)
             }
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(CompatBorderedButtonStyle())
         .controlSize(.small)
         .accessibilityValue(selected ? "Selected" : "")
         .accessibilityIdentifier("nodes.tab.\(group.name)")
@@ -327,7 +327,7 @@ private struct NodeDisplaySettingsView: View {
     var body: some View {
         ClashFeatureNavigationContainer {
             Form {
-                Section("Browse") {
+                Section(header: Text("Browse")) {
                     Picker("Browse", selection: $presentation.browseStyle) {
                         ForEach(NodeBrowseStyle.allCases) { Text($0.title).tag($0) }
                     }
@@ -335,7 +335,7 @@ private struct NodeDisplaySettingsView: View {
                     .accessibilityIdentifier("nodes.settings.browse")
                 }
 
-                Section("Layout") {
+                Section(header: Text("Layout")) {
                     Picker("Density", selection: $presentation.density) {
                         ForEach(NodeDensity.allCases) { Text($0.title).tag($0) }
                     }
@@ -350,7 +350,7 @@ private struct NodeDisplaySettingsView: View {
                     .accessibilityIdentifier("nodes.settings.icons")
                 }
 
-                Section("Order") {
+                Section(header: Text("Order")) {
                     Picker("Sort", selection: $sort) {
                         ForEach(ProxySort.allCases) { Text($0.title).tag($0) }
                     }
@@ -383,7 +383,7 @@ private struct NodeGroupHeader: View {
                 Text(group.name).font(.headline)
                 Text(ProxyTypePresentation.title(for: group.type))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer(minLength: ClashTheme.Spacing.compact)
             Button(action: test) {
@@ -393,7 +393,7 @@ private struct NodeGroupHeader: View {
                     Image(systemName: ClashSymbol.boltHorizontalCircle.name)
                 }
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .disabled(isTesting)
             .accessibilityLabel("Test \(group.name) group")
         }
@@ -415,7 +415,7 @@ private struct NodeGroupHeader: View {
             ProxyGroupIconView(address: group.iconURL, size: 34, connected: connected) {
                 Image(systemName: ProxyTypePresentation.symbol(for: group.type).name)
                     .font(.title3)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .frame(width: 34, height: 34)
                     .accessibilityHidden(true)
             }
@@ -441,12 +441,12 @@ private struct NodeListRow: View {
                     memberIcon
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                         Text(member)
-                            .foregroundStyle(.primary)
+                            .foregroundColor(.primary)
                             .lineLimit(presentation.cardSize == .minimal ? 1 : 2)
                         if presentation.cardSize == .expanded {
                             Text(ProxyTypePresentation.title(for: type))
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     Spacer(minLength: ClashTheme.Spacing.compact)
@@ -475,7 +475,7 @@ private struct NodeListRow: View {
     private var memberIcon: some View {
         if presentation.iconStyle != .none {
             Image(systemName: ProxyTypePresentation.symbol(for: type).name)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(width: 20)
                 .accessibilityHidden(true)
         }
@@ -488,11 +488,11 @@ private struct NodeListRow: View {
             } else {
                 Text(delayLabel)
                     .font(.system(.body, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize()
             }
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .disabled(isTesting)
         .accessibilityLabel("Test latency for \(member), \(delayLabel)")
         .accessibilityValue(delayLabel)
@@ -524,7 +524,7 @@ private struct NodeCard: View {
                             memberIcon
                             Text(member)
                                 .font(.body.weight(member == group.now ? .semibold : .regular))
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                                 .lineLimit(presentation.cardSize == .minimal ? 1 : 2)
                                 .multilineTextAlignment(.leading)
                             Spacer(minLength: 0)
@@ -533,7 +533,7 @@ private struct NodeCard: View {
                         if presentation.cardSize == .expanded {
                             Text(ProxyTypePresentation.title(for: type))
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .contentShape(Rectangle())
@@ -554,10 +554,10 @@ private struct NodeCard: View {
                     } else {
                         Label(delayLabel, systemImage: ClashSymbol.boltHorizontalCircle.name)
                             .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .disabled(isTesting)
                 .accessibilityLabel("Test latency for \(member), \(delayLabel)")
                 .accessibilityValue(delayLabel)
@@ -570,7 +570,7 @@ private struct NodeCard: View {
     private var memberIcon: some View {
         if presentation.iconStyle != .none {
             Image(systemName: ProxyTypePresentation.symbol(for: type).name)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(width: 20)
                 .accessibilityHidden(true)
         }

@@ -52,14 +52,14 @@ public struct ClashDialogActionBar: View {
     public var body: some View {
         HStack(spacing: ClashTheme.Spacing.row) {
             if let resetTitle, let onReset {
-                Button(role: .destructive, action: onReset) {
+                Button(action: onReset) {
                     Text(ClashCopy.key(resetTitle))
                 }
                 .disabled(resetDisabled)
                 .accessibilityIdentifier("clash.dialog.reset")
             }
             Spacer(minLength: 0)
-            Button(role: .cancel, action: onCancel) {
+            Button(action: onCancel) {
                 Text(ClashCopy.key(cancelTitle))
             }
             .accessibilityIdentifier("clash.dialog.cancel")
@@ -88,9 +88,9 @@ private struct ClashDialogActionBarSurface: ViewModifier {
             .padding(.horizontal, ClashTheme.Spacing.standard)
             .padding(.vertical, ClashTheme.Spacing.row)
             .frame(maxWidth: .infinity)
-            .background(alignment: .top) {
+            .compatBackground(alignment: .top) {
                 ZStack(alignment: .top) {
-                    Rectangle().fill(.bar)
+                    Rectangle().fill(Color(UIColor.systemBackground))
                     Divider()
                 }
                 .ignoresSafeArea(edges: .bottom)

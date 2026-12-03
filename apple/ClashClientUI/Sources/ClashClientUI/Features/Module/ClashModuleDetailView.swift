@@ -180,7 +180,7 @@ public struct ClashModuleDetailView: View {
      
     private func deleteButton(_ snapshot: ClashModuleDetailSnapshot, title: ClashDisplayText,
                               destructive: Bool = true) -> some View {
-        Button(role: destructive ? .destructive : nil) {
+        Button {
             confirmsDelete = true
         } label: {
             Text(clash: title)
@@ -224,7 +224,7 @@ public struct ClashModuleDetailView: View {
      
     private func headerNoteText(_ note: ClashDisplayText) -> some View {
         Text(clash: note)
-            .foregroundStyle(Color.primary)
+            .foregroundColor(Color.primary)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -252,10 +252,7 @@ public struct ClashModuleDetailView: View {
         if let ownName = snapshot.ownName {
             HStack(spacing: ClashTheme.Spacing.standard) {
                 Text("Name")
-                TextField(text: nameText(snapshot, ownName: ownName),
-                          prompt: Text(verbatim: ownName)) {
-                    Text("Name")
-                }
+                TextField(ownName, text: nameText(snapshot, ownName: ownName))
                 .focused($typingName)
                 .clashSpacedValueAlignment(typing: typingName)
                 .submitLabel(.done)
@@ -292,7 +289,7 @@ public struct ClashModuleDetailView: View {
             }
             if let updated = snapshot.updatedAt {
                 valueRow(Self.timeTitle(snapshot)) {
-                    Text(updated, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
+                    Text(Self.expiryFormatter.string(from: updated))
                 }
             }
             Text(verbatim: countsText(snapshot))
@@ -307,14 +304,14 @@ public struct ClashModuleDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     } icon: {
                         Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                            .foregroundStyle(Color.red)
+                            .foregroundColor(Color.red)
                     }
                     .font(.subheadline)
                 } else {
                      
                     Text(clash: failure)
                         .font(.subheadline)
-                        .foregroundStyle(.red)
+                        .foregroundColor(.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -400,8 +397,8 @@ public struct ClashModuleDetailView: View {
                 } label: {
                     Text(clash: item.actionTitle ?? "Run Again")
                 }
-                .buttonStyle(.borderless)
-                .foregroundStyle(.tint)
+                .buttonStyle(CompatBorderlessButtonStyle())
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("modules.detail.item.action.\(item.id)")
             }
         }
@@ -538,7 +535,7 @@ public struct ClashModuleDetailView: View {
     private func authorText(_ written: String) -> some View {
         Group {
             if let authors = Self.authors(written) {
-                Text(Self.linked(authors))
+                Text(verbatim: Self.linked(authors))
             } else {
                 Text(verbatim: written)
             }
@@ -555,15 +552,15 @@ public struct ClashModuleDetailView: View {
 #endif
     }
 
-    nonisolated static func linked(_ authors: [Author]) -> AttributedString {
-        var text = AttributedString()
-        for (index, author) in authors.enumerated() {
-            if index > 0 { text += AttributedString(", ") }
-            var name = AttributedString(author.name)
-            name.link = author.link
-            text += name
-        }
-        return text
+    nonisolated static let expiryFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .short
+        return formatter
+    }()
+
+    nonisolated static func linked(_ authors: [Author]) -> String {
+        return authors.map { $0.name }.joined(separator: ", ")
     }
 
      
@@ -595,7 +592,7 @@ public struct ClashModuleDetailView: View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
             Text(clash: title)
             Spacer(minLength: ClashTheme.Spacing.row)
-            value.foregroundStyle(.secondary)
+            value.foregroundColor(.secondary)
         }
     }
 }
@@ -786,7 +783,7 @@ extension ClashModuleDetailView {
                     Text(verbatim: summary)
                         .font(.callout)
                         .lineSpacing(3)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -832,13 +829,13 @@ extension ClashModuleDetailView {
             macFact("Source") {
                  
                 Text(unhyphenated: link)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         case .updated(let updated):
             macFact("Updated") {
                 if let updated {
-                    Text(updated, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
-                        .foregroundStyle(.secondary)
+                    Text(Self.expiryFormatter.string(from: updated))
+                        .foregroundColor(.secondary)
                 }
                  
                 Button {
@@ -854,7 +851,7 @@ extension ClashModuleDetailView {
         case .local:
             macFact("Source") {
                 Text("Local")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                  
                 Button {
                     perform(.editModule(id: snapshot.id))
@@ -868,7 +865,7 @@ extension ClashModuleDetailView {
         case .saved(let saved):
             macFact("Saved") {
                 Text(saved, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         case .failure(let failure, let sentence):
              
@@ -876,15 +873,15 @@ extension ClashModuleDetailView {
              
             HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                    .foregroundStyle(Color.red)
+                    .foregroundColor(Color.red)
                 Text(clash: failure)
-                    .foregroundStyle(sentence ? Color.primary : Color.red)
+                    .foregroundColor(sentence ? Color.primary : Color.red)
                     .fixedSize(horizontal: false, vertical: true)
             }
         case .date(let date):
             macFact("Version Date") {
                 Text(verbatim: date)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         case .homepage(let homepage):
             macFact("Homepage") {
@@ -896,13 +893,13 @@ extension ClashModuleDetailView {
                     .accessibilityIdentifier("modules.detail.homepage")
                 } else {
                     Text(unhyphenated: homepage)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
         case .entries:
             macFact("Entries") {
                 Text(verbatim: countsText(snapshot))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
     }
@@ -953,7 +950,7 @@ extension ClashModuleDetailView {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text(verbatim: ClashCopy.count(section.items.count, locale: locale))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
     }
 
@@ -1001,8 +998,8 @@ extension ClashModuleDetailView {
                 } label: {
                     Text(clash: item.actionTitle ?? "Run Again")
                 }
-                .buttonStyle(.borderless)
-                .foregroundStyle(.tint)
+                .buttonStyle(CompatBorderlessButtonStyle())
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("modules.detail.item.action.\(item.id)")
             }
             if item.script != nil {
@@ -1013,8 +1010,8 @@ extension ClashModuleDetailView {
                 } label: {
                     Text(clash: "Show Script…")
                 }
-                .buttonStyle(.borderless)
-                .foregroundStyle(.tint)
+                .buttonStyle(CompatBorderlessButtonStyle())
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("modules.detail.item.showScript.\(item.id)")
             }
             if let id = item.runNow {
@@ -1026,8 +1023,8 @@ extension ClashModuleDetailView {
                 } label: {
                     Text(clash: "Run Now")
                 }
-                .buttonStyle(.borderless)
-                .foregroundStyle(.tint)
+                .buttonStyle(CompatBorderlessButtonStyle())
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("modules.detail.item.runNow.\(id)")
             }
         }
@@ -1140,7 +1137,7 @@ struct ClashModuleMacSettingsGroup: View {
              
             HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                    .foregroundStyle(Color.red)
+                    .foregroundColor(Color.red)
                 Text(clash: refusal)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -1151,7 +1148,7 @@ struct ClashModuleMacSettingsGroup: View {
              
             Text(verbatim: note)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, ClashTheme.Spacing.compact)
@@ -1175,13 +1172,13 @@ struct ClashModuleMacSettingsGroup: View {
                 isPresented: $confirmsReset,
                 titleVisibility: .visible
             ) {
-                Button(role: .destructive) {
+                Button {
                     perform(.resetArguments(module: moduleID))
                 } label: {
                     Text("Reset")
                 }
                 .accessibilityIdentifier("modules.detail.settings.reset.confirm")
-                Button(role: .cancel) {} label: {
+                Button {} label: {
                     Text("Cancel")
                 }
             }
@@ -1214,13 +1211,13 @@ struct ClashModuleMacSettingRow: View {
                 if let note = setting.note {
                     Text(verbatim: note)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let line = setting.defaultLine {
                     Text(clash: line)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1346,9 +1343,7 @@ extension Text {
      
      
     init(unhyphenated value: String) {
-        var text = AttributedString(value)
-        text.languageIdentifier = "zxx"
-        self.init(text)
+        self.init(verbatim: value)
     }
 }
 

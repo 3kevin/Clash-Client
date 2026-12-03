@@ -81,7 +81,7 @@ struct ClashModuleInformationSection: View {
                         Link(destination: url) {
                             HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
                                 Text("Homepage")
-                                    .foregroundStyle(Color.primary)
+                                    .foregroundColor(Color.primary)
                                 Spacer(minLength: ClashTheme.Spacing.row)
                                 Text(unhyphenated: homepage)
                                     .multilineTextAlignment(.trailing)
@@ -141,7 +141,7 @@ struct ClashModuleSettingsSection: View {
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                        .foregroundStyle(Color.red)
+                        .foregroundColor(Color.red)
                 }
                 .font(.subheadline)
                 .accessibilityIdentifier("modules.detail.settings.refusal")
@@ -152,12 +152,12 @@ struct ClashModuleSettingsSection: View {
              
             if let note = settings.note {
                 Text(verbatim: note)
-                    .foregroundStyle(Color.primary)
+                    .foregroundColor(Color.primary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         Section {
-            Button(role: .destructive) {
+            Button {
                 confirmsReset = true
             } label: {
                 Text("Reset")
@@ -171,13 +171,13 @@ struct ClashModuleSettingsSection: View {
                 isPresented: $confirmsReset,
                 titleVisibility: .visible
             ) {
-                Button(role: .destructive) {
+                Button {
                     perform(.resetArguments(module: moduleID))
                 } label: {
                     Text("Reset")
                 }
                 .accessibilityIdentifier("modules.detail.settings.reset.confirm")
-                Button(role: .cancel) {} label: {
+                Button {} label: {
                     Text("Cancel")
                 }
             }
@@ -296,7 +296,7 @@ private struct ClashModuleFieldStyle: ViewModifier {
     func body(content: Content) -> some View {
 #if os(iOS)
         content
-            .textInputAutocapitalization(.never)
+            Color.never
             .disableAutocorrection(true)
 #else
         content
@@ -322,7 +322,7 @@ private struct ClashModuleValueRow<Value: View>: View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
             Text(clash: title)
             Spacer(minLength: ClashTheme.Spacing.row)
-            value().foregroundStyle(.secondary)
+            value().foregroundColor(.secondary)
         }
     }
 }

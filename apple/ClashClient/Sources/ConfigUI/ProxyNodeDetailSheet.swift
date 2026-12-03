@@ -350,7 +350,7 @@ struct ProxyNodeDetailSheet: View {
              
              
             #if os(macOS)
-            .formStyle(.grouped)
+            Color.grouped
              
              
              
@@ -411,7 +411,7 @@ struct ProxyNodeDetailSheet: View {
                 } label: {
                     Text(ClashCopy.key(copied ? "Copied" : "Copy YAML"))
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(CompatBorderedButtonStyle())
                 .accessibilityIdentifier("proxy-detail.copy-yaml")
             }
             Button {
@@ -426,9 +426,9 @@ struct ProxyNodeDetailSheet: View {
         .padding(.horizontal, ClashTheme.Spacing.standard)
         .padding(.vertical, ClashTheme.Spacing.compact)
         .frame(maxWidth: .infinity)
-        .background(alignment: .top) {
+        .compatBackground(alignment: .top) {
             ZStack(alignment: .top) {
-                Rectangle().fill(.bar)
+                Rectangle().fill(Color(UIColor.systemBackground))
                 Divider()
             }
             .ignoresSafeArea(edges: .bottom)
@@ -470,7 +470,7 @@ struct ProxyNodeDetailSheet: View {
                 }
                 Text(verbatim: failureMessage)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("proxy-detail.failure")
@@ -549,7 +549,7 @@ struct ProxyNodeDetailSheet: View {
                 Text(label)
                 Spacer(minLength: ClashTheme.Spacing.row)
                 value()
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
 #endif

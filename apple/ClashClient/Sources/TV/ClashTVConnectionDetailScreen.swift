@@ -140,7 +140,7 @@ struct ClashTVConnectionDetailScreen: View {
             Text(Self.statusWord(model.liveness))
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(model.liveness == .ended ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary))
+                .foregroundColor(model.liveness == .ended ? Color(UIColor.tertiaryLabel) : Color.secondary)
             ClashTVObservationNote(observation: model.observation)
             List {
                  

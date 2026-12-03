@@ -301,7 +301,7 @@ struct ConfigurationSchemeDetailPage: View {
                                                                               removal: removal))
             }
             if let errorMessage {
-                Section { Text(verbatim: errorMessage).foregroundStyle(.orange) }
+                Section { Text(verbatim: errorMessage).foregroundColor(.orange) }
             }
         }
         .disabled(busy)
@@ -380,7 +380,7 @@ struct ConfigurationSchemeDetailPage: View {
                 .accessibilityIdentifier("configuration.scheme-detail.copy")
         }
         Section {
-            Button("Delete Rule Scheme", role: .destructive) { delete(scheme) }
+            Button("Delete Rule Scheme") { delete(scheme) }
                 .disabled(!snapshot.deletion.isAllowed)
                 .accessibilityIdentifier("configuration.scheme-detail.delete")
         } footer: {
@@ -410,9 +410,9 @@ struct ConfigurationSchemeDetailPage: View {
 
     private func valueRow(_ title: String, value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
-            Text(clash: .copy(title)).foregroundStyle(.primary)
+            Text(clash: .copy(title)).foregroundColor(.primary)
             Spacer(minLength: ClashTheme.Spacing.row)
-            Text(verbatim: value).foregroundStyle(.secondary)
+            Text(verbatim: value).foregroundColor(.secondary)
         }
     }
 

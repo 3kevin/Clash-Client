@@ -109,7 +109,7 @@ struct DNSTrimManageView: View {
                 ))
                 .font(.footnote)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
         }
     }
@@ -166,7 +166,7 @@ struct ProviderLoadDetailView: View {
                 ))
                 .font(.footnote)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
         }
     }

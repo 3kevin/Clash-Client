@@ -377,7 +377,7 @@ public struct ClashRoutedViewLink<Destination: View, Label: View>: View {
                     if showsDisclosureIndicator {
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .contentShape(Rectangle())
@@ -557,7 +557,7 @@ public struct ClashRoutedViewLink<Destination: View, Label: View>: View {
                 if showsDisclosureIndicator {
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             .contentShape(Rectangle())
@@ -746,8 +746,8 @@ struct ClashPushRowButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
                     .fill(
                         configuration.isPressed || forced
-                            ? AnyShapeStyle(Color.primary.opacity(0.05))
-                            : AnyShapeStyle(.clear)
+                            ? Color.primary.opacity(0.05)
+                            : Color.clear
                     )
                     .padding(.horizontal, -ClashTheme.Spacing.cardGap)
                     .padding(.vertical, -ClashTheme.Spacing.row)

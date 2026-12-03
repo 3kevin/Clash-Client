@@ -116,7 +116,7 @@ public enum ClashCopy {
      
      
     public static func count(_ value: Int, locale: Locale) -> String {
-        value.formatted(.number.locale(locale))
+        ClashCopy.count(value, locale: locale)
     }
 
      

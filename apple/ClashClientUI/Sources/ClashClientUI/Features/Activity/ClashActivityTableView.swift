@@ -894,7 +894,7 @@ struct ClashActivityMacFilterBar: View {
                             HStack(spacing: 4) {
                                 Text(verbatim: ClashActivityTableRow.shown(keyword, nodeSourceLabels))
                                 Image(systemName: "xmark.circle.fill")
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                         }
                         .buttonStyle(ClashActivityFilterWordStyle(isOn: true))
@@ -916,7 +916,7 @@ struct ClashActivityMacFilterBar: View {
             HStack(spacing: 5) {
                 title
                 Text(verbatim: "\(count)")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .monospacedDigit()
             }
         }
@@ -930,7 +930,7 @@ struct ClashActivityFilterWordStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(isOn ? Color.primary : Color.secondary)
+            .foregroundColor(isOn ? Color.primary : Color.secondary)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(
@@ -962,7 +962,7 @@ struct ClashActivityMacStatusLine: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .padding(.horizontal, 4)
     }
 
@@ -985,7 +985,7 @@ struct ClashActivityMacBanner: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
+                .foregroundColor(.orange)
             Text(verbatim: message)
                 .lineLimit(2)
             Spacer(minLength: 8)
@@ -1024,7 +1024,7 @@ struct ClashActivityPill: View {
         let (ink, fill) = ClashActivityBadgeCell.colors(badge, dark: colorScheme == .dark)
         Text(verbatim: text)
             .font(.system(size: 10, weight: .semibold, design: .monospaced))
-            .foregroundStyle(Color(nsColor: ink))
+            .foregroundColor(Color(nsColor: ink))
             .padding(.horizontal, 6)
             .frame(height: 17)
             .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color(nsColor: fill)))
@@ -1054,7 +1054,7 @@ struct ClashActivityMacConnectionDetail: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(clash: .copy(section.title))
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .padding(.leading, 4)
                         ClashActivityTableCard(palette: palette) {
                             VStack(spacing: 0) {
@@ -1085,7 +1085,7 @@ struct ClashActivityMacConnectionDetail: View {
                     .font(.title3.weight(.semibold))
                     .textSelection(.enabled)
                 Text(verbatim: connection.host.isEmpty ? connection.destination : "\(connection.host):\(connection.destinationPort)")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .textSelection(.enabled)
                 HStack(spacing: 6) {
                     if let badge = ClashActivityTableColumn.network.badge(of: row) {
@@ -1097,7 +1097,7 @@ struct ClashActivityMacConnectionDetail: View {
                             Text(verbatim: connection.rulePayload).font(.callout)
                         }
                     }
-                    Text(verbatim: "→").foregroundStyle(.tertiary)
+                    Text(verbatim: "→").foregroundColor(Color(UIColor.tertiaryLabel))
                     if row.isRejected {
                         ClashActivityPill(text: row.proxy, badge: .refused)
                     } else {
@@ -1171,7 +1171,7 @@ struct ClashActivityMacConnectionDetail: View {
     private func factRow(_ fact: Fact) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(clash: .copy(fact.label))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(width: 150, alignment: .leading)
             Text(verbatim: fact.value)
                 .textSelection(.enabled)
@@ -1180,7 +1180,7 @@ struct ClashActivityMacConnectionDetail: View {
                 Button { copy(fact.value) } label: {
                     Image(systemName: ClashSymbol.docOnClipboard.rawValue)
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .help(Text(clash: .copy("Copy")))
             }
         }
@@ -1213,7 +1213,7 @@ struct ClashActivityMacChainTotals: View {
                     Text(clash: .copy("Download")), Text(clash: .copy("Upload"))
                 )
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(height: 24)
                 Divider()
                 ScrollView(.vertical) {

@@ -58,7 +58,7 @@ struct ConfigDeviationRow: View {
              
             if deviation.effect?.isLoud == true {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                    .foregroundStyle(Color.orange)
+                    .foregroundColor(Color.orange)
                     .accessibilityIdentifier(identifierPrefix + ".loud")
             }
             body(for: deviation)
@@ -86,12 +86,12 @@ struct ConfigDeviationRow: View {
              
             Text(clash: Self.line(of: deviation, speaksCopy: speaksCopy, copy: fieldCopy, locale: locale))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if !speaksCopy, let pair = DeviationPlainLanguage.valuePair(deviation, locale: locale) {
                 Text(clash: pair)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier(
                         identifierPrefix + ".given."
                             + deviation.title.replacingOccurrences(of: " ", with: "-")
@@ -102,7 +102,7 @@ struct ConfigDeviationRow: View {
                  
                 Text(clash: action)
                     .font(.caption)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
             }
              
              
@@ -218,7 +218,7 @@ struct ConfigDeviationSection: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .accessibilityIdentifier(identifierPrefix + ".show-all")
                 }
             } header: {

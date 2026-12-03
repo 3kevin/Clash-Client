@@ -238,14 +238,14 @@ struct ClashMacExternalIPRoutesPage: View {
                 if card.folds {
                     Text(verbatim: "\(card.routes.count)")
                         .monospacedDigit()
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             if card.folds, !open {
                  
                 Text(verbatim: card.routes.map { ClashMacEgressStops.texts($0, naming: naming).title.resolved(locale: locale) }.joined(separator: " · "))
                     .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
@@ -261,7 +261,7 @@ struct ClashMacExternalIPRoutesPage: View {
     private func headline(_ card: EgressExitCard) -> some View {
         switch card.state {
         case .checking:
-            Text(clash: .copy("Checking…")).foregroundStyle(.secondary)
+            Text(clash: .copy("Checking…")).foregroundColor(.secondary)
         case .found(let result):
             HStack(spacing: ClashTheme.Spacing.tight) {
                 let flag = EgressLookupResult.flagEmoji(countryCode: result.countryCode)
@@ -274,14 +274,14 @@ struct ClashMacExternalIPRoutesPage: View {
                 let detail = ClashMacEgressStops.detail(result, in: locale)
                 if !detail.isEmpty {
                     Text(verbatim: detail)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
             }
         case .failed:
-            Text(clash: ClashFeedbackCopy.couldNotCheckExternalIP).foregroundStyle(.secondary)
+            Text(clash: ClashFeedbackCopy.couldNotCheckExternalIP).foregroundColor(.secondary)
         case .loadBalance:
-            Text(clash: .copy("Each connection may use a different route")).foregroundStyle(.secondary)
+            Text(clash: .copy("Each connection may use a different route")).foregroundColor(.secondary)
         case .reject:
             EmptyView()
         }
@@ -301,7 +301,7 @@ struct ClashMacExternalIPRoutesPage: View {
             Spacer(minLength: ClashTheme.Spacing.standard)
             if let trailing = texts.trailing {
                 Text(clash: trailing)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
             }
         }

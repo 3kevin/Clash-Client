@@ -790,7 +790,7 @@ struct CodeEditorPanel: View {
     private var searchBar: some View {
         HStack(spacing: ClashTheme.Spacing.compact) {
             Image(systemName: ClashSymbol.magnifyingglass.name)
-                .foregroundStyle(CodeEditorPalette.secondaryText)
+                .foregroundColor(CodeEditorPalette.secondaryText)
                 .accessibilityHidden(true)
             TextField(
                 "",
@@ -798,16 +798,16 @@ struct CodeEditorPanel: View {
                 prompt: Text("Find in configuration")
                     .foregroundColor(CodeEditorPalette.secondaryText)
             )
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
-                .foregroundStyle(CodeEditorPalette.primaryText)
+                .foregroundColor(CodeEditorPalette.primaryText)
                 .tint(CodeEditorPalette.accent)
                 .focused($findFieldFocused)
                 .accessibilityIdentifier("codeEditor.find")
             if !query.isEmpty {
                 Text(search.matches.isEmpty ? "0" : "\(search.index + 1)/\(search.matches.count)")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(CodeEditorPalette.secondaryText)
+                    .foregroundColor(CodeEditorPalette.secondaryText)
                     .fixedSize()
                     .accessibilityIdentifier("codeEditor.matchCount")
                 Button { selectMatch(delta: -1) } label: {
@@ -832,8 +832,8 @@ struct CodeEditorPanel: View {
                 .accessibilityIdentifier("codeEditor.find.done")
             }
         }
-        .buttonStyle(.borderless)
-        .foregroundStyle(CodeEditorPalette.primaryText)
+        .buttonStyle(CompatBorderlessButtonStyle())
+        .foregroundColor(CodeEditorPalette.primaryText)
         .padding(.horizontal, ClashTheme.Spacing.row)
         .frame(
             minHeight: ClashClientUI.ClashTheme.Control.minimumHitTarget
@@ -881,12 +881,12 @@ struct CodeEditorPanel: View {
             Spacer(minLength: ClashTheme.Spacing.compact)
             Text(clash: .copy(positionSummary))
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(CodeEditorPalette.secondaryText)
+                .foregroundColor(CodeEditorPalette.secondaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
-        .buttonStyle(.borderless)
-        .foregroundStyle(CodeEditorPalette.secondaryText)
+        .buttonStyle(CompatBorderlessButtonStyle())
+        .foregroundColor(CodeEditorPalette.secondaryText)
         .padding(.horizontal, ClashTheme.Spacing.row)
         .padding(.bottom, ClashTheme.Spacing.compact)
     }
@@ -896,7 +896,7 @@ struct CodeEditorPanel: View {
         if text.utf16.count > CodeEditorPolicy.largeFileUTF16 {
             Label("Large file mode · visible-range highlighting", systemImage: ClashSymbol.infoCircle.name)
                 .font(.caption)
-                .foregroundStyle(CodeEditorPalette.secondaryText)
+                .foregroundColor(CodeEditorPalette.secondaryText)
                 .padding(.horizontal, ClashTheme.Spacing.row)
                 .padding(.bottom, ClashTheme.Spacing.compact)
         }
@@ -907,7 +907,7 @@ struct CodeEditorPanel: View {
         if lineTooLong, !softWrap {
             Label("This line is too long, so it is shown wrapped.", systemImage: ClashSymbol.infoCircle.name)
                 .font(.caption)
-                .foregroundStyle(CodeEditorPalette.secondaryText)
+                .foregroundColor(CodeEditorPalette.secondaryText)
                 .padding(.horizontal, ClashTheme.Spacing.row)
                 .padding(.vertical, ClashTheme.Spacing.compact)
         }
@@ -955,7 +955,7 @@ struct CodeEditorPanel: View {
         }
         .background(CodeEditorPalette.canvas)
         .clipShape(RoundedRectangle(cornerRadius: ClashTheme.Radius.card, style: .continuous))
-        .overlay {
+        .compatOverlay {
             RoundedRectangle(cornerRadius: ClashTheme.Radius.card, style: .continuous)
                 .stroke(CodeEditorPalette.border, lineWidth: 0.5)
         }

@@ -23,7 +23,7 @@ struct STUNTestView: View {
                 } else {
                 TextField("Server", text: $model.server)
                     .accessibilityIdentifier("stun.server.compact")
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .disabled(model.isRunning)
@@ -42,11 +42,11 @@ struct STUNTestView: View {
                 Text("Follow Rules uses the active routing mode and rules. Selecting an outbound tests that exact UDP-capable proxy or group. Results describe UDP egress for diagnostics only and never change routing.")
             }
 
-            Section("Action") {
+            Section(header: Text("Action")) {
                  
                  
                 if model.isRunning {
-                    Button(role: .destructive) { model.cancel() } label: {
+                    Button { model.cancel() } label: {
                         Text("Cancel Test")
                             .font(.subheadline.weight(.bold))
                             .lineLimit(1)
@@ -71,7 +71,7 @@ struct STUNTestView: View {
             }
 
             if model.phase >= 0 || !model.lastError.isEmpty {
-                Section("Results") {
+                Section(header: Text("Results")) {
                     if !model.lastError.isEmpty {
                         ClashStatusMessage(text: .verbatim(model.lastError), kind: .error)
                     }
@@ -136,7 +136,7 @@ private struct STUNResultRow: View {
             if active { ProgressView().controlSize(.small) }
             Text(value)
                 .font(.system(.body, design: .monospaced))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.trailing)
                 .textSelection(.enabled)
         }

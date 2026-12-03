@@ -78,7 +78,7 @@ public struct ClashActionProgressLabel: View {
     public var body: some View {
         Text(clash: title)
             .opacity(isBusy ? 0 : 1)
-            .overlay {
+            .compatOverlay {
                 if isBusy {
                     ProgressView()
                         .progressViewStyle(.circular)

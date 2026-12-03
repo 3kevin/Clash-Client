@@ -577,26 +577,26 @@ struct ClashTVFeedbackLine: View {
                  
                  
                 Text(clash: presentation.title)
-                    .foregroundStyle(Color.primary)
+                    .foregroundColor(Color.primary)
                     .lineLimit(compact ? 1 : 2)
                     .minimumScaleFactor(0.75)
                 if let message = presentation.message {
                     if compact {
                         Text(clash: message)
                             .font(.caption)
-                            .foregroundStyle(Color.secondary)
+                            .foregroundColor(Color.secondary)
                             .lineLimit(1)
                             .truncationMode(.tail)
                     } else {
                         Text(clash: message)
-                            .foregroundStyle(Color.secondary)
+                            .foregroundColor(Color.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
         } icon: {
             Image(systemName: Self.symbol(presentation.kind))
-                .foregroundStyle(Self.tint(presentation.kind))
+                .foregroundColor(Self.tint(presentation.kind))
         }
         .font(.body)
         .accessibilityElement(children: .ignore)

@@ -70,7 +70,7 @@ public struct ClashPageLoadingPlaceholder: View {
             Spacer()
             Text(clash: title)
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

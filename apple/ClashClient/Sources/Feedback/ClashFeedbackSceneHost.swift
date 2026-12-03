@@ -644,7 +644,7 @@ struct ClashFeedbackCapsule: View {
      
      
     private var secondary: AnyShapeStyle {
-        dynamicTypeSize.isAccessibilitySize ? AnyShapeStyle(Color(uiColor: .secondaryLabel)) : AnyShapeStyle(.secondary)
+        dynamicTypeSize.isAccessibilitySize ? Color(uiColor: .secondaryLabel) : Color.secondary
     }
 
     private var sentence: some View {
@@ -652,18 +652,18 @@ struct ClashFeedbackCapsule: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(clash: presentation.title)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let progress = presentation.progress {
                     Text(verbatim: "\(progress.completed)/\(progress.total)")
                         .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(secondary)
+                        .foregroundColor(secondary)
                 }
             }
             if let message = presentation.message, !message.rawValue.isEmpty {
                 Text(clash: message)
                     .font(.footnote)
-                    .foregroundStyle(secondary)
+                    .foregroundColor(secondary)
                      
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 3)
                     .textSelection(.enabled)
@@ -684,7 +684,7 @@ struct ClashFeedbackCapsule: View {
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityIdentifier("feedback.bar.action")
         }
     }
@@ -697,7 +697,7 @@ struct ClashFeedbackCapsule: View {
             } label: {
                 Image(systemName: ClashSymbol.xmark.rawValue)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                      
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
@@ -720,13 +720,13 @@ struct ClashFeedbackCapsule: View {
         case .loading:
             ProgressView().controlSize(.small)
         case .success:
-            Image(systemName: ClashSymbol.checkmarkCircleFill.rawValue).foregroundStyle(.green)
+            Image(systemName: ClashSymbol.checkmarkCircleFill.rawValue).foregroundColor(.green)
         case .information:
-            Image(systemName: ClashSymbol.infoCircleFill.rawValue).foregroundStyle(.secondary)
+            Image(systemName: ClashSymbol.infoCircleFill.rawValue).foregroundColor(.secondary)
         case .warning:
-            Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue).foregroundStyle(.orange)
+            Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue).foregroundColor(.orange)
         case .error:
-            Image(systemName: ClashSymbol.xmarkOctagonFill.rawValue).foregroundStyle(.red)
+            Image(systemName: ClashSymbol.xmarkOctagonFill.rawValue).foregroundColor(.red)
         }
     }
 }

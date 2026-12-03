@@ -30,7 +30,7 @@ public struct ClashProfileContextHeader<Icon: View>: View {
         ) {
             icon
                 .font(.body.weight(.semibold))
-                .foregroundStyle(iconTint)
+                .foregroundColor(iconTint)
                 .frame(width: 24, height: 24)
 
             VStack(
@@ -45,7 +45,7 @@ public struct ClashProfileContextHeader<Icon: View>: View {
                 if !message.isBlank {
                     Text(clash: message)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

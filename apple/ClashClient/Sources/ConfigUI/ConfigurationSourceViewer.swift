@@ -41,7 +41,7 @@ struct ConfigurationSourceViewerPage: View {
                             .truncationMode(.middle)
                         Text(verbatim: model.summary)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("configuration.source-viewer.summary")
                     }
                 }

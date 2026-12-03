@@ -71,7 +71,7 @@ public struct ClashStableNavigationLink<
                     Spacer(minLength: ClashTheme.Spacing.row)
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
@@ -111,7 +111,7 @@ public struct ClashStableNavigationLink<
                     Spacer(minLength: ClashTheme.Spacing.row)
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())

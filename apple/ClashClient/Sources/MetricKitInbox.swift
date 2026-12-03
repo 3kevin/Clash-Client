@@ -492,7 +492,7 @@ struct MetricKitInboxView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("diagnostics.report.\(report.id)")
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) { delete(report) } label: {
+                            Button { delete(report) } label: {
                                 Label("Delete", systemImage: ClashSymbol.trash.name)
                             }
                              
@@ -512,7 +512,7 @@ struct MetricKitInboxView: View {
                     Text("Local Inbox")
                     Spacer()
                     Text(reportCountLabel)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("diagnostics.reportCount")
                 }
             } footer: {
@@ -530,7 +530,7 @@ struct MetricKitInboxView: View {
         .clashPageTitle("Diagnostics Inbox")
         .clashToolbarUnlessInPanel {
             ToolbarItem(placement: .clashNavigationTrailing) {
-                Button(role: .destructive) { showsDeleteAll = true } label: {
+                Button { showsDeleteAll = true } label: {
                     Label("Clear", systemImage: ClashSymbol.trash.name)
                 }
                 .disabled(reports.isEmpty)
@@ -556,8 +556,8 @@ struct MetricKitInboxView: View {
                 .clashModalPresentation(.page)
         }
         .alert("Clear Local Reports?", isPresented: $showsDeleteAll) {
-            Button("Cancel", role: .cancel) {}
-            Button("Clear", role: .destructive, action: deleteAll)
+            Button("Cancel") {}
+            Button("Clear", action: deleteAll)
         } message: {
             Text("This removes Clash's local copies. It does not change diagnostics managed by the system.")
         }
@@ -620,19 +620,19 @@ private struct MetricKitReportRow: View {
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                 Text(report.kind.title)
                     .font(.body)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 Text(clash: .copy(report.categorySummary))
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(report.periodEnd.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer(minLength: ClashTheme.Spacing.compact)
             Text(ByteCountFormatter.string(report.byteCount))
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .contentShape(Rectangle())
     }
@@ -660,7 +660,7 @@ private struct MetricKitReportDetailView: View {
     var body: some View {
         ClashFeatureNavigationContainer {
             Form {
-                Section("Summary") {
+                Section(header: Text("Summary")) {
                     OverviewValueRow(title: "Kind", value: .verbatim(report.kind.title))
                     OverviewValueRow(title: "Categories", value: .verbatim(report.categorySummary))
                     OverviewValueRow(
@@ -668,7 +668,7 @@ private struct MetricKitReportDetailView: View {
                         value: .verbatim(ByteCountFormatter.string(report.byteCount))
                     )
                 }
-                Section("Reporting Period") {
+                Section(header: Text("Reporting Period")) {
                     OverviewValueRow(
                         title: "From",
                         value: .verbatim(report.periodStart.formatted(date: .abbreviated, time: .shortened))
@@ -692,7 +692,7 @@ private struct MetricKitReportDetailView: View {
                     if !status.isEmpty {
                         ClashStatusMessage(text: .verbatim(status), kind: .error)
                     }
-                    Button(role: .destructive, action: delete) {
+                    Button(action: delete) {
                         Label("Delete Local Copy", systemImage: ClashSymbol.trash.name)
                     }
                     .accessibilityIdentifier("diagnostics.delete")

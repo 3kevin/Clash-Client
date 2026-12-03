@@ -1163,7 +1163,7 @@ struct ProviderNoticesSection: View {
                         .font(.body)
                     Text(clash: ProviderNoticeCopy.line(for: notice, locale: locale))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .accessibilityIdentifier("providers.notice.\(notice.id)")
             }
@@ -1545,7 +1545,7 @@ extension ProvidersView {
             } icon: {
                 Image(systemName: ClashSymbol.infoCircle.name).accessibilityHidden(true)
             }
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
         case .loading:
             HStack {
                 ProgressView()
@@ -1555,7 +1555,7 @@ extension ProvidersView {
         case .checkingHealth:
             HStack(spacing: ClashTheme.Spacing.compact) {
                 Text(clash: .copy("Checking which nodes work…"))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Spacer()
                 ProgressView()
             }
@@ -1573,7 +1573,7 @@ extension ProvidersView {
         } icon: {
             Image(systemName: ClashSymbol.exclamationmarkTriangle.name)
         }
-        .foregroundStyle(.orange)
+        .foregroundColor(.orange)
     }
 }
 
@@ -1606,7 +1606,7 @@ struct ProviderRow: View {
                 if !(status == "—" && row.note != nil) {
                     Text(status)
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 if let note = row.note, note.isFailure {
                      
@@ -1620,7 +1620,7 @@ struct ProviderRow: View {
                         Image(systemName: ClashSymbol.exclamationmarkTriangle.name)
                     }
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                    .foregroundStyle(.orange)
+                    .foregroundColor(.orange)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("providers.row.loadFailure.\(row.name)")
                 } else if let note = row.note, note.isShown {
@@ -1630,7 +1630,7 @@ struct ProviderRow: View {
                      
                     Text(clash: note.displayText(locale: locale))
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("providers.row.note.\(row.name)")
                 }
@@ -1641,7 +1641,7 @@ struct ProviderRow: View {
                         Image(systemName: healthSymbol(runtime).name)
                     }
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                        .foregroundStyle(healthColor(runtime))
+                        .foregroundColor(healthColor(runtime))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let info = row.shownSubscriptionInfo {

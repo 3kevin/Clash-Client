@@ -650,7 +650,7 @@ struct ClashProductRootPage<Content: View>: View {
                     .padding(.horizontal, ClashTheme.Spacing.standard)
                     .padding(.top, ClashTheme.Spacing.section)
                 Form { content }
-                    .formStyle(.grouped)
+                    Color.grouped
                     .environment(\.defaultMinListRowHeight, 0)
                      
                      
@@ -805,7 +805,7 @@ struct ClashProductPageSection<Content: View>: View {
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.compact) {
                 Text(clash: .copy(title))
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .padding(.horizontal, ClashTheme.Layout.cardHorizontalInset)
 
                 primaryCard
@@ -986,12 +986,12 @@ public struct ClashProductDestinationRow<Icon: View>: View {
         ) {
             Text(clash: presentation.title)
                 .font(.body)
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text(clash: presentation.subtitle)
                 .font(ClashTheme.Typography.rowSubtitle(locale))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -999,7 +999,7 @@ public struct ClashProductDestinationRow<Icon: View>: View {
     private var disclosureIcon: some View {
         icon(.chevronForward)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.tertiary)
+            .foregroundColor(Color(UIColor.tertiaryLabel))
             .accessibilityHidden(true)
     }
 

@@ -31,7 +31,7 @@ public struct ClashEmptyState<Icon: View>: View {
             } else {
                 icon
                     .font(.largeTitle)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityHidden(true)
             }
 
@@ -44,7 +44,7 @@ public struct ClashEmptyState<Icon: View>: View {
             if !message.isEmpty {
                 Text(LocalizedStringKey(message))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }

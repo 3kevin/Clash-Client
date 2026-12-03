@@ -553,7 +553,7 @@ struct ConfigurationRulesPageSections: View {
                     ClashNativeNavigationLink {
                         customRulesPage
                     } label: {
-                        Text(clash: .copy("No Custom Rules")).foregroundStyle(.secondary)
+                        Text(clash: .copy("No Custom Rules")).foregroundColor(.secondary)
                     }
                     .accessibilityIdentifier("configuration.rules-page.custom-rules.empty")
                 }
@@ -590,7 +590,7 @@ struct ConfigurationRulesPageSections: View {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                         ClashStatusMessage(text: notice[0], kind: .error)
                         ForEach(Array(notice.dropFirst().enumerated()), id: \.offset) { _, line in
-                            Text(clash: line).foregroundStyle(.secondary)
+                            Text(clash: line).foregroundColor(.secondary)
                         }
                     }
                 }

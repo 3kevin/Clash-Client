@@ -132,15 +132,15 @@ struct ExternalControllerSettingsView: View {
             .onDisappear(perform: commitPorts)
             .onChange(of: editingPort) { editing in if !editing { commitPorts() } }
             .confirmationDialog(Text("Make a New Secret?"), isPresented: $confirmsNewSecret, titleVisibility: .visible) {
-                Button("Make New Secret", role: .destructive) { regenerateSecret() }
-                Button("Cancel", role: .cancel) {}
+                Button("Make New Secret") { regenerateSecret() }
+                Button("Cancel") {}
             } message: {
                 Text("Programs using the current secret stop working until they get the new one.")
             }
             .confirmationDialog(Text("Make a New Certificate?"), isPresented: $confirmsNewCertificate,
                                 titleVisibility: .visible) {
-                Button("Make New Certificate", role: .destructive) { regenerateCertificate() }
-                Button("Cancel", role: .cancel) {}
+                Button("Make New Certificate") { regenerateCertificate() }
+                Button("Cancel") {}
             } message: {
                 Text("Devices that trusted the current fingerprint must trust the new one before they connect again.")
             }
@@ -211,7 +211,7 @@ struct ExternalControllerSettingsView: View {
                         HStack {
                             Text("Configuration Says")
                             Spacer(minLength: 8)
-                            Text(verbatim: says.address).font(.callout.monospaced()).foregroundStyle(.secondary)
+                            Text(verbatim: says.address).font(.callout.monospaced()).foregroundColor(.secondary)
                                 .textSelection(.enabled)
                         }
                         .accessibilityElement(children: .combine)
@@ -241,7 +241,7 @@ struct ExternalControllerSettingsView: View {
             let lines = ClashRemoteControlPresentation.addressLines(for: settings, hosts: hosts)
             if lines.isEmpty {
                 Text("Join a Wi-Fi or wired network to be reached.")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             ForEach(lines, id: \.self) { line in
                 copyRow(Text(verbatim: line), value: line, identifier: "external-controller.address")
@@ -317,7 +317,7 @@ struct ExternalControllerSettingsView: View {
                     let lines = ClashRemoteControlPresentation.addressLines(for: settings, hosts: hosts)
                     if lines.isEmpty {
                         LabeledContent("Address") {
-                            Text("Join a Wi-Fi or wired network to be reached.").foregroundStyle(.secondary)
+                            Text("Join a Wi-Fi or wired network to be reached.").foregroundColor(.secondary)
                         }
                     }
                     ForEach(lines, id: \.self) { line in
@@ -328,11 +328,11 @@ struct ExternalControllerSettingsView: View {
                          
                         LabeledContent("Certificate Fingerprint") {
                             Text(verbatim: Self.fingerprintEnds(settings.fingerprint))
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .help(settings.fingerprint)
                             MacCopyButton(value: settings.fingerprint, identifier: "external-controller.fingerprint")
                             Button("Make New Certificate…") { confirmsNewCertificate = true }
-                                .buttonStyle(.bordered)
+                                .buttonStyle(CompatBorderedButtonStyle())
                                 .tint(.primary)
                                 .accessibilityIdentifier("external-controller.certificate.regenerate")
                         }
@@ -346,7 +346,7 @@ struct ExternalControllerSettingsView: View {
                         macValue(settings.secret)
                         MacCopyButton(value: settings.secret, identifier: "external-controller.secret")
                         Button("Make New Secret…") { confirmsNewSecret = true }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(CompatBorderedButtonStyle())
                             .tint(.primary)
                             .accessibilityIdentifier("external-controller.secret.regenerate")
                     }
@@ -407,7 +407,7 @@ struct ExternalControllerSettingsView: View {
                      
                      
                     Text(verbatim: tool.path)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .frame(maxWidth: 420, alignment: .trailing)
@@ -420,7 +420,7 @@ struct ExternalControllerSettingsView: View {
                 }
             } else {
                 Text("This build doesn’t include clash-cli.")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("external-controller.cli.missing")
             }
         } header: {
@@ -433,7 +433,7 @@ struct ExternalControllerSettingsView: View {
     private func macValue(_ value: String) -> some View {
         Text(verbatim: value)
             .font(ClashMacSettingsType.mono)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .textSelection(.enabled)
     }
 
@@ -512,7 +512,7 @@ struct ExternalControllerSettingsView: View {
                         .minimumScaleFactor(oneLine ? 0.5 : 1)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: ClashSymbol.docOnDoc.name).foregroundStyle(.tint)
+                Image(systemName: ClashSymbol.docOnDoc.name).foregroundColor(Color.accentColor)
                     .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
@@ -617,7 +617,7 @@ private struct MacCopyButton: View {
                 Text(copied ? "Copied" : title)
             } else {
                 Image(systemName: copied ? "checkmark" : ClashSymbol.docOnDoc.name)
-                    .foregroundStyle(copied ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
+                    .foregroundColor(copied ? Color.secondary : Color.tint)
                     .accessibilityLabel(Text(copied ? "Copied" : "Copy"))
             }
         }

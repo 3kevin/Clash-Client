@@ -167,7 +167,7 @@ struct ClashRulesSystemOverview<Icon: View>: View {
                      
                     Text(clash: .verbatim(overview.inapplicableLine(locale: locale)))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("rules.inapplicable")
                 }
             } header: {
@@ -244,7 +244,7 @@ struct ClashRulesSystemOverview<Icon: View>: View {
             } else if searchHits.isEmpty {
                 Text("No matching rules")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             } else {
                 ForEach(searchHits) { row in
                     ClashRuleListRow(row: row, palette: palette)
@@ -253,7 +253,7 @@ struct ClashRulesSystemOverview<Icon: View>: View {
                 if searchHitCount > 50 {
                     Text(clash: .verbatim(ClashRulesCountCopy.moreMatches(searchHitCount - 50, locale: locale)))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
         } header: {
@@ -315,7 +315,7 @@ struct ClashRuleBucketListRow: View, Equatable {
             Text("\(row.count)")
                 .font(.body)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
     }
 }
@@ -355,12 +355,12 @@ struct ClashRuleListRow: View, Equatable {
                      
                     Text(clash: .verbatim(row.typeLine(locale: locale)))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 if saysFallback {
                     Text("Traffic that matches nothing above.")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             Spacer(minLength: 8)
@@ -386,22 +386,22 @@ struct ClashRuleSetListRow: View {
                 .font(.body.weight(.semibold))
             Text(clash: .verbatim(ruleSet.subtitle(locale: locale)))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             if let note = ruleSet.localFileNote(locale: locale) {
                 Text(clash: .verbatim(note))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("rules.rule-set.local-file.\(ruleSet.name)")
             }
             if let reason = ruleSet.blockedReason {
                 Text(clash: .copy("Not in the runtime"))
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .foregroundColor(.orange)
                     .accessibilityIdentifier("rules.rule-set.blocked.\(ruleSet.name)")
                 Text(clash: .verbatim(reason))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
     }

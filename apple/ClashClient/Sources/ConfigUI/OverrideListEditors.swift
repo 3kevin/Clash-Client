@@ -57,7 +57,7 @@ struct StringListEditor: View {
             monospaced: true,
             identifier: identifier
         )
-        .textInputAutocapitalization(.never)
+        Color.never
         .autocorrectionDisabled()
         ClashAddRow(Text(ClashCopy.key("Add")), action: add)
             .disabled(newItem.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -66,7 +66,7 @@ struct StringListEditor: View {
         HStack {
             TextField(ClashCopy.key(placeholder), text: newItem)
                 .font(.body.monospaced())
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
                 .optionalAccessibilityIdentifier(identifier)
             Button("Add", action: add)
@@ -134,7 +134,7 @@ struct KeyValueListEditor: View {
                     .accessibilityIdentifier("override.list.value")
                     .font(.caption.monospaced())
                     .multilineTextAlignment(.trailing)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .optionalAccessibilityIdentifier(identifier.map { "\($0).value.\(index)" })
             }
@@ -144,13 +144,13 @@ struct KeyValueListEditor: View {
             TextField(ClashCopy.key(keyPlaceholder), text: $newKey)
                 .accessibilityIdentifier("override.list.new-key")
                 .font(.caption.monospaced())
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
                 .optionalAccessibilityIdentifier(identifier.map { "\($0).new-key" })
             TextField(ClashCopy.key(valuePlaceholder), text: $newValue)
                 .accessibilityIdentifier("override.list.new-value")
                 .font(.caption.monospaced())
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
                 .optionalAccessibilityIdentifier(identifier.map { "\($0).new-value" })
             ClashAddRow(Text("Add Entry"), action: add) {

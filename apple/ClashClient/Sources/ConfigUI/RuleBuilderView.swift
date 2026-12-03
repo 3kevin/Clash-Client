@@ -322,14 +322,14 @@ struct GeoValuePickerView: View {
                             if let name = regionName(value) {
                                 Text(name)
                                     .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer(minLength: 8)
                             if value == current {
                                 ClashSymbolImage(
                                     symbol: .checkmark
                                 )
-                                .foregroundStyle(.tint)
+                                .foregroundColor(Color.accentColor)
                             }
                         }
                         .contentShape(Rectangle())
@@ -375,11 +375,11 @@ struct RuleSetPickerView: View {
             } label: {
                 HStack {
                     Text(name)
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                     Spacer(minLength: 8)
                     if name == current {
                         ClashSymbolImage(symbol: .checkmark)
-                            .foregroundStyle(.tint)
+                            .foregroundColor(Color.accentColor)
                     }
                 }
                 .contentShape(Rectangle())

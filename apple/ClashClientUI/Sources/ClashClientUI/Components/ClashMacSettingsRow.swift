@@ -155,14 +155,14 @@ public struct ClashMacNavigationRowLabel: View {
                 if let subtitle {
                     Text(clash: subtitle)
                         .font(ClashMacSettingsType.value)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             if let value {
                 Spacer(minLength: ClashTheme.Spacing.compact)
                 Text(clash: value)
                     .font(ClashMacSettingsType.value)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -201,7 +201,7 @@ public struct ClashMacActionRow<Trailing: View>: View {
             Button(action: action) {
                 Text(clash: actionTitle)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(CompatBorderedButtonStyle())
              
              
              
@@ -264,11 +264,7 @@ public struct ClashMacFieldRow: View {
          
          
          
-        TextField(
-            text: $text,
-            prompt: Text(prompt),
-            label: { Text(clash: label) }
-        )
+        TextField(placeholder, text: $text)
         .labelsHidden()
         .font(mono ? ClashMacSettingsType.mono : ClashMacSettingsType.value)
         .modifier(ClashOptionalIdentifier(identifier: identifier))
@@ -329,15 +325,15 @@ public struct ClashMacDeletableRow<Content: View>: View {
             HStack(spacing: ClashTheme.Spacing.compact) {
                 content()
                 Spacer(minLength: ClashTheme.Spacing.compact)
-                Button(role: .destructive, action: onDelete) {
+                Button(action: onDelete) {
                     Image(systemName: "minus.circle.fill")
-                        .foregroundStyle(
+                        .foregroundColor(
                             hovering
-                                ? AnyShapeStyle(Color.red)
-                                : AnyShapeStyle(.secondary)
+                                ? Color.red
+                                : Color.secondary
                         )
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .onHover { hovering = $0 }
                 .accessibilityLabel(Text(clash: .copy("Remove")))
             }
@@ -403,7 +399,7 @@ extension View {
     @ViewBuilder
     public func clashMacFormActionChrome() -> some View {
         if ClashPlatformLayout.pageUsesSystemSettingsIdiom {
-            buttonStyle(.bordered).tint(.primary)
+            buttonStyle(CompatBorderedButtonStyle()).tint(.primary)
         } else {
             self
         }
@@ -420,7 +416,7 @@ extension View {
     @ViewBuilder
     public func clashMacFormDestructiveActionChrome() -> some View {
         if ClashPlatformLayout.pageUsesSystemSettingsIdiom {
-            buttonStyle(.bordered).tint(.primary)
+            buttonStyle(CompatBorderedButtonStyle()).tint(.primary)
         } else {
             self
         }
@@ -438,7 +434,7 @@ public struct ClashMacFormDestructiveLabel: View {
 
     public var body: some View {
         if ClashPlatformLayout.pageUsesSystemSettingsIdiom {
-            Text(clash: text).foregroundStyle(isEnabled ? AnyShapeStyle(Color.red) : AnyShapeStyle(.secondary))
+            Text(clash: text).foregroundColor(isEnabled ? Color.red : Color.secondary)
         } else {
             Text(clash: text)
         }
@@ -452,7 +448,7 @@ extension View {
     @ViewBuilder
     public func clashMacListAddChrome() -> some View {
         if ClashPlatformLayout.pageUsesSystemSettingsIdiom {
-            buttonStyle(.bordered)
+            buttonStyle(CompatBorderedButtonStyle())
                 .controlSize(.small)
                 .tint(.primary)
         } else {

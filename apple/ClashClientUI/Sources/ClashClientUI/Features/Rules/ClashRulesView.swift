@@ -548,7 +548,7 @@ public struct ClashRulesOverviewView<
                 HStack(spacing: ClashTheme.Spacing.row) {
                     icon(.docTextMagnifyingglass)
                         .font(.title3)
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                         .frame(width: 28, height: 28)
 
                     VStack(
@@ -563,7 +563,7 @@ public struct ClashRulesOverviewView<
                                 : "Connect Clash to inspect the rules loaded by the running core."
                         )
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     }
 
@@ -574,7 +574,7 @@ public struct ClashRulesOverviewView<
                     if selfDrawnDisclosure {
                         icon(.chevronForward)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -756,7 +756,7 @@ public struct ClashRulesOverviewView<
                     if hits.isEmpty {
                         Text("No matching rules")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     } else {
                         LazyVStack(spacing: 0) {
                             ForEach(rows) { rule in
@@ -771,7 +771,7 @@ public struct ClashRulesOverviewView<
                             if hitCount > rows.count {
                                 Text(clash: .verbatim(ClashRulesCountCopy.moreMatches(hitCount - rows.count, locale: locale)))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                                     .padding(
                                         .top,
                                         ClashTheme.Spacing.row
@@ -837,14 +837,14 @@ public struct ClashRulesOverviewView<
             Text("\(bucket.ruleCount)")
                 .font(.body.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
              
              
              
              
             icon(.chevronForward)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .padding(.vertical, ClashTheme.Spacing.row)
         .contentShape(Rectangle())
@@ -951,7 +951,7 @@ public struct ClashRulesOverviewView<
             HStack(spacing: ClashTheme.Spacing.row) {
                 icon(.serverRack)
                     .font(.title3)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .frame(width: 28, height: 28)
                 VStack(
                     alignment: .leading,
@@ -967,13 +967,13 @@ public struct ClashRulesOverviewView<
                     .font(.body.weight(.semibold))
                     Text("These rules send traffic there.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 Spacer(minLength: ClashTheme.Spacing.compact)
                  
                 icon(.chevronForward)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(inset)
@@ -1015,7 +1015,7 @@ public struct ClashRulesOverviewView<
             Text(overview.inapplicableLine(locale: locale))
                 .font(.footnote)
         }
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("rules.inapplicable")
     }
@@ -1028,11 +1028,11 @@ public struct ClashRulesOverviewView<
                 .font(.body.weight(.semibold))
             Text(clash: .verbatim(ruleSet.subtitle(locale: locale)))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             if let note = ruleSet.localFileNote(locale: locale) {
                 Text(clash: .verbatim(note))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("rules.rule-set.local-file.\(ruleSet.name)")
             }
@@ -1043,13 +1043,13 @@ public struct ClashRulesOverviewView<
                  
                 Text(clash: .copy("Not in the runtime"))
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .foregroundColor(.orange)
                     .accessibilityIdentifier(
                         "rules.rule-set.blocked.\(ruleSet.name)"
                     )
                 Text(clash: .verbatim(reason))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .frame(
@@ -1081,12 +1081,12 @@ public struct ClashRulesOverviewView<
                 if ClashRuleRowLayout.showsTypeLine(payload: rule.payload) {
                     Text(clash: .verbatim(rule.typeLine(locale: locale)))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 if saysFallback {
                     Text("Traffic that matches nothing above.")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             Spacer(minLength: 8)
@@ -1226,7 +1226,7 @@ struct ClashRuleBucketLazyPage: View {
                         .background(
                             rowCardSlice(index: index, lastIndex: lastIndex)
                         )
-                        .overlay(alignment: .bottom) {
+                        .compatOverlay(alignment: .bottom) {
                             if index != lastIndex {
                                 Divider()
                                     .padding(
@@ -1270,7 +1270,7 @@ struct ClashRuleBucketLazyPage: View {
     private func moreRules(_ count: Int) -> some View {
         Text(clash: .verbatim(ClashRulesCountCopy.moreRules(count, locale: locale)))
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .padding(.top, ClashTheme.Spacing.row)
     }
 
@@ -1315,7 +1315,7 @@ struct ClashRuleBucketLazyPage: View {
                 if ClashRuleRowLayout.showsTypeLine(payload: rule.payload) {
                     Text(clash: .verbatim(rule.typeLine(locale: locale)))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             Spacer(minLength: 8)
@@ -1502,8 +1502,8 @@ extension ClashProfileRulesView {
                 HStack(spacing: ClashTheme.Spacing.compact) {
                     statusMessage("Unsaved edits from last time were restored.", symbol: .infoCircle, color: .secondary)
                         .accessibilityIdentifier("profile-rules.restored")
-                    Button("Discard", role: .destructive) { discardRestoredDraft() }
-                        .buttonStyle(.borderless)
+                    Button("Discard") { discardRestoredDraft() }
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .font(.subheadline)
                         .padding(.trailing, ClashTheme.Spacing.standard)
                         .accessibilityIdentifier("profile-rules.restored.discard")
@@ -1729,7 +1729,7 @@ extension ClashProfileRulesView {
         HStack(alignment: .firstTextBaseline) {
             Text("PERSONAL RULES")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Spacer()
             if draft.rules.count >= 2 {
                 Button {
@@ -1743,7 +1743,7 @@ extension ClashProfileRulesView {
                 }
                 .font(.caption.weight(.semibold))
                 .buttonStyle(.plain)
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .frame(
                     minWidth: ClashTheme.Control.minimumHitTarget,
                     minHeight: ClashTheme.Control.minimumHitTarget
@@ -1753,7 +1753,7 @@ extension ClashProfileRulesView {
             } else {
                 Text("Checked top to bottom")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
     }
@@ -1813,7 +1813,7 @@ extension ClashProfileRulesView {
                     : "Tap to edit. Use Reorder to change match priority."
             )
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .padding(.horizontal, ClashTheme.Spacing.compact)
         }
     }
@@ -1842,9 +1842,9 @@ extension ClashProfileRulesView {
             HStack(spacing: ClashTheme.Spacing.row) {
                 icon(.plusCircleFill)
                     .font(.title3)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                 Text("Add Rule")
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                 Spacer(minLength: 0)
             }
             .padding(ClashTheme.Spacing.standard)
@@ -1934,7 +1934,7 @@ extension ClashProfileRulesView {
                 .accessibilityIdentifier(
                     "profile-rules.rule.\(index).\(rule.isEnabled ? "disable" : "enable")"
                 )
-                Button(role: .destructive) {
+                Button {
                     draftRows.remove(row.id, from: &draft.rules)
                 } label: {
                     Label(
@@ -2033,19 +2033,19 @@ extension ClashProfileRulesView {
                 spacing: ClashTheme.Spacing.tight
             ) {
                 Text(verbatim: words.match)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 if !words.kind.isEmpty {
                     Text(verbatim: words.kind)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
                 if let comment = rule.comment, !comment.isEmpty {
                     Text(comment)
                         .font(.caption.italic())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                         .accessibilityIdentifier(
                             "profile-rules.rule.\(index).comment"
@@ -2054,7 +2054,7 @@ extension ClashProfileRulesView {
                 if invalidTarget {
                     Text("Target not in this profile")
                         .font(.caption)
-                        .foregroundStyle(.red)
+                        .foregroundColor(.red)
                         .accessibilityIdentifier(
                             "profile-rules.rule.\(index).invalid-target"
                         )
@@ -2062,7 +2062,7 @@ extension ClashProfileRulesView {
                 if let ruleSetNotInEffect {
                     Text(clash: ruleSetNotInEffect)
                         .font(.caption)
-                        .foregroundStyle(.red)
+                        .foregroundColor(.red)
                         .accessibilityIdentifier(
                             "profile-rules.rule.\(index).missing-rule-set"
                         )
@@ -2071,10 +2071,10 @@ extension ClashProfileRulesView {
             Spacer(minLength: 0)
             if let target = words.target, !target.isEmpty {
                 Text(verbatim: target)
-                    .foregroundStyle(
+                    .foregroundColor(
                         invalidTarget
-                            ? AnyShapeStyle(Color.red)
-                            : AnyShapeStyle(Color.secondary)
+                            ? Color.red
+                            : Color.secondary
                     )
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -2082,7 +2082,7 @@ extension ClashProfileRulesView {
             if !rule.isEnabled {
                 Text("Off")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(
@@ -2099,7 +2099,7 @@ extension ClashProfileRulesView {
                  
                 icon(.chevronForward)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .accessibilityHint(Text(verbatim: fieldCopy.rulePhrase("opens", language: .init(locale: locale)) ?? ""))
             }
         }
@@ -2135,10 +2135,10 @@ extension ClashProfileRulesView {
             spacing: ClashTheme.Spacing.compact
         ) {
             icon(symbol)
-                .foregroundStyle(color)
+                .foregroundColor(color)
             Text(clash: .copy(text))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -2306,7 +2306,7 @@ private struct ClashProfileRuleOrderView<Icon: View>: View {
                         } label: {
                             icon(.arrowUp)
                         }
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .frame(
                             width: ClashTheme.Control.minimumHitTarget,
                             height: ClashTheme.Control.minimumHitTarget
@@ -2326,7 +2326,7 @@ private struct ClashProfileRuleOrderView<Icon: View>: View {
                         } label: {
                             icon(.arrowDown)
                         }
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .frame(
                             width: ClashTheme.Control.minimumHitTarget,
                             height: ClashTheme.Control.minimumHitTarget
@@ -2721,15 +2721,15 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                     Section {
                         HStack(spacing: ClashTheme.Spacing.compact) {
                             icon(.infoCircle)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                             Text(clash: .copy("Unsaved edits from last time were restored."))
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .accessibilityIdentifier("profile-rule.restored")
                             Spacer(minLength: 0)
-                            Button("Discard", role: .destructive) { discardDraft() }
-                                .buttonStyle(.borderless)
+                            Button("Discard") { discardDraft() }
+                                .buttonStyle(CompatBorderlessButtonStyle())
                                 .font(.subheadline)
                                 .accessibilityIdentifier("profile-rule.restored.discard")
                         }
@@ -2738,7 +2738,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                 builderSections
                 if let delete {
                     Section {
-                        Button("Delete This Rule", role: .destructive) {
+                        Button("Delete This Rule") {
                             draftSlot.clear()
                             delete()
                             dismiss.closeModalOrDismiss()
@@ -2808,12 +2808,12 @@ private struct ClashRuleBuilderView<Icon: View>: View {
              
             .interactiveDismissDisabled(hasChanges)
             .confirmationDialog(Text("Discard Changes?"), isPresented: $confirmsDiscard, titleVisibility: .visible) {
-                Button(role: .destructive) {
+                Button {
                     draftSlot.clear()
                     dismiss()
                 } label: { Text("Discard Changes") }
                 .accessibilityIdentifier("profile-rule.discard")
-                Button(role: .cancel) {} label: { Text("Keep Editing") }
+                Button {} label: { Text("Keep Editing") }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if ClashPlatformLayout.modalEditorUsesGroupedForm
@@ -2848,7 +2848,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
         if let error {
             Section {
                 Text(clash: error)
-                    .foregroundStyle(.red)
+                    .foregroundColor(.red)
                     .fixedSize(
                         horizontal: false,
                         vertical: true
@@ -2917,7 +2917,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                     Text("Type")
                     Spacer()
                     Text(verbatim: ConfigurationRuleWords.kindName(action.rawValue, locale: locale, copy: fieldCopy))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .frame(maxWidth: .infinity, minHeight: ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
                 .contentShape(Rectangle())
@@ -2935,7 +2935,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                 if let note = action.iOSInertNote {
                     Text(clash: .copy(note))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             } header: {
                 if ClashPlatformLayout.modalEditorUsesGroupedForm {
@@ -2965,7 +2965,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
         }
 
         if showsTarget {
-        Section("Target") {
+        Section(header: Text("Target")) {
             if action == .subRule {
                 if ClashPlatformLayout.modalEditorUsesGroupedForm {
                     HStack {
@@ -3001,7 +3001,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                     ) {
                         Text(clash: .copy(action.targetLabel))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         TextField(
                             "",
                             text: $target,
@@ -3037,7 +3037,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
         }
 
         if action.supportsNoResolve || action.supportsSrc {
-            Section("Params") {
+            Section(header: Text("Params")) {
                 if action.supportsNoResolve {
                     ClashSettingsToggleRow(
                         Text("Skip DNS resolution"),
@@ -3063,7 +3063,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                     "This condition only matches metadata created inside Clash's single TUN inbound. It does not identify another app or process."
                 )
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
         }
 
@@ -3078,7 +3078,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
             } footer: {
                 Text(clash: .format("Written as %@ in the configuration file", [writtenLine]))
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
             }
         }
     }
@@ -3211,7 +3211,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                      
                     Text(clash: .copy(action.contentLabel))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 structuredContentField
             }
@@ -3327,7 +3327,7 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                     "profile-rule.condition.\(index)"
                 )
                 .contextMenu {
-                    Button(role: .destructive) {
+                    Button {
                         guard var conditions = logicConditions else { return }
                         conditionRows.remove(row.id, from: &conditions)
                         logicConditions = conditions
@@ -3382,14 +3382,14 @@ private struct ClashRuleBuilderView<Icon: View>: View {
                      
                     Text(clash: .copy(action.contentLabel))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 structuredContentField
                 Text(
                     "This expression uses nesting the condition builder does not cover; edit it verbatim."
                 )
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
         }
     }
@@ -3472,10 +3472,10 @@ private struct ClashRuleBuilderView<Icon: View>: View {
             Spacer(minLength: ClashTheme.Spacing.compact)
             if value.isEmpty {
                 Text("Required")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             } else {
                 Text(verbatim: value)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
             }
         }
@@ -3719,13 +3719,13 @@ private struct ClashRuleNetworkMenuRow: View {
             HStack(spacing: ClashTheme.Spacing.compact) {
                 Text(selection)
                     .font(.body.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Image(
                     systemName:
                         ClashSymbol.chevronUpChevronDown.rawValue
                 )
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
             .frame(minHeight: ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
             .contentShape(Rectangle())
@@ -3779,10 +3779,10 @@ private struct ClashRuleTypeSelectionView<Icon: View>: View {
                                     spacing: 3
                                 ) {
                                     Text(verbatim: ConfigurationRuleWords.kindName(value.rawValue, locale: locale, copy: fieldCopy))
-                                        .foregroundStyle(.primary)
+                                        .foregroundColor(.primary)
                                     Text(clash: .copy(value.summary))
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundColor(.secondary)
                                         .fixedSize(
                                             horizontal: false,
                                             vertical: true
@@ -3797,7 +3797,7 @@ private struct ClashRuleTypeSelectionView<Icon: View>: View {
                                     ) {
                                         Text(clash: note)
                                             .font(.caption2)
-                                            .foregroundStyle(.orange)
+                                            .foregroundColor(.orange)
                                             .fixedSize(horizontal: false, vertical: true)
                                     }
                                 }
@@ -3943,7 +3943,7 @@ private struct ClashRuleConditionEditorView<Icon: View>: View {
                         Text("Type")
                         Spacer()
                         Text(verbatim: ConfigurationRuleWords.kindName(condition.action.rawValue, locale: locale, copy: fieldCopy))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
                     .contentShape(Rectangle())
@@ -3953,14 +3953,14 @@ private struct ClashRuleConditionEditorView<Icon: View>: View {
                 Text(clash: .copy(condition.action.summary))
             }
 
-            Section("Value") {
+            Section(header: Text("Value")) {
                 conditionValueEditor
             }
 
             if condition.action.supportsNoResolve
                 || condition.action.supportsSrc
             {
-                Section("Params") {
+                Section(header: Text("Params")) {
                     if condition.action.supportsNoResolve {
                         ClashSettingsToggleRow(
                             Text("Skip DNS resolution"),
@@ -4132,11 +4132,11 @@ private struct ClashRuleConditionEditorView<Icon: View>: View {
             Spacer(minLength: ClashTheme.Spacing.compact)
              
             if condition.content.isEmpty {
-                Text("Required").foregroundStyle(.secondary)
+                Text("Required").foregroundColor(.secondary)
             } else {
                 Text(verbatim: ConfigurationRuleWords.payloadName(condition.content, kind: condition.action.rawValue,
                                                                   locale: locale, copy: fieldCopy))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .frame(maxWidth: .infinity, minHeight: ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
@@ -4334,7 +4334,7 @@ public struct ClashRulePolicyPickerView<Icon: View>: View {
             }
         }
         if !filteredGroups.isEmpty || query.isEmpty {
-            Section("Groups") {
+            Section(header: Text("Groups")) {
                 ForEach(filteredGroups) {
                     policyRow($0.name, caption: ClashRulePolicyCaption.group($0.type, locale: locale))
                 }
@@ -4376,7 +4376,7 @@ public struct ClashRulePolicyPickerView<Icon: View>: View {
             }
         }
         if !filteredProxies.isEmpty {
-            Section("Proxies") {
+            Section(header: Text("Proxies")) {
                 ForEach(filteredProxies) {
                     policyRow($0.name, caption: .verbatim($0.type))
                 }
@@ -4475,15 +4475,15 @@ public struct ClashRulePolicyPickerView<Icon: View>: View {
                  
                  
                 Text(verbatim: ConfigurationRuleWords.targetName(name, locale: locale, copy: fieldCopy))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 Text(clash: caption)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer(minLength: 8)
             if name == current {
                 icon(.checkmark)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
             }
         }
         .frame(
@@ -4631,17 +4631,17 @@ private struct ClashRuleGeoValuePickerView<Icon: View>: View {
                         } label: {
                             HStack(spacing: ClashTheme.Spacing.row) {
                                 Text(displayValue(value))
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 if let name = regionName(value) {
                                     Text(name)
                                         .font(.subheadline)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundColor(.secondary)
                                         .lineLimit(1)
                                 }
                                 Spacer(minLength: 8)
                                 if value == current {
                                     icon(.checkmark)
-                                        .foregroundStyle(.tint)
+                                        .foregroundColor(Color.accentColor)
                                 }
                             }
                             .frame(
@@ -4809,11 +4809,11 @@ private struct ClashRuleSetPickerView<Icon: View>: View {
                         } label: {
                             HStack {
                                 Text(name)
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 Spacer(minLength: 8)
                                 if name == current {
                                     icon(.checkmark)
-                                        .foregroundStyle(.tint)
+                                        .foregroundColor(Color.accentColor)
                                 }
                             }
                             .frame(
@@ -4904,12 +4904,12 @@ private struct ClashRuleCatalogUnavailableView: View {
         VStack(spacing: ClashTheme.Spacing.compact) {
             Image(systemName: systemImage)
                 .font(.title2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(clash: .copy(title))
                 .font(.headline)
             Text(clash: .copy(detail))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -5106,13 +5106,13 @@ struct ClashOmittedRulesBody: View {
             ForEach(Array(rules.enumerated()), id: \.offset) { _, line in
                 Text(verbatim: line)
                     .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             ForEach(Array(ClashOmittedRulesCopy.sentences(rules: rules).enumerated()), id: \.offset) { _, sentence in
                 Text(clash: sentence)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

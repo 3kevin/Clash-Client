@@ -420,7 +420,7 @@ struct ClashMacApp: App {
                     model.profileImports.acceptPendingConfirmation()
                     model.navigationRequest = .profiles
                 }
-                Button("Don't Add", role: .cancel) {
+                Button("Don't Add") {
                     model.profileImports.declinePendingConfirmation()
                 }
             } message: {
@@ -10339,7 +10339,7 @@ private struct ClashMacPreferencesEnvironment: ViewModifier {
                 Button("Reopen Now") {
                     relaunchForLanguageChange()
                 }
-                Button("Later", role: .cancel) {}
+                Button("Later") {}
             } message: {
                 Text(
                     "The tunnel stays connected. The new language takes effect when Clash reopens."
@@ -11030,7 +11030,7 @@ private struct ClashMacOriginalNodeFormByName: View {
                  
                  
                 VStack(spacing: 12) {
-                    Text(clash: .copy("No Details")).foregroundStyle(.secondary)
+                    Text(clash: .copy("No Details")).foregroundColor(.secondary)
                     Button { done() } label: { Text(clash: .copy("Close")) }
                         .keyboardShortcut(.cancelAction)
                 }
@@ -11080,7 +11080,7 @@ private struct ClashMacOriginalNodeForm: View {
                 )
             } else if let failure {
                 VStack(spacing: 12) {
-                    Text(verbatim: failure).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    Text(verbatim: failure).foregroundColor(.secondary).multilineTextAlignment(.center)
                     Button { done() } label: { Text(clash: .copy("Close")) }
                 }
                 .padding(24)

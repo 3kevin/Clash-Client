@@ -59,18 +59,17 @@ private struct ClashProxiesHomeCardRhythm: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
             content
-                .listSectionSpacing(ClashTheme.Spacing.section)
-                .contentMargins(
-                    .top,
+                ClashTheme.Spacing.section
+                Color.                    .top,
                     ClashTheme.Spacing.section - Self.toolbarSafeAreaPadding,
                     for: .scrollContent
-                )
+                
         } else if #available(iOS 17.0, *) {
              
              
              
              
-            content.listSectionSpacing(ClashTheme.Spacing.section)
+            contentClashTheme.Spacing.section
         } else {
             content
         }

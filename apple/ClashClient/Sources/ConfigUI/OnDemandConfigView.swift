@@ -207,7 +207,7 @@ struct OnDemandConfigView: View {
             }
             .disabled(isLast)
             .accessibilityIdentifier("onDemand.rule.moveDown")
-            Button(role: .destructive) {
+            Button {
                 var next = draft
                 OnDemandRuleSurgery.remove(&next.rules, id: id)
                 commit(next)
@@ -337,7 +337,7 @@ struct OnDemandRuleRowLabel: View {
             if let conditions = rule.conditions(locale: locale) {
                 Text(verbatim: conditions)
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(2)
             }
         }
@@ -386,7 +386,7 @@ private struct OnDemandRuleEditor: View {
 
     var body: some View {
         ClashMacSettingsFormContainer {
-            Section("Action") {
+            Section(header: Text("Action")) {
                 Picker("Action", selection: $draft.action) {
                     ForEach(OnDemandRuleAction.allCases) { action in
                         Text(clash: .copy(action.title)).tag(action)
@@ -415,7 +415,7 @@ private struct OnDemandRuleEditor: View {
                 Text("Leave empty to ignore SSID. Use Connect for inclusion or Disconnect for exclusion.")
             }
 
-            Section("DNS Search Domain Match") {
+            Section(header: Text("DNS Search Domain Match")) {
                 StringListEditor(
                     items: $draft.dnsSearchDomains,
                     itemTitle: "Domain",
@@ -446,7 +446,7 @@ private struct OnDemandRuleEditor: View {
                 )
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.mono : .caption.monospaced())
                     .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("onDemand.rule.probeURL")
             } header: {
@@ -473,7 +473,7 @@ private struct OnDemandRuleEditor: View {
                                      ? Text("Add match domains")
                                      : Text(verbatim: rule.matchDomains.joined(separator: ", ")))
                                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                                     .lineLimit(2)
                             }
                         }
@@ -532,7 +532,7 @@ private struct OnDemandRuleEditor: View {
                     Text(clash: .copy(action.title))
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         }
         .toolbar {
             ToolbarItemGroup(placement: .clashNavigationTrailing) {
@@ -629,7 +629,7 @@ private struct OnDemandEvaluateRuleEditor: View {
 
     var body: some View {
         ClashMacSettingsFormContainer {
-            Section("Action") {
+            Section(header: Text("Action")) {
                 Picker("Action", selection: $draft.action) {
                     ForEach(OnDemandEvaluateAction.allCases) { action in
                         Text(clash: .copy(action.title)).tag(action)
@@ -671,7 +671,7 @@ private struct OnDemandEvaluateRuleEditor: View {
                 .accessibilityIdentifier("onDemand.evaluate.probeURL")
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.mono : .caption.monospaced())
                     .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
             } header: {
                 Text("Evaluation Probe URL")

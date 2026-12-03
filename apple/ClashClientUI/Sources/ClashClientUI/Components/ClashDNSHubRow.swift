@@ -40,7 +40,7 @@ struct ClashDNSHubRow: View {
             Spacer(minLength: ClashTheme.Spacing.compact)
             if let value {
                 Text(clash: .copy(value))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
             }
         }
@@ -61,7 +61,7 @@ struct ClashDNSHubRow: View {
                 if !detail.isEmpty {
                     Text(clash: .copy(detail))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(
                             horizontal: false,
                             vertical: true
@@ -72,7 +72,7 @@ struct ClashDNSHubRow: View {
             if let value {
                 Text(clash: .copy(value))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .padding(.vertical, 2)

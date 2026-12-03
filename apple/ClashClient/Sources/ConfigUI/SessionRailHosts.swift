@@ -398,7 +398,7 @@ struct ProxiesOverviewHost: View {
                 set: { if !$0 { providerUpdateFailure = nil } }
             )
         ) {
-            Button("OK", role: .cancel) { providerUpdateFailure = nil }
+            Button("OK") { providerUpdateFailure = nil }
         } message: {
             Text(clash: providerUpdateFailure ?? .verbatim(""))
         }
@@ -409,7 +409,7 @@ struct ProxiesOverviewHost: View {
                 set: { if !$0 { providerUpdateDeferred = nil } }
             )
         ) {
-            Button("OK", role: .cancel) { providerUpdateDeferred = nil }
+            Button("OK") { providerUpdateDeferred = nil }
         } message: {
              
             Text(clash: providerUpdateDeferred ?? .verbatim(""))

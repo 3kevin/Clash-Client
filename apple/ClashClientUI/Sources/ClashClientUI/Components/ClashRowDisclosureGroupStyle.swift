@@ -32,7 +32,7 @@ public struct ClashRowDisclosureGroupStyle: DisclosureGroupStyle {
                 HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.tight) {
                     Image(systemName: ClashSymbol.chevronForward.rawValue)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
                     configuration.label
                     Spacer(minLength: 0)
@@ -105,7 +105,7 @@ public struct ClashLibraryDisclosureGroupStyle: DisclosureGroupStyle {
                         .frame(width: 44, height: 44)
                         .accessibilityHidden(true)
                 }
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
             }

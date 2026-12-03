@@ -394,13 +394,13 @@ struct CustomNodesView: View {
              
              
              
-            Button("Discard", role: .destructive) {
+            Button("Discard") {
                 discardEdits()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                     dismiss()
                 }
             }
-            Button("Keep Editing", role: .cancel) {}
+            Button("Keep Editing") {}
         } message: {
             Text("These nodes have changes that have not been saved.")
         }
@@ -410,7 +410,7 @@ struct CustomNodesView: View {
             ClashCopy.key("Could Not Save"),
             isPresented: showsError
         ) {
-            Button("OK", role: .cancel) {
+            Button("OK") {
                 errorMessage = ""
                 writeTheRestAfterRefusal()
             }
@@ -502,7 +502,7 @@ struct CustomNodesView: View {
                     Text(clash: pasteRefusal.reason)
                         .font(.subheadline)
                     if let words = pasteRefusal.coreSentence {
-                        Text(verbatim: words).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(verbatim: words).font(.footnote).foregroundColor(.secondary).textSelection(.enabled)
                     }
                 }
                 .padding(.vertical, 2)
@@ -548,7 +548,7 @@ struct CustomNodesView: View {
                 if !fieldsLeftBehind.isEmpty {
                     Text(clash: .copy(fieldsLeftBehind))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("custom-nodes.pasted.fields-left-behind")
                 }
             }
@@ -766,7 +766,7 @@ struct CustomNodesView: View {
             } else {
                 VStack(spacing: ClashTheme.Spacing.row) {
                     Text(clash: .copy("This node no longer exists."))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     ClashOpeningCancelButton()
                 }
                 .clashPageTitle("Custom Nodes")
@@ -1087,7 +1087,7 @@ struct CustomNodesView: View {
             Spacer(minLength: 8)
             Text(type)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
     }
 

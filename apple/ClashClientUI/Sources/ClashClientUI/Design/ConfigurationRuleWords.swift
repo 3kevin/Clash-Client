@@ -331,13 +331,13 @@ public struct ConfigurationRuleRow: View {
         HStack(spacing: ClashTheme.Spacing.compact) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: words.match)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 if !words.kind.isEmpty {
                     Text(verbatim: words.kind)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
@@ -345,7 +345,7 @@ public struct ConfigurationRuleRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if let target = words.target, !target.isEmpty {
                 Text(verbatim: target)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
@@ -370,7 +370,7 @@ public struct ConfigurationRuleDisclosure: View {
     public var body: some View {
         Image(systemName: ClashSymbol.chevronForward.rawValue)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.tertiary)
+            .foregroundColor(Color(UIColor.tertiaryLabel))
             .accessibilityHint(Text(verbatim: copy.rulePhrase("opens", language: .init(locale: locale)) ?? ""))
     }
 }

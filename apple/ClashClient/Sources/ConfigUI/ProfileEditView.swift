@@ -483,7 +483,7 @@ struct ProfileEditView: View {
                         ProgressView()
                         Text(clash: .copy("Opening Editor"))
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         Spacer()
                     }
                     .accessibilityIdentifier("profile.sourceEditor.loading")
@@ -491,7 +491,7 @@ struct ProfileEditView: View {
                     VStack(spacing: 0) {
                         if savesIndependentSource {
                             Text("Changing nodes, groups or rules here makes this profile independent of source updates.")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundColor(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, ClashTheme.Spacing.standard)
                         }
@@ -502,7 +502,7 @@ struct ProfileEditView: View {
                         Spacer()
                         Text("The source is downloaded on first Sync or activation.")
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                         Spacer()
                     }
@@ -587,7 +587,7 @@ struct ProfileEditView: View {
                         ClashStatusMessage(text: .copy("Unsaved edits from last time were restored."), kind: .information)
                             .accessibilityIdentifier("profile.edit.restored")
                         Spacer(minLength: 0)
-                        Button("Discard", role: .destructive) {
+                        Button("Discard") {
                             rawText = originalRawText
                             SourceEditDrafts.shared.clear(key: draftKey)
                             showsRestoredDraft = false
@@ -664,11 +664,11 @@ struct ProfileEditView: View {
                     Task { await persist() }
                 }
             }
-            Button("Discard", role: .destructive) {
+            Button("Discard") {
                 SourceEditDrafts.shared.clear(key: draftKey)
                 dismissPresentation()
             }
-            Button("Keep Editing", role: .cancel) {}
+            Button("Keep Editing") {}
         } message: {
             Text("This source has changes that have not been saved.")
         }
@@ -685,7 +685,7 @@ struct ProfileEditView: View {
             }
              
              
-            Button("Cancel", role: .cancel) { settleDeparture(false) }
+            Button("Cancel") { settleDeparture(false) }
         } message: {
             Text(
                 "This profile updates from its profile URL. The next update overwrites what you edited here."
@@ -987,7 +987,7 @@ struct ClashBarFadesWhileTyping: ViewModifier {
     func body(content: Content) -> some View {
 #if os(iOS)
         barHidden(content)
-            .overlay(alignment: .top) {
+            .compatOverlay(alignment: .top) {
                 if typing {
                     Color.clear
                         .frame(height: 24)

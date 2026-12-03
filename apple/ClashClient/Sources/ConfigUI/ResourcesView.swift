@@ -382,7 +382,7 @@ private struct GeoResourceSection: View {
                         .font(.body)
                     Text(statusLine)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 Spacer(minLength: 0)
             }
@@ -390,12 +390,12 @@ private struct GeoResourceSection: View {
             .accessibilityIdentifier("resource.status.\(entry.resource.rawValue)")
             Text(url)
                 .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.mono : .caption.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(2)
             if urlIsTheConfigurations {
                 Text(clash: .copy("Set by the configuration in use."))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             ClashGlassEffectContainer(spacing: ClashTheme.Spacing.row) {
                 HStack(spacing: ClashTheme.Spacing.row) {

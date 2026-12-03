@@ -237,7 +237,7 @@ private struct MyRuleSetDetail: View {
             }
             Section {
                 if usedBy.isEmpty {
-                    Text(clash: .copy(ConfigurationRuleSetDetailSnapshot.noUsersKey)).foregroundStyle(.secondary)
+                    Text(clash: .copy(ConfigurationRuleSetDetailSnapshot.noUsersKey)).foregroundColor(.secondary)
                         .accessibilityIdentifier("configuration.rule-set-detail.used-by.none")
                 }
                 ForEach(Array(usedBy.enumerated()), id: \.offset) { _, name in
@@ -245,7 +245,7 @@ private struct MyRuleSetDetail: View {
                 }
             } header: { Text(clash: .copy(ConfigurationRuleSetDetailSnapshot.usersHeaderKey)) }
             Section {
-                Button("Delete Rule Set", role: .destructive, action: delete)
+                Button("Delete Rule Set", action: delete)
                     .accessibilityIdentifier("configuration.rule-set-detail.delete")
             } footer: {
                 if case .allowed(let note?) = snapshot.deletion {
@@ -254,7 +254,7 @@ private struct MyRuleSetDetail: View {
             }
             if let failure {
                 Section {
-                    Text(clash: failure).foregroundStyle(.orange)
+                    Text(clash: failure).foregroundColor(.orange)
                         .accessibilityIdentifier("configuration.rule-set-detail.failure")
                 }
             }
@@ -295,9 +295,9 @@ private struct MyRuleSetDetail: View {
 
     private func valueRow(_ title: String, value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
-            Text(clash: .copy(title)).foregroundStyle(.primary)
+            Text(clash: .copy(title)).foregroundColor(.primary)
             Spacer(minLength: ClashTheme.Spacing.row)
-            Text(verbatim: value).foregroundStyle(.secondary)
+            Text(verbatim: value).foregroundColor(.secondary)
         }
     }
 
@@ -417,7 +417,7 @@ private struct CollectionRuleSetDetail: View {
             }
             Section {
                 if snapshot.usedBy.isEmpty {
-                    Text(clash: .copy(ConfigurationRuleSetDetailSnapshot.noUsersKey)).foregroundStyle(.secondary)
+                    Text(clash: .copy(ConfigurationRuleSetDetailSnapshot.noUsersKey)).foregroundColor(.secondary)
                         .accessibilityIdentifier("configuration.rule-set-detail.used-by.none")
                 }
                 ForEach(Array(snapshot.usedBy.enumerated()), id: \.offset) { _, name in
@@ -436,7 +436,7 @@ private struct CollectionRuleSetDetail: View {
             deletionSection(snapshot)
             if let failure {
                 Section {
-                    Text(clash: failure).foregroundStyle(.orange)
+                    Text(clash: failure).foregroundColor(.orange)
                         .accessibilityIdentifier("configuration.rule-set-detail.failure")
                 }
             }
@@ -503,7 +503,7 @@ private struct CollectionRuleSetDetail: View {
                 Text(clash: .copy("Local")).accessibilityIdentifier("configuration.rule-set-detail.local")
             }
             if snapshot.deletesSource {
-                Button("Delete Source", role: .destructive) { deletingSource = true }
+                Button("Delete Source") { deletingSource = true }
                     .accessibilityIdentifier("configuration.rule-set-detail.delete-source")
             }
         } header: {
@@ -513,7 +513,7 @@ private struct CollectionRuleSetDetail: View {
                 Text(verbatim: reader.status(locale: locale))
                     .accessibilityIdentifier("configuration.rule-set-detail.status")
                 if let error = reader.shownError {
-                    Text(verbatim: error).foregroundStyle(.red)
+                    Text(verbatim: error).foregroundColor(.red)
                 }
             }
         }
@@ -528,7 +528,7 @@ private struct CollectionRuleSetDetail: View {
     private func deletionSection(_ snapshot: ConfigurationRuleSetDetailSnapshot) -> some View {
         let refusal: String? = { if case .refused(let reason) = snapshot.deletion { return reason }; return nil }()
         return Section {
-            Button("Delete Rule Set", role: .destructive) { deleting = true }
+            Button("Delete Rule Set") { deleting = true }
                 .disabled(refusal != nil)
                 .accessibilityIdentifier("configuration.rule-set-detail.delete")
         } footer: {
@@ -543,9 +543,9 @@ private struct CollectionRuleSetDetail: View {
 
     private func valueRow(_ title: String, value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
-            Text(clash: .copy(title)).foregroundStyle(.primary)
+            Text(clash: .copy(title)).foregroundColor(.primary)
             Spacer(minLength: ClashTheme.Spacing.row)
-            Text(verbatim: value).foregroundStyle(.secondary)
+            Text(verbatim: value).foregroundColor(.secondary)
         }
     }
 

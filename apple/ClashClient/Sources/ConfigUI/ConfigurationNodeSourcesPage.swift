@@ -669,7 +669,7 @@ struct ConfigurationNodeSourcesPage: View {
     var body: some View {
         List {
             if let failure = sources.failure {
-                Section { Text(verbatim: failure).foregroundStyle(.red) }
+                Section { Text(verbatim: failure).foregroundColor(.red) }
             }
             if sources.isOriginal {
                 OriginalNodeSourcesSections(session: original, configurationName: sources.configurationName,
@@ -729,11 +729,11 @@ struct ConfigurationNodeSourcesPage: View {
                 .accessibilityIdentifier("configuration.sources.dialer.skip")
         }
         .onAppear { quickAdd.onNodeSourceAdded = { switchOn($0.id) } }
-        .clashProductModal(isPresented: $showsNewNode, role: .page) {
+        .clashProductModal(isPresented: $showsNewNode) {
             ConfigurationNewNodeAdapter(model: model, library: nil, changed: { _ in }, close: { showsNewNode = false },
                                         added: { switchOn($0.id) })
         }
-        .clashProductModal(isPresented: $showsNewChain, role: .page) {
+        .clashProductModal(isPresented: $showsNewChain) {
             ConfigurationChainEditor(model: model, existing: nil, accept: { payload in
                 guard let store = model.configurationLibraryStore else { throw ConfigurationLibraryError.unreadable }
                 let generation = try await Task.detached { try store.snapshot().generation }.value
@@ -849,7 +849,7 @@ struct NodeSourceRowLabel: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: row.label)
             if let detail = row.detail {
-                Text(clash: detail).font(.footnote).foregroundStyle(.secondary)
+                Text(clash: detail).font(.footnote).foregroundColor(.secondary)
             }
         }
     }
@@ -864,12 +864,12 @@ struct NodeSourceInfoButton: View {
         Button(action: open) {
             Image(systemName: ClashSymbol.infoCircle.name)
                 .font(.title3)
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .frame(width: ClashClientUI.ClashTheme.Control.minimumHitTarget,
                        height: ClashClientUI.ClashTheme.Control.minimumHitTarget)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .accessibilityLabel(Text(clash: .copy("Details")))
         .accessibilityIdentifier("configuration-editor.sources.info.\(id)")
     }

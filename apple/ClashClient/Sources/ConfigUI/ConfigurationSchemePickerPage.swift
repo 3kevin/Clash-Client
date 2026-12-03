@@ -408,12 +408,12 @@ struct ConfigurationSchemePickerPage: View {
             Button { detail = row.detailID; showsDetail = true } label: {
                 Image(systemName: ClashSymbol.infoCircle.name)
                     .font(.title3)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .frame(width: ClashClientUI.ClashTheme.Control.minimumHitTarget,
                            height: ClashClientUI.ClashTheme.Control.minimumHitTarget)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityLabel(Text(clash: .copy("Details")))
             .accessibilityIdentifier("configuration.scheme-picker.info.\(row.id)")
         }
@@ -449,8 +449,8 @@ struct ConfigurationSchemePickerPage: View {
             }
             .frame(width: 24, height: 24)
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
-                Text(clash: title).foregroundStyle(greyed ? .secondary : .primary)
-                Text(verbatim: detail).font(.caption).foregroundStyle(.secondary)
+                Text(clash: title).foregroundColor(greyed ? .secondary : .primary)
+                Text(verbatim: detail).font(.caption).foregroundColor(.secondary)
             }
             Spacer(minLength: 0)
         }

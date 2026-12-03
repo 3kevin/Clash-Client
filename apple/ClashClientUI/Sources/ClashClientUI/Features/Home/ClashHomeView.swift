@@ -502,7 +502,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                             ? .headline.weight(.bold)
                             : .title2.weight(.bold)
                     )
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                  
                  
                  
@@ -512,7 +512,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                         ? .headline.weight(.bold)
                         : .title2.weight(.bold)
                 )
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                  
                  
@@ -527,14 +527,14 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                 case .picker:
                     icon(.chevronDown)
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 case .add:
                      
                      
                      
                     icon(.plusCircle)
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(.tint)
+                        .foregroundColor(Color.accentColor)
                 }
             }
             .contentShape(Rectangle())
@@ -613,7 +613,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
             }
         }
         .font(.subheadline)
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -715,7 +715,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                     if issueLine.differs(from: measured) { issueLine = measured }
                 })
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .contentShape(Rectangle())
              
              
@@ -723,7 +723,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
              
              
              
-            .foregroundStyle(Self.issueTint)
+            .foregroundColor(Self.issueTint)
             .accessibilityIdentifier("home.connection.reason")
              
              
@@ -850,7 +850,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                             )
                         )
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("home.cards.empty")
@@ -868,7 +868,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                 .padding(.vertical, ClashTheme.Spacing.compact)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .accessibilityIdentifier("home.cards.customize")
         }
     }
@@ -972,7 +972,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                 .padding(.vertical, ClashTheme.Spacing.compact)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(.tint)
+            .foregroundColor(Color.accentColor)
             .accessibilityIdentifier(
                 "home.modify.view-runtime-config"
             )
@@ -1004,7 +1004,7 @@ public struct ClashHomeView<Icon: View>: View, Equatable {
                     }
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 Button {
                     send(.openProfiles)
                 } label: {
@@ -1107,7 +1107,7 @@ private struct ClashHomeGlassSpinnerStyle: ViewModifier {
         if #available(iOS 26.0, macOS 26.0, tvOS 26.0, *) {
             return AnyView(content.buttonStyle(.glass))
         }
-        return AnyView(content.buttonStyle(.bordered))
+        return AnyView(content.buttonStyle(CompatBorderedButtonStyle()))
     }
 }
 
@@ -1134,7 +1134,7 @@ private struct ClashHomeCapsuleButtonShape: ViewModifier {
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(macOS 14.0, *) {
-            content.buttonBorderShape(.capsule)
+            contentColor.capsule
         } else {
             content
         }
@@ -1578,7 +1578,7 @@ private struct ClashHomeTrafficCard<Icon: View>: View {
         return HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
             icon(symbol)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(tint)
+                .foregroundColor(tint)
             Text(rate)
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
@@ -1592,7 +1592,7 @@ private struct ClashHomeTrafficCard<Icon: View>: View {
          
          
          
-        .background(alignment: .bottom) {
+        .compatBackground(alignment: .bottom) {
             if moving {
                 ClashRateSparkline(series: [.init(values: history, tint: tint)])
                     .frame(height: 18)
@@ -1730,9 +1730,9 @@ private struct ClashHomeTrafficCard<Icon: View>: View {
             Label {
                 Text(ClashCopy.key(title))
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             } icon: {
-                icon(symbol).foregroundStyle(tint)
+                icon(symbol).foregroundColor(tint)
             }
              
              
@@ -1745,7 +1745,7 @@ private struct ClashHomeTrafficCard<Icon: View>: View {
                 verbatim: "\(total) \(ClashCopy.string("total", locale: locale))"
             )
             .font(.caption)
-            .foregroundStyle(.tertiary)
+            .foregroundColor(Color(UIColor.tertiaryLabel))
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.8)
@@ -1821,7 +1821,7 @@ private struct ClashHomeExternalIPCard<Icon: View>: View {
             Button(action: open) {
                 icon(.chevronForward)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text(clash: .verbatim(openSpeech)))
@@ -1851,7 +1851,7 @@ private struct ClashHomeExternalIPCard<Icon: View>: View {
                 } else {
                     Text(ClashCopy.key(snapshot.isChecking ? "Checking…" : "Connect Clash to check"))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
             }
@@ -1865,10 +1865,10 @@ private struct ClashHomeExternalIPCard<Icon: View>: View {
         Button(action: refresh) {
             icon(.arrowClockwise)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(
+                .foregroundColor(
                     snapshot.canRefresh
-                        ? AnyShapeStyle(.tint)
-                        : AnyShapeStyle(.secondary)
+                        ? Color.tint
+                        : Color.secondary
                 )
         }
         .buttonStyle(.plain)
@@ -1917,7 +1917,7 @@ private struct ClashHomeExternalIPCard<Icon: View>: View {
                  
                 Text(snapshot.address ?? "—")
                     .font(.title3.weight(.semibold).monospaced())
-                    .foregroundStyle(
+                    .foregroundColor(
                         snapshot.address == nil ? .secondary : .primary
                     )
                     .lineLimit(1)
@@ -1937,7 +1937,7 @@ private struct ClashHomeExternalIPCard<Icon: View>: View {
                     }
                 }
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(1)
                 .accessibilityHidden(open != nil)
             }
@@ -1961,7 +1961,7 @@ private struct ClashHomeExternalIPCard<Icon: View>: View {
     private var idleHint: some View {
         Text(ClashCopy.key("Connect Clash to check"))
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
     }
 }
@@ -1977,7 +1977,7 @@ private struct ClashHomeOneRowAddress: View {
     var body: some View {
         Text(address)
             .font(.body.weight(.semibold).monospaced())
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
             .lineLimit(1)
             .minimumScaleFactor(0.3)
             .truncationMode(.middle)
@@ -2070,7 +2070,7 @@ private struct ClashHomeLANIPCard<Icon: View>: View {
         Button(action: refresh) {
             icon(.arrowClockwise)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
         }
         .buttonStyle(.plain)
          
@@ -2090,7 +2090,7 @@ private struct ClashHomeLANIPCard<Icon: View>: View {
                 if address == nil {
                     Text(ClashCopy.key("Not on a local network"))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
                 refreshButton
@@ -2101,13 +2101,13 @@ private struct ClashHomeLANIPCard<Icon: View>: View {
             if let address {
                 Text(address)
                     .font(.title3.weight(.semibold).monospaced())
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 if withCaption {
                     Text(ClashCopy.key("This device"))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
             }
@@ -2179,7 +2179,7 @@ private struct ClashHomeRoutingCard<Icon: View>: View {
                 ) {
                     ClashHomeOneRowCardHeight(icon: icon)
                 }
-                .overlay {
+                .compatOverlay {
                     ClashHomeOutboundModePicker(
                         mode: mode,
                         symbol: Self.symbol(for:),
@@ -2277,11 +2277,11 @@ private struct ClashHomeRoutingCard<Icon: View>: View {
                                 isSelected ? .bold : .semibold
                             )
                         )
-                        .foregroundStyle(titleStyle(isSelected))
+                        .foregroundColor(titleStyle(isSelected))
                     if isSelected, !isCollapsingSelection {
                         Text(ClashCopy.key(subtitle))
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .fixedSize(
                                 horizontal: false,
                                 vertical: true
@@ -2350,8 +2350,8 @@ private struct ClashHomeRoutingCard<Icon: View>: View {
      
      
      
-    private func titleStyle(_ isSelected: Bool) -> AnyShapeStyle {
-        isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary)
+    private func titleStyle(_ isSelected: Bool) -> Color {
+        isSelected ? Color.tint : Color.primary
     }
 
      
@@ -2360,7 +2360,7 @@ private struct ClashHomeRoutingCard<Icon: View>: View {
      
      
     private var selectionFill: some View {
-        Rectangle().fill(.quaternary)
+        Rectangle().fill(Color(UIColor.quaternarySystemFill))
     }
 }
 
@@ -2455,7 +2455,7 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
     private var chevron: some View {
         icon(.chevronForward)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.tertiary)
+            .foregroundColor(Color(UIColor.tertiaryLabel))
     }
 
     private var summary: some View {
@@ -2481,7 +2481,7 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
                 if !compact, !snapshot.names.isEmpty {
                     ClashRegionalFlag.label(snapshot.names.joined(separator: " · "), pointSize: 12, relativeTo: .caption)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(
                             dynamicTypeSize.isAccessibilitySize ? 3 : 1
                         )
@@ -2510,7 +2510,7 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
     private func ruleSchemeSummary(_ scheme: ClashHomeRuleScheme) -> some View {
         Text(clash: scheme.name)
             .font(.title2.weight(.bold))
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
             .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
             .truncationMode(.middle)
             .accessibilityIdentifier("\(identifier).scheme")
@@ -2520,7 +2520,7 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
         Text(verbatim: scheme.countsLine(locale: locale, total: scheme.total))
             .font(.footnote)
             .monospacedDigit()
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
             .accessibilityIdentifier("\(identifier).schemeCounts")
     }
@@ -2552,14 +2552,14 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
      
     private func countLabel(_ count: Int, font: Font = .title2.weight(.bold)) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Text(count, format: .number)
+            Text(verbatim: String(count))
                 .font(font)
                 .monospacedDigit()
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
             if let unit = snapshot.countUnit {
                 Text(clash: .copy(unit))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
          
@@ -2572,7 +2572,7 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
 
      
     private func spokenCount(_ count: Int) -> String {
-        let number = count.formatted(.number.locale(locale))
+        let number = ClashCopy.count(count, locale: locale)
         guard let unit = snapshot.countUnit else { return number }
         return "\(number) \(ClashCopy.string(unit, locale: locale))"
     }
@@ -2582,7 +2582,7 @@ private struct ClashHomeDomainCountCard<Icon: View>: View {
         if let breakdown = snapshot.breakdown {
             Text(breakdown)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .accessibilityIdentifier("\(identifier).breakdown")
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
                 .fixedSize(
@@ -2707,7 +2707,7 @@ private struct ClashHomeCardCustomizationView<Icon: View>: View {
                                 cardLabel(card)
                                 Spacer()
                                 icon(.plus)
-                                    .foregroundStyle(.tint)
+                                    .foregroundColor(Color.accentColor)
                             }
                              
                              
@@ -2729,7 +2729,7 @@ private struct ClashHomeCardCustomizationView<Icon: View>: View {
                          
                          
                          
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .accessibilityIdentifier(
                             "home.cards.available.\(card.rawValue)"
                         )

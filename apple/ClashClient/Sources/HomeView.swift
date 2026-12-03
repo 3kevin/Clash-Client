@@ -102,8 +102,8 @@ struct HomeView: View {
                 isPresented: $confirmsCoreRestart,
                 titleVisibility: .visible
             ) {
-                Button("Restart", role: .destructive) { forceRestartCore() }
-                Button("Cancel", role: .cancel) {}
+                Button("Restart") { forceRestartCore() }
+                Button("Cancel") {}
             } message: {
                 Text("The VPN will disconnect briefly while the system restarts the packet tunnel.")
             }

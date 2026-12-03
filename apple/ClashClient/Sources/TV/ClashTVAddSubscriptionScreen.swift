@@ -65,7 +65,7 @@ struct ClashTVAddSubscriptionScreen: View {
             Text("Profile URL")
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
              
              
              
@@ -83,26 +83,26 @@ struct ClashTVAddSubscriptionScreen: View {
             TextField("Profile URL", text: $urlText, prompt: Text("https://example.com/provider.yaml"))
                 .textContentType(.URL)
                 .keyboardType(.URL)
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
                 .font(.body.monospaced())
                 .onSubmit(add)
                 .accessibilityIdentifier("tvos.subscription.url")
             Text("Type on your phone instead — the keyboard is already waiting there.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             if let refusal {
                  
                  
                 Text(refusal.localizedForTelevision)
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundColor(.orange)
                     .accessibilityIdentifier("tvos.subscription.refusal")
             }
             Text("Rules")
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
                 .padding(.top, 8)
              
              
@@ -122,14 +122,14 @@ struct ClashTVAddSubscriptionScreen: View {
             }
             Text(Self.rulesExplanation)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text("Name")
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
                 .padding(.top, 8)
             TextField("Name", text: $nameText, prompt: Text("Optional"))
-                .textInputAutocapitalization(.words)
+                Color.words
                 .onSubmit(add)
                 .accessibilityIdentifier("tvos.subscription.name")
             Button("Add profile", action: add)
@@ -144,13 +144,13 @@ struct ClashTVAddSubscriptionScreen: View {
             Text("What happens")
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             Text(Self.whatHappens)
                 .font(.title3)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(Self.whatHappensDetail)
                 .font(.body)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)

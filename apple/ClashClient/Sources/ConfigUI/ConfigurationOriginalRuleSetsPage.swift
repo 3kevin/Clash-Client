@@ -144,7 +144,7 @@ struct ConfigurationOriginalRuleSetsPage: View {
         List {
             Section {
                 if snapshot.rows.isEmpty {
-                    Text(clash: ConfigurationEmptyList.sentence(for: "rule-providers")).foregroundStyle(.secondary)
+                    Text(clash: ConfigurationEmptyList.sentence(for: "rule-providers")).foregroundColor(.secondary)
                         .accessibilityIdentifier("configuration.original-rule-sets.empty")
                 }
                 ForEach(ConfigurationOriginalRuleSetsSnapshot.matching(snapshot.rows, query: search)) { row in
@@ -154,9 +154,9 @@ struct ConfigurationOriginalRuleSetsPage: View {
                             .configurationPushedAlertHost(session)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: row.name).foregroundStyle(.primary).lineLimit(1)
+                            Text(verbatim: row.name).foregroundColor(.primary).lineLimit(1)
                             if !row.detail.isEmpty {
-                                Text(verbatim: row.detail).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                                Text(verbatim: row.detail).font(.footnote).foregroundColor(.secondary).lineLimit(1)
                             }
                         }
                     }

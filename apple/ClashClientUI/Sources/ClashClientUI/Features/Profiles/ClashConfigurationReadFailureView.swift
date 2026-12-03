@@ -33,11 +33,11 @@ public struct ClashConfigurationReadFailureView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(clash: reason)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Button("Try Again", action: retry)
-                .buttonStyle(.bordered)
+                .buttonStyle(CompatBorderedButtonStyle())
                 .padding(.top, ClashTheme.Spacing.tight)
                 .accessibilityIdentifier("configuration.read-failure.retry")
         }

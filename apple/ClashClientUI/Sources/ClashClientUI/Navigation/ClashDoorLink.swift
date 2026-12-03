@@ -71,7 +71,7 @@ public struct ClashDoorLink<Route: Hashable, Destination: View, RowLabel: View>:
                     Spacer(minLength: 0)
                     Image(systemName: ClashSymbol.chevronForward.rawValue)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .contentShape(Rectangle())
             }
@@ -150,7 +150,7 @@ public struct ClashPayloadDoorLink<Destination: View, RowLabel: View>: View {
                     Spacer(minLength: 0)
                     Image(systemName: ClashSymbol.chevronForward.rawValue)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .contentShape(Rectangle())
             }

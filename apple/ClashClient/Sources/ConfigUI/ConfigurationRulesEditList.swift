@@ -592,7 +592,7 @@ struct ConfigurationRulesAddToRulesForm: View {
                     .environment(\.clashRuleTargetSearch, editor.targetSearchHook(locale: locale))
                     .safeAreaInset(edge: .bottom, spacing: 0) { noteLine }
             } else if let failure = editor.loadFailure {
-                List { Text(verbatim: failure).foregroundStyle(.secondary) }
+                List { Text(verbatim: failure).foregroundColor(.secondary) }
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -616,7 +616,7 @@ struct ConfigurationRulesAddToRulesForm: View {
         if let note {
             Text(verbatim: note)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                  
@@ -787,8 +787,8 @@ private struct ConfigurationRulesEditListContent: View {
             if !open, editor.isOriginal == true { Task { await session.reload() } }
         }
         .alert(Text(clash: .copy("Restore Initial Rules?")), isPresented: $confirmsRestore) {
-            Button(role: .destructive) { restore() } label: { Text(clash: .copy("Restore Initial Rules")) }
-            Button(role: .cancel) {} label: { Text(clash: .copy("Cancel")) }
+            Button { restore() } label: { Text(clash: .copy("Restore Initial Rules")) }
+            Button {} label: { Text(clash: .copy("Cancel")) }
         } message: {
             Text(clash: .copy("Removes the rules, renames and reordering added after the scheme was created. My Rule Sets stay."))
         }
@@ -797,7 +797,7 @@ private struct ConfigurationRulesEditListContent: View {
     private var reading: some View {
         Group {
             if let failure = editor.loadFailure {
-                List { Text(verbatim: failure).foregroundStyle(.secondary) }
+                List { Text(verbatim: failure).foregroundColor(.secondary) }
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -937,7 +937,7 @@ private struct ConfigurationRulesEditListContent: View {
                 Button { openScheme(final, original: page) } label: {
                     HStack(spacing: ClashTheme.Spacing.compact) {
                         Text(verbatim: ConfigurationRulesEditSnapshot.finalRow(final.raw, locale: locale))
-                            .foregroundStyle(.primary)
+                            .foregroundColor(.primary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                          
                          
@@ -972,7 +972,7 @@ private struct ConfigurationRulesEditListContent: View {
                         .disabled(session.isSaving || editor.saving)
                         .accessibilityIdentifier("configuration.rules-page.edit.text")
                 case .restoreInitialRules:
-                    Button(role: .destructive) { confirmsRestore = true } label: { Text(clash: .copy("Restore Initial Rules")) }
+                    Button { confirmsRestore = true } label: { Text(clash: .copy("Restore Initial Rules")) }
                         .disabled(editor.saving || editor.resetDocument == nil)
                         .accessibilityIdentifier("configuration.rules-page.edit.restore")
                 case .showGroupIcons:

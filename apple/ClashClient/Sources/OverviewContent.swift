@@ -77,7 +77,7 @@ struct DashboardCustomizationView: View {
                 Section {
                     if widgets.isEmpty {
                         Text("No optional cards. The Connection card always stays on Overview.")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                      
                      
@@ -102,7 +102,7 @@ struct DashboardCustomizationView: View {
                                     )
                             }
                             .buttonStyle(.plain)
-                            .foregroundStyle(.red)
+                            .foregroundColor(.red)
                             .accessibilityLabel("Remove \(widget.title)")
                             .accessibilityIdentifier("dashboard.remove.\(widget.rawValue)")
                         }
@@ -116,7 +116,7 @@ struct DashboardCustomizationView: View {
                 }
 
                 if !available.isEmpty {
-                    Section("Available Cards") {
+                    Section(header: Text("Available Cards")) {
                         ForEach(available) { widget in
                             Button {
                                 add(widget)

@@ -30,7 +30,7 @@ public extension View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(clash: .copy(title))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 if let subtitle {
                      
                      
@@ -38,7 +38,7 @@ public extension View {
                     HStack(spacing: ClashTheme.Spacing.compact) {
                         Text(clash: subtitle)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         if let adopt {
                             ClashInlineRowActionLink(action: adopt)
                         }
@@ -96,7 +96,7 @@ public struct ClashInlineRowActionLink: View {
         #if os(macOS)
         .buttonStyle(.link)
         #else
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         #endif
         .accessibilityIdentifier(action.identifier)
     }

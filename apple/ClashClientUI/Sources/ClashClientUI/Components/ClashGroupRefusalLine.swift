@@ -23,7 +23,7 @@ struct ClashGroupRefusalLine: View {
     var body: some View {
         let line = Text(clash: text)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
         if let detail {
             Button {
@@ -33,7 +33,7 @@ struct ClashGroupRefusalLine: View {
                     line
                     Image(systemName: "info.circle")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .contentShape(Rectangle())
             }
@@ -81,7 +81,7 @@ struct ClashGroupRefusalDetailCard: View {
                 .font(.headline)
             Text(verbatim: group)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(verbatim: detail)
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)

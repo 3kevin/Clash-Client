@@ -654,11 +654,11 @@ public struct ClashProfilesView<Icon: View, CapabilityContent: View>: View {
                                 }
                                 if report.needsAttention {
                                     Button("Details") { showsBatchDetails = true }
-                                        .foregroundStyle(.tint)
+                                        .foregroundColor(Color.accentColor)
                                         .accessibilityIdentifier("profile-center.update-details")
                                 }
                             }
-                            .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                            .font(.footnote).foregroundColor(.secondary).lineLimit(1)
                             .accessibilityIdentifier("profile-center.update-status")
                             .task(id: report.settledKey) {
                                 guard !report.isRunning, !report.needsAttention else { return }
@@ -935,7 +935,7 @@ public struct ClashProfilesView<Icon: View, CapabilityContent: View>: View {
                        failure.profileID == profile.id {
                         Text(clash: failure.message)
                             .font(.caption)
-                            .foregroundStyle(Color.red)
+                            .foregroundColor(Color.red)
                             .frame(
                                 maxWidth: .infinity,
                                 alignment: .leading
@@ -1085,7 +1085,7 @@ public struct ClashProfilesView<Icon: View, CapabilityContent: View>: View {
                                failure.profileID == profile.id {
                                 Text(clash: failure.message)
                                     .font(.caption)
-                                    .foregroundStyle(Color.red)
+                                    .foregroundColor(Color.red)
                                     .frame(
                                         maxWidth: .infinity,
                                         alignment: .leading
@@ -1250,13 +1250,13 @@ public struct ClashProfilesView<Icon: View, CapabilityContent: View>: View {
                 ) {
                     Text(clash: failure.message)
                         .font(.subheadline)
-                        .foregroundStyle(.red)
+                        .foregroundColor(.red)
                         .fixedSize(horizontal: false, vertical: true)
                     if failure.canRetry {
                         Button("Try Again") {
                             send(.retryFailure)
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(CompatBorderedButtonStyle())
                     }
                 }
                 .padding(ClashTheme.Spacing.standard)
@@ -1312,7 +1312,7 @@ public struct ClashProfilesView<Icon: View, CapabilityContent: View>: View {
     private var profileCountLabel: some View {
         Text(clash: profileCountTitle)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
     }
 
      
@@ -1350,7 +1350,7 @@ public struct ClashProfilesView<Icon: View, CapabilityContent: View>: View {
             }
             .font(.subheadline.weight(.medium))
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .disabled(snapshot.profiles.batchReport?.isRunning == true)
         .accessibilityIdentifier("profile-center.sync-all")
     }
@@ -1672,7 +1672,7 @@ private struct ClashProfileBadge: View {
         Text(clash: text)
             .font(.caption2)
             .lineLimit(1)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .padding(.horizontal, 5)
             .padding(.vertical, 1)
             .overlay(
@@ -1793,7 +1793,7 @@ private struct ClashProfileRow<
                                             : .regular
                                     )
                                 )
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                                 .lineLimit(1)
                                  
                                  
@@ -1828,7 +1828,7 @@ private struct ClashProfileRow<
                         } else if let note = profile.note {
                             Text(clash: note)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .lineLimit(1)
                         }
 
@@ -1839,7 +1839,7 @@ private struct ClashProfileRow<
                         if profile.source == .remote, profile.badges.isEmpty {
                             Text(clash: profile.sourceSummary)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                         }
@@ -1894,7 +1894,7 @@ private struct ClashProfileRow<
             } else if profile.isCurrent {
                 icon(.checkmark)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .accessibilityLabel(Text(clash: .copy("Current")))
                     .accessibilityIdentifier(
                         "profile-center.current.\(profile.id)"
@@ -1910,7 +1910,7 @@ private struct ClashProfileRow<
         rowLink {
             icon(presentsDetailModally ? .infoCircle : .chevronForward)
                 .font(presentsDetailModally ? .title3 : .caption.weight(.semibold))
-                .foregroundStyle(presentsDetailModally ? AnyShapeStyle(Color.blue) : AnyShapeStyle(.tertiary))
+                .foregroundColor(presentsDetailModally ? Color.blue : Color(UIColor.tertiaryLabel))
                 .frame(
                     width: ClashTheme.Control.minimumHitTarget,
                     height: ClashTheme.Control.minimumHitTarget,
@@ -1918,7 +1918,7 @@ private struct ClashProfileRow<
                 )
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
          
          
         .accessibilityLabel(Text(clash: .format("%@ details", [profile.label])))
@@ -1950,7 +1950,7 @@ private struct ClashProfileRow<
                                         : .regular
                                 )
                             )
-                            .foregroundStyle(.primary)
+                            .foregroundColor(.primary)
                             .fixedSize(
                                 horizontal: false,
                                 vertical: true
@@ -1970,7 +1970,7 @@ private struct ClashProfileRow<
                     if profile.source == .remote {
                         Text(clash: profile.sourceSummary)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .lineLimit(2)
                             .truncationMode(.middle)
                             .fixedSize(
@@ -2006,11 +2006,11 @@ private struct ClashProfileRow<
                 HStack(spacing: ClashTheme.Spacing.row) {
                     Text("Details")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                     Spacer()
                     icon(presentsDetailModally ? .infoCircle : .chevronForward)
                         .font(presentsDetailModally ? .title3 : .caption.weight(.semibold))
-                        .foregroundStyle(presentsDetailModally ? AnyShapeStyle(Color.blue) : AnyShapeStyle(.tertiary))
+                        .foregroundColor(presentsDetailModally ? Color.blue : Color(UIColor.tertiaryLabel))
                         .accessibilityHidden(true)
                 }
                 .padding(.horizontal, ClashTheme.Spacing.standard)
@@ -2109,7 +2109,7 @@ private struct ClashProfileDetailView<
     private func failureLine(_ message: ClashDisplayText) -> some View {
             Text(clash: message)
                 .font(.caption)
-                .foregroundStyle(.red)
+                .foregroundColor(.red)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, ClashTheme.Spacing.standard)
                 .padding(.bottom, ClashTheme.Spacing.tight)
@@ -2218,23 +2218,23 @@ private struct ClashProfileDetailView<
             }
         }
         .alert(Text(clash: .copy("Go Back to the Link’s Content?")), isPresented: $confirmsFollowingLink) {
-            Button(role: .destructive) { saveSourceUpdates(profile, enabled: true) } label: {
+            Button { saveSourceUpdates(profile, enabled: true) } label: {
                 Text(clash: .copy("Go Back"))
             }
             .accessibilityIdentifier("profile-detail.configuration-source-updates.confirm")
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text(clash: .copy("What was changed in this configuration here will be replaced."))
         }
         .confirmationDialog(Text(clash: .copy("Go Back to the Link’s Content?")), isPresented: $asksForFollowedLink,
                             titleVisibility: .visible) {
             ForEach(profile.linksToPick, id: \.id) { link in
-                Button(role: .destructive) { followLink(profile, link: link.id) } label: {
+                Button { followLink(profile, link: link.id) } label: {
                     Text(clash: .format("Follow “%@”", [link.label]))
                 }
                 .accessibilityIdentifier("profile-detail.configuration-source-updates.link")
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text(clash: .copy("What was changed in this configuration here will be replaced."))
         }
@@ -2259,7 +2259,7 @@ private struct ClashProfileDetailView<
             Button("Export Text") {
                 send(.export(id: profile.id))
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text(
                 "Imported certificate files are not included. Everything else — your credentials included — is exported as plaintext."
@@ -2358,7 +2358,7 @@ private struct ClashProfileDetailView<
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
             Text(clash: title)
             Spacer(minLength: ClashTheme.Spacing.row)
-            value.foregroundStyle(.secondary)
+            value.foregroundColor(.secondary)
         }
     }
 
@@ -2368,7 +2368,7 @@ private struct ClashProfileDetailView<
         if let showsActionFailure, showsActionFailure.action == action {
             Text(clash: showsActionFailure.message)
                 .font(.footnote)
-                .foregroundStyle(.red)
+                .foregroundColor(.red)
                 .accessibilityIdentifier("profile-detail.action-failure")
         }
     }
@@ -2411,7 +2411,7 @@ private struct ClashProfileDetailView<
                 Spacer()
                 if profile.isCurrent {
                     Label { Text("In Use") } icon: { icon(.checkmarkCircleFill) }
-                        .foregroundStyle(.tint)
+                        .foregroundColor(Color.accentColor)
                         .accessibilityIdentifier("profile-detail.active")
                 }
             }
@@ -2435,7 +2435,7 @@ private struct ClashProfileDetailView<
             ClashStoredFailure(sourceUpdatesSwitch, key: profile.id) { failure in
                 Text(clash: .copy(failure))
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundColor(.red)
                     .accessibilityIdentifier("profile-detail.action-failure")
             }
         }
@@ -2446,7 +2446,7 @@ private struct ClashProfileDetailView<
         if let note = ClashProfileSnapshot.sourceUpdatesNote(state, canPickLink: canPickLink) {
             Text(clash: note)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("profile-detail.configuration-source-updates.note")
         }
@@ -2526,7 +2526,7 @@ private struct ClashProfileDetailView<
                         }
                     }
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -2547,7 +2547,7 @@ private struct ClashProfileDetailView<
                              
                             Text(verbatim: synced.formatted(.relative(presentation: .named)))
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .lineLimit(1)
                         }
                     }
@@ -2572,7 +2572,7 @@ private struct ClashProfileDetailView<
                         Text(verbatim: item.keyPath).font(.subheadline.monospaced())
                         Text(clash: heldBackLine(item))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: ClashTheme.Spacing.compact)
@@ -2581,7 +2581,7 @@ private struct ClashProfileDetailView<
                     } label: {
                         Text(clash: item.change == .removed ? .copy("Follow Removal") : .copy("Use New Value"))
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(CompatBorderedButtonStyle())
                     .accessibilityIdentifier("profile-detail.held-back.adopt.\(item.keyPath)")
                 }
                 .accessibilityElement(children: .contain)
@@ -2666,9 +2666,9 @@ private struct ClashProfileDetailView<
              
              
              
-            Button(role: .destructive) { showsDeleteConfirmation = true } label: {
+            Button { showsDeleteConfirmation = true } label: {
                 Label { Text("Delete Profile") } icon: { icon(.trash) }
-                    .foregroundStyle(Color.red.opacity(profile.canDelete ? 1 : 0.4))
+                    .foregroundColor(Color.red.opacity(profile.canDelete ? 1 : 0.4))
             }
             .disabled(!profile.canDelete)
             .accessibilityIdentifier("profile-detail.delete")
@@ -2682,7 +2682,7 @@ private struct ClashProfileDetailView<
         Section {
             Text(clash: snapshot.profiles.statusMessage)
                 .font(.subheadline)
-                .foregroundStyle(snapshot.profiles.failure == nil ? Color.secondary : Color.red)
+                .foregroundColor(snapshot.profiles.failure == nil ? Color.secondary : Color.red)
                 .accessibilityIdentifier("profile-detail.status")
         } header: {
             Text("Last Action")
@@ -2738,7 +2738,7 @@ private struct ClashProfileDetailView<
                                     .clashSpacedValueAlignment(typing: editingName)
                             } else {
                                 Text(profile.label)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                         }
                     }
@@ -2756,7 +2756,7 @@ private struct ClashProfileDetailView<
             if profile.source == .remote {
                 Text(clash: profile.sourceSummary)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(
                         dynamicTypeSize.isAccessibilitySize ? 2 : 1
                     )
@@ -2806,7 +2806,7 @@ private struct ClashProfileDetailView<
     private var identityTitle: some View {
         Text("IDENTITY")
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
     }
 
     private var activeProfileLabel: some View {
@@ -2816,7 +2816,7 @@ private struct ClashProfileDetailView<
             icon(.checkmarkCircleFill)
         }
         .font(.caption.weight(.semibold))
-        .foregroundStyle(.tint)
+        .foregroundColor(Color.accentColor)
         .accessibilityIdentifier("profile-detail.active")
     }
 
@@ -2827,13 +2827,13 @@ private struct ClashProfileDetailView<
         ) {
             Text("Name")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             if profile?.canRename == true {
                 nameEditor
                     .multilineTextAlignment(.leading)
             } else {
                 Text(profile?.label ?? "")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -2886,7 +2886,7 @@ private struct ClashProfileDetailView<
                     [String(profile.heldBackUpdates.count)]
                 ))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 ForEach(profile.heldBackUpdates) { item in
                     HStack(alignment: .top, spacing: ClashTheme.Spacing.row) {
@@ -2895,7 +2895,7 @@ private struct ClashProfileDetailView<
                                 .font(.subheadline.monospaced())
                             Text(clash: heldBackLine(item))
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: ClashTheme.Spacing.compact)
@@ -2904,7 +2904,7 @@ private struct ClashProfileDetailView<
                         } label: {
                             Text(clash: item.change == .removed ? .copy("Follow Removal") : .copy("Use New Value"))
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(CompatBorderedButtonStyle())
                         .accessibilityIdentifier("profile-detail.held-back.adopt.\(item.keyPath)")
                     }
                     .accessibilityElement(children: .contain)
@@ -2915,7 +2915,7 @@ private struct ClashProfileDetailView<
                 } label: {
                     Text(clash: .copy("Keep My Settings"))
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(CompatBorderedButtonStyle())
                 .accessibilityIdentifier("profile-detail.held-back.dismiss")
             }
             .padding(.vertical, ClashTheme.Spacing.standard)
@@ -2951,7 +2951,7 @@ private struct ClashProfileDetailView<
                     )
                     Text(lastSyncValue(profile))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
                 }
@@ -3078,9 +3078,9 @@ private struct ClashProfileDetailView<
                                  
                                  
                                  
-                                Text(clash: ClashProfileSnapshot.takenOverByScript).font(.footnote).foregroundStyle(.tertiary)
+                                Text(clash: ClashProfileSnapshot.takenOverByScript).font(.footnote).foregroundColor(Color(UIColor.tertiaryLabel))
                             } else if let name = profile.configurationSourceNames?.first, !name.isEmpty {
-                                Text(verbatim: name).font(.footnote).foregroundStyle(.secondary)
+                                Text(verbatim: name).font(.footnote).foregroundColor(.secondary)
                             }
                         }
                     }
@@ -3232,7 +3232,7 @@ private struct ClashProfileDetailView<
                         icon: icon
                     )
                 }
-                .overlay(alignment: .trailing) {
+                .compatOverlay(alignment: .trailing) {
                     if isDuplicating {
                         ProgressView()
                             .controlSize(.small)
@@ -3343,7 +3343,7 @@ private struct ClashProfileDetailView<
             fill: palette.card,
             separator: palette.separator
         ) {
-            Button(role: .destructive) {
+            Button {
                 showsDeleteConfirmation = true
             } label: {
                 ClashProfileActionRow(
@@ -3375,7 +3375,7 @@ private struct ClashProfileDetailView<
             ) {
                 Text(clash: snapshot.profiles.statusMessage)
                     .font(.subheadline)
-                    .foregroundStyle(
+                    .foregroundColor(
                         snapshot.profiles.failure == nil
                             ? Color.secondary
                             : Color.red
@@ -3572,7 +3572,7 @@ private struct ClashProfileReorderView: View {
                         if profile.isCurrent {
                             Text("In Use")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .frame(
@@ -3699,16 +3699,16 @@ private struct ClashProfileBatchReportView<Icon: View>: View {
                                 "\(report.items.count) of \(report.expectedCount) complete"
                             )
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         }
                     }
                     .padding(.vertical, ClashTheme.Spacing.tight)
                 }
 
-                Section("Results") {
+                Section(header: Text("Results")) {
                     if report.items.isEmpty, !report.isRunning {
                         Text("Nothing needed an update.")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     ForEach(report.items) { item in
                         HStack(
@@ -3716,7 +3716,7 @@ private struct ClashProfileBatchReportView<Icon: View>: View {
                             spacing: ClashTheme.Spacing.row
                         ) {
                             icon(symbol(for: item.state))
-                                .foregroundStyle(tint(for: item.state))
+                                .foregroundColor(tint(for: item.state))
                                 .frame(width: 24, height: 24)
                                 .accessibilityHidden(true)
                             VStack(
@@ -3731,7 +3731,7 @@ private struct ClashProfileBatchReportView<Icon: View>: View {
                                     )
                                 Text(clash: .copy(item.message))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                                     .fixedSize(
                                         horizontal: false,
                                         vertical: true
@@ -3739,7 +3739,7 @@ private struct ClashProfileBatchReportView<Icon: View>: View {
                                 if let code = item.diagnosticCode {
                                     Text(code)
                                         .font(.caption2.monospaced())
-                                        .foregroundStyle(.secondary)
+                                        .foregroundColor(.secondary)
                                 }
                             }
                             Spacer(
@@ -3752,7 +3752,7 @@ private struct ClashProfileBatchReportView<Icon: View>: View {
                                         .retryBatchItem(id: item.id)
                                     )
                                 }
-                                .buttonStyle(.borderless)
+                                .buttonStyle(CompatBorderlessButtonStyle())
                                 .accessibilityIdentifier(
                                     "batch.retry.\(item.id)"
                                 )
@@ -3770,7 +3770,7 @@ private struct ClashProfileBatchReportView<Icon: View>: View {
             .clashToolbarUnlessInPanel {
                 ToolbarItem(placement: .cancellationAction) {
                     if report.isRunning {
-                        Button("Cancel", role: .cancel) {
+                        Button("Cancel") {
                             send(.cancelBatch)
                         }
                         .accessibilityIdentifier("batch.cancel")
@@ -4025,7 +4025,7 @@ public struct ClashProfileActionRow<Icon: View>: View {
                     if let value {
                         Text(clash: value)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
@@ -4071,7 +4071,7 @@ public struct ClashProfileActionRow<Icon: View>: View {
             if let value {
                 Text(clash: value)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -4088,7 +4088,7 @@ public struct ClashProfileActionRow<Icon: View>: View {
     private var leadingIcon: some View {
         icon(symbol)
             .font(.body.weight(.medium))
-            .foregroundStyle(tint)
+            .foregroundColor(tint)
             .frame(width: 34, height: 34)
             .accessibilityHidden(true)
     }
@@ -4100,12 +4100,12 @@ public struct ClashProfileActionRow<Icon: View>: View {
         ) {
             Text(clash: title)
                 .font(.body)
-                .foregroundStyle(titleColor)
+                .foregroundColor(titleColor)
                 .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
                 Text(clash: subtitle)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -4118,7 +4118,7 @@ public struct ClashProfileActionRow<Icon: View>: View {
         if !ClashPlatformLayout.pageUsesSystemSettingsIdiom {
             icon(.chevronForward)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
                 .accessibilityHidden(true)
         }
     }
@@ -4195,13 +4195,13 @@ private struct ClashSubscriptionUsageView: View {
                             "\(compactBytes(subscription.usedBytes)) of \(compactBytes(subscription.totalBytes))"
                         )
                         .font(.caption)
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                     }
                     Spacer(minLength: ClashTheme.Spacing.compact)
                     if let used = Self.usedText(subscription) {
                         used
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .monospacedDigit()
@@ -4218,7 +4218,7 @@ private struct ClashSubscriptionUsageView: View {
                      
                     detailMetaLine
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
@@ -4293,7 +4293,7 @@ private struct ClashSubscriptionUsageView: View {
             }
             if let expiration = subscription.expiration {
                 Text("Expires \(dateString(expiration))")
-                    .foregroundStyle(expiryTint(expiration))
+                    .foregroundColor(expiryTint(expiration))
             }
         }
         .font(.caption2)

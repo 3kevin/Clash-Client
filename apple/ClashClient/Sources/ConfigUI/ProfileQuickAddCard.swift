@@ -565,7 +565,7 @@ struct ProfileQuickAddCard: View {
     private var linkField: some View {
         TextField("", text: $controller.state.text, prompt: Text(verbatim: "https://example.com/config.yaml"))
             .keyboardType(.URL)
-            .textInputAutocapitalization(.never)
+            Color.never
             .autocorrectionDisabled()
             .submitLabel(.done)
             .onSubmit { controller.submitTyped() }
@@ -578,7 +578,7 @@ struct ProfileQuickAddCard: View {
             ProgressView().controlSize(.small)
             Text(clash: .format("Downloading %@…", [host]))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .accessibilityIdentifier(identifiers.statusIdentifier)
     }
@@ -667,7 +667,7 @@ private struct ProfileQuickAddPresenters: ViewModifier {
 #endif
                             } label: {
                                 Label("Choose QR from Photos", systemImage: ClashSymbol.photo.name)
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                             }
                              
                              

@@ -19,7 +19,7 @@ struct ClashTVProfileRulesScreen: View {
     var body: some View {
         HStack(alignment: .top, spacing: 56) {
             List {
-                Section("Rules") {
+                Section(header: Text("Rules")) {
                     ForEach(ClashTVProfileRules.allCases) { choice in
                         Button {
                             let changed = Self.choose(choice, for: id, in: &store)
@@ -50,13 +50,13 @@ struct ClashTVProfileRulesScreen: View {
             Text("What happens")
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             Text(ClashTVAddSubscriptionScreen.rulesExplanation)
                 .font(.title3)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(Self.whenItApplies)
                 .font(.body)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)

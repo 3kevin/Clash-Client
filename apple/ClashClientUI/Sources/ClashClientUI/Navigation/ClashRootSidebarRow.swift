@@ -52,8 +52,8 @@ public struct ClashRootSidebarRow<Icon: View>: View {
         .frame(minHeight: minimumHeight)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, horizontalPadding)
-        .foregroundStyle(contentStyle)
-        .background {
+        .foregroundColor(contentStyle)
+        .compatBackground {
             Capsule()
                 .fill(
                     isSelected
@@ -94,7 +94,7 @@ public struct ClashRootSidebarRow<Icon: View>: View {
      
      
     private var contentStyle: AnyShapeStyle {
-        isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary)
+        isSelected ? Color.tint : Color.primary
     }
 
     private var title: some View {
@@ -109,7 +109,7 @@ public struct ClashRootSidebarRow<Icon: View>: View {
         HStack(spacing: 0) {
             Text(clash: .copy(destination.title))
                 .lineLimit(1)
-                .foregroundStyle(contentStyle)
+                .foregroundColor(contentStyle)
 #if os(macOS)
              
              

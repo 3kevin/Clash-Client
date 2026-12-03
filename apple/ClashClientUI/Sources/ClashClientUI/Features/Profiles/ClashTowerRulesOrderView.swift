@@ -96,7 +96,7 @@ public struct ClashTowerRulesOrderView: View {
                 if refreshing && results.query != current.query {
                     ProgressView("Searching…")
                 } else if !refreshing && visible.isEmpty {
-                    Text("No results").foregroundStyle(.secondary)
+                    Text("No results").foregroundColor(.secondary)
                 }
             } header: {
                 HStack {

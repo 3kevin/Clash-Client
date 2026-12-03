@@ -754,16 +754,16 @@ struct ScriptLibraryView: View {
     private func scriptRow(_ script: ConfigScript) -> some View {
         HStack(spacing: ClashTheme.Spacing.row) {
             ClashSymbolImage(symbol: .curlybraces)
-                .foregroundStyle(.purple)
+                .foregroundColor(.purple)
                 .frame(width: 24)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                  
                 Text(verbatim: script.label)
-                    .font(.body).foregroundStyle(.primary)
+                    .font(.body).foregroundColor(.primary)
                     .lineLimit(1).truncationMode(.tail)
                 Text(clash: ClashLibraryUsageCopy.text(ScriptLibrary.usage(ofScript: script.id, profiles: configurations)))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundColor(.secondary)
                     .lineLimit(1)
             }
         }
@@ -972,7 +972,7 @@ struct ScriptLibraryDetailPage: View {
             }
             Section {
                 if usedBy.isEmpty {
-                    Text(clash: ClashLibraryUsageCopy.text(.none)).foregroundStyle(.secondary)
+                    Text(clash: ClashLibraryUsageCopy.text(.none)).foregroundColor(.secondary)
                 } else {
                     ForEach(usedBy, id: \.self) { name in
                          
@@ -983,7 +983,7 @@ struct ScriptLibraryDetailPage: View {
                 ClashConfigurationLibraryHeader(title: .copy("Configurations Using It"))
             }
             Section {
-                Button(role: .destructive) {
+                Button {
                      
                      
                      
@@ -1129,7 +1129,7 @@ struct ScriptLibraryContentPage: View {
                 HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
                     Text(verbatim: row.line.map { ClashModuleScriptSourceView.number($0, width: width) }
                                  ?? String(repeating: "\u{2007}", count: width))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityHidden(true)
                     Text(verbatim: row.text)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1158,15 +1158,15 @@ private struct ScriptDetailValueRow: View {
     var body: some View {
         if #available(iOS 16.0, *) {
             LabeledContent {
-                Text(verbatim: value).foregroundStyle(.secondary).lineLimit(2)
+                Text(verbatim: value).foregroundColor(.secondary).lineLimit(2)
             } label: {
-                Text(ClashCopy.key(title)).foregroundStyle(.primary)
+                Text(ClashCopy.key(title)).foregroundColor(.primary)
             }
         } else {
             HStack {
-                Text(ClashCopy.key(title)).foregroundStyle(.primary)
+                Text(ClashCopy.key(title)).foregroundColor(.primary)
                 Spacer()
-                Text(verbatim: value).foregroundStyle(.secondary).lineLimit(2)
+                Text(verbatim: value).foregroundColor(.secondary).lineLimit(2)
             }
         }
     }
@@ -1590,11 +1590,11 @@ struct ScriptEditorView: View {
             Button("Save") {
                 persist()
             }
-            Button("Discard", role: .destructive) {
+            Button("Discard") {
                 draftSlot.clear()
                 dismissPresentation()
             }
-            Button("Keep Editing", role: .cancel) {}
+            Button("Keep Editing") {}
         } message: {
             Text("This script has changes that have not been saved.")
         }
@@ -1611,7 +1611,7 @@ struct ScriptEditorView: View {
             ClashStatusMessage(text: .copy("Unsaved edits from last time were restored."), kind: .information)
                 .accessibilityIdentifier("scripts.editor.restored")
             Spacer(minLength: 0)
-            Button("Discard", role: .destructive) { discardDraft() }
+            Button("Discard") { discardDraft() }
                 .font(.subheadline)
                 .accessibilityIdentifier("scripts.editor.restored.discard")
         }
@@ -2181,8 +2181,8 @@ struct ScriptManualPage: View {
                             ClashStatusMessage(text: .copy("Unsaved edits from last time were restored."), kind: .information)
                                 .accessibilityIdentifier("scripts.add.restored")
                             Spacer(minLength: 0)
-                            Button("Discard", role: .destructive) { discardDraft() }
-                                .buttonStyle(.borderless)
+                            Button("Discard") { discardDraft() }
+                                .buttonStyle(CompatBorderlessButtonStyle())
                                 .font(.subheadline)
                                 .accessibilityIdentifier("scripts.add.restored.discard")
                         }

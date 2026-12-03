@@ -51,7 +51,7 @@ struct OverviewCardHeader: View {
 
             Text(clash: .copy(title))
                 .font(.title2.weight(.semibold))
-                .foregroundStyle(tint)
+                .foregroundColor(tint)
         }
     }
 
@@ -94,7 +94,7 @@ struct OverviewValueRow: View {
                 VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                     Text(clash: title)
                     valueContent
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -104,7 +104,7 @@ struct OverviewValueRow: View {
                     Text(clash: title)
                     Spacer(minLength: ClashTheme.Spacing.row)
                     valueContent
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .multilineTextAlignment(.trailing)
                         .fixedSize(horizontal: false, vertical: true)
                 }

@@ -219,10 +219,10 @@ struct ProfileRoutePresetView: View {
                         ? "Saving applies tunnel and route settings to every profile and may restart the active tunnel."
                         : "Saving may restart the tunnel."))
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.footnote : .footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 } icon: {
                     Image(systemName: ClashSymbol.checkmarkShieldFill.name)
-                        .foregroundStyle(.green)
+                        .foregroundColor(.green)
                 }
             }
 
@@ -373,10 +373,10 @@ struct ProfileRoutePresetView: View {
             } else {
                 VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                     Text(clash: .copy(title))
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                     Text(clash: .copy(summary))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
         }
@@ -737,12 +737,12 @@ private struct ProfileRouteBehaviorView: View {
                 .accessibilityIdentifier(identifier)
             if !text.wrappedValue.isEmpty {
                 Text("sec")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         Text(clash: state.sourceLine)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
         }
     }
 }

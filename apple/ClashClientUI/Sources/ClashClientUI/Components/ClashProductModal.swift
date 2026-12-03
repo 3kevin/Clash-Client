@@ -380,7 +380,7 @@ private struct ClashProductModalPanel<Content: View>: View {
             .background(ClashProductModalSurface.canvas)
              
              
-            .overlay(alignment: .topTrailing) {
+            .compatOverlay(alignment: .topTrailing) {
                 ClashProductModalCloseGlyph(action: requestDismiss)
             }
             .background(
@@ -468,7 +468,7 @@ private struct ClashProductModalCloseGlyph: View {
         Button(action: action) {
             Image(systemName: ClashSymbol.xmark.rawValue)
                 .font(.title3.weight(.medium))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(
                     width: ClashTheme.MacOS.ProductModal.closeGlyphSize,
                     height: ClashTheme.MacOS.ProductModal.closeGlyphSize
@@ -734,7 +734,7 @@ private struct ClashProductModalSheetBody<Content: View>: View {
             .modifier(ClashProductModalFrame(role: role))
             .modifier(ClashProductModalSheetHeight(role: role))
             .background(ClashProductModalSurface.canvas)
-            .overlay(alignment: .topTrailing) {
+            .compatOverlay(alignment: .topTrailing) {
                 ClashProductModalCloseGlyph(action: dismiss)
             }
             .onExitCommand(perform: dismiss)
@@ -1349,7 +1349,7 @@ private struct ClashProductModalRootModifier: ViewModifier {
                                  
                                  
                                  
-                                .buttonStyle(.bordered)
+                                .buttonStyle(CompatBorderedButtonStyle())
                                 .controlSize(.small)
                                 .tint(.primary)
                                 .disabled(actionDisabled)
@@ -1369,7 +1369,7 @@ private struct ClashProductModalRootModifier: ViewModifier {
                     )
                     .padding(.horizontal, ClashTheme.Spacing.standard)
                     .background(ClashProductModalSurface.canvas)
-                    .overlay(alignment: .bottom) {
+                    .compatOverlay(alignment: .bottom) {
                         Divider()
                     }
                 }
@@ -1440,7 +1440,7 @@ private struct ClashProductModalChildModifier: ViewModifier {
                  
                  
                  
-                .formStyle(.grouped)
+                Color.grouped
                 .listStyle(.inset)
                  
                  
@@ -1495,7 +1495,7 @@ private struct ClashProductModalChildModifier: ViewModifier {
                                         ClashSymbol.chevronBackward.rawValue
                                 )
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                                 .frame(width: 28, height: 28)
                                 .background(
                                     Circle().fill(Color.white.opacity(0.09))
@@ -1528,7 +1528,7 @@ private struct ClashProductModalChildModifier: ViewModifier {
                                     )
                             case .utility:
                                 Button(actionTitle, action: action)
-                                    .buttonStyle(.bordered)
+                                    .buttonStyle(CompatBorderedButtonStyle())
                                     .controlSize(.small)
                                     .tint(.primary)
                                     .disabled(actionDisabled)
@@ -1557,7 +1557,7 @@ private struct ClashProductModalChildModifier: ViewModifier {
                      
                      
                     .background(ClashProductModalSurface.canvas)
-                    .overlay(alignment: .bottom) {
+                    .compatOverlay(alignment: .bottom) {
                         Divider()
                     }
                     .accessibilityElement(children: .contain)
@@ -1680,7 +1680,7 @@ private struct ClashNativeSheetChildModifier: ViewModifier {
                                 ClashSymbol.chevronBackward.rawValue
                         )
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                         .frame(width: 28, height: 28)
                         .background(
                             Circle().fill(Color.primary.opacity(0.09))

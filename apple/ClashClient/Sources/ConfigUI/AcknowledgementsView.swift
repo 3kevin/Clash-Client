@@ -77,7 +77,7 @@ struct AcknowledgementsView: View {
                     Spacer(minLength: 0)
                     Image(systemName: ClashSymbol.chevronForward.rawValue)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .contentShape(Rectangle())
             }
@@ -146,7 +146,7 @@ struct AcknowledgementsView: View {
                         Text(clash: .copy("All linked modules"))
                         Text(clash: summary)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("acknowledgements.allModules")
@@ -167,7 +167,7 @@ struct AcknowledgementsView: View {
                             .font(.subheadline.weight(.semibold))
                         Text(clash: .copy(framework.usage))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
@@ -262,10 +262,10 @@ struct AcknowledgementsView: View {
              
             Text(clash: .copy(role))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(clash: .verbatim(versionLine(module)))
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
         }
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -324,7 +324,7 @@ struct LinkedModulesView: View {
                                 systemName: ClashSymbol.chevronForward.rawValue
                             )
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+                            .foregroundColor(Color(UIColor.tertiaryLabel))
                         }
                         .contentShape(Rectangle())
                     }
@@ -480,11 +480,11 @@ struct LinkedModulesView: View {
                     : #"\#(module.license) · \#(module.version)"#
             ))
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             if let note = module.note {
                 Text(clash: .verbatim(note))
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
             }
         }
         .fixedSize(horizontal: false, vertical: true)

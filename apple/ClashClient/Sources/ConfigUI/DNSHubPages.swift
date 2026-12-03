@@ -136,7 +136,7 @@ enum DNSFieldRows {
              
             HStack(spacing: ClashTheme.Spacing.compact) {
                 Text(clash: value)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: true, vertical: false)
                     .lineLimit(1)
                 Image(
@@ -144,7 +144,7 @@ enum DNSFieldRows {
                         ClashSymbol.chevronUpChevronDown.name
                 )
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
             .frame(
                  
@@ -176,7 +176,7 @@ enum DNSFieldRows {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(ClashCopy.key(title))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 if let subtitle {
                      
                      
@@ -184,7 +184,7 @@ enum DNSFieldRows {
                     HStack(spacing: ClashTheme.Spacing.compact) {
                         Text(clash: subtitle)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         if let adopt {
                             ClashInlineRowActionLink(action: adopt)
                         }
@@ -249,7 +249,7 @@ struct DNSHubRow: View {
             Spacer(minLength: ClashTheme.Spacing.compact)
             if let value {
                 Text(clash: .copy(value))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .padding(.vertical, 6.5)
@@ -263,7 +263,7 @@ struct DNSHubRow: View {
                 if !detail.isEmpty {
                     Text(ClashCopy.key(detail))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(
                             horizontal: false,
                             vertical: true
@@ -274,7 +274,7 @@ struct DNSHubRow: View {
             if let value {
                 Text(clash: .copy(value))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .padding(.vertical, 2)

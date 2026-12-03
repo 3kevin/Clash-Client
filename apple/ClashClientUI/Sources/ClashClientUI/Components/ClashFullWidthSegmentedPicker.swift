@@ -178,20 +178,20 @@ struct ClashFullWidthSegmentedPicker<Selection: Hashable>: View {
                                     ? .semibold : .regular
                             )
                         )
-                        .foregroundStyle(
+                        .foregroundColor(
                             selection == option.selection
-                                ? AnyShapeStyle(.tint)
-                                : AnyShapeStyle(.secondary)
+                                ? Color.tint
+                                : Color.secondary
                         )
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(.vertical, ClashTheme.Spacing.row)
-                        .overlay(alignment: .bottom) {
+                        .compatOverlay(alignment: .bottom) {
                             Rectangle()
                                 .fill(
                                     selection == option.selection
-                                        ? AnyShapeStyle(.tint)
-                                        : AnyShapeStyle(Color.clear)
+                                        ? Color.tint
+                                        : Color.clear
                                 )
                                 .frame(height: 2)
                         }
@@ -224,7 +224,7 @@ struct ClashFullWidthSegmentedPicker<Selection: Hashable>: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .overlay(alignment: .bottom) {
+        .compatOverlay(alignment: .bottom) {
             Rectangle()
                 .fill(underlineSeparator.opacity(0.28))
                 .frame(height: 1)

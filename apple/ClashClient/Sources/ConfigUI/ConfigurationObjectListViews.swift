@@ -260,7 +260,7 @@ struct ConfigurationNewItemFields: View {
              
              
             TextField(text: Self.text(value)) { Text(verbatim: title(of: asked)) }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .disableAutocorrection(true)
                 .keyboardType(asked.control == .number
                               ? ConfigurationFormatEditors.numberKeyboard(min: asked.field.min, text: Self.text(value).wrappedValue,
@@ -309,7 +309,7 @@ struct ConfigurationNewItemFields: View {
                                         set: { if lines.wrappedValue.indices.contains(index) { lines.wrappedValue[index] = $0 } })) {
                     Text(verbatim: title(of: asked))
                 }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .disableAutocorrection(true)
                 .accessibilityIdentifier("\(identifier).\(index)")
                  
@@ -330,13 +330,13 @@ struct ConfigurationNewItemFields: View {
             TextField(text: Binding(get: { pair.wrappedValue.key }, set: { pair.wrappedValue.key = $0 })) {
                 Text(clash: .copy("Key"))
             }
-            .textInputAutocapitalization(.never)
+            Color.never
             .disableAutocorrection(true)
             .accessibilityIdentifier("\(identifier).key")
             TextField(text: Binding(get: { pair.wrappedValue.value }, set: { pair.wrappedValue.value = $0 })) {
                 Text(clash: .copy("Value"))
             }
-            .textInputAutocapitalization(.never)
+            Color.never
             .disableAutocorrection(true)
             .accessibilityIdentifier("\(identifier).value")
         case .group:

@@ -59,7 +59,7 @@ struct BackupRestoreView: View {
         ClashMacSettingsContainer {
             Section {
                 Text("This review session has no disposable container, so Backup & Restore is off. It never falls back to installed data.")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("backup.review.unavailable")
             }
         }
@@ -70,7 +70,7 @@ struct BackupRestoreView: View {
 
     private var operatingBody: some View {
         ClashMacSettingsContainer {
-            Section("Restore Options") {
+            Section(header: Text("Restore Options")) {
                 Picker("Data", selection: $restoreScopeRaw) {
                     ForEach(BackupRestoreScope.allCases) { scope in
                         Text(clash: .copy(scope.title)).tag(scope.rawValue)
@@ -128,7 +128,7 @@ struct BackupRestoreView: View {
 
                     if icloudEntries.isEmpty {
                         Text("No iCloud backups yet")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     } else {
                         ForEach(icloudEntries) { entry in
                             iCloudEntryRow(entry, store: icloud)
@@ -137,7 +137,7 @@ struct BackupRestoreView: View {
                 } else if icloudChecked {
                     Text("iCloud unavailable — sign in to iCloud and enable iCloud Drive for Clash.")
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 } else {
                     ProgressView()
                 }
@@ -189,13 +189,13 @@ struct BackupRestoreView: View {
             }
 
             if let status {
-                Section("Last Operation") {
+                Section(header: Text("Last Operation")) {
                     ClashStatusMessage(text: status.text, kind: status.kind)
                         .accessibilityIdentifier("backup.status")
                     if !status.detail.isEmpty {
                         Text(verbatim: status.detail)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                      
                      
@@ -221,7 +221,7 @@ struct BackupRestoreView: View {
             isPresented: $showsAutoBackupConsent
         ) {
             Button("Turn On") { Task { await autoBackup.enable() } }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text("Your profiles will be uploaded to iCloud for Apple TV to use.")
         }
@@ -333,7 +333,7 @@ struct BackupRestoreView: View {
                 } label: {
                     Text(ClashCopy.key("Keep Copy"))
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(CompatBorderedButtonStyle())
                 .controlSize(.small)
                 .tint(.primary)
                 .disabled(icloudBusy)
@@ -359,17 +359,17 @@ struct BackupRestoreView: View {
         } label: {
             HStack(spacing: ClashTheme.Spacing.row) {
                 Image(systemName: entrySymbol(entry).name)
-                    .foregroundStyle(entryTint(entry))
+                    .foregroundColor(entryTint(entry))
                     .frame(width: 24)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(entry.fileName)
                         .font(.body.monospaced())
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                         .lineLimit(1)
                     Text(entrySubtitle(entry))
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 Spacer(minLength: ClashTheme.Spacing.compact)
                 if let badge = entryBadge(entry) {
@@ -378,13 +378,13 @@ struct BackupRestoreView: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .tint(.primary)
         .disabled(icloudBusy)
         .accessibilityIdentifier("backup.icloud.restore.\(entry.id)")
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if entry.kind == .current {
-                Button(role: .destructive) {
+                Button {
                     deleteICloud(entry, store: store)
                 } label: {
                     Label("Delete", systemImage: ClashSymbol.trash.name)
@@ -680,14 +680,14 @@ private struct BackupRestorePreviewSheet: View {
     var body: some View {
         ClashFeatureNavigationContainer {
             ClashMacSettingsContainer {
-                Section("Source") {
+                Section(header: Text("Source")) {
                     Text(prepared.sourceTitle)
                         .font(.body.monospaced())
                         .lineLimit(2)
                         .accessibilityIdentifier("backup.preview.source")
                 }
 
-                Section("Restore Options") {
+                Section(header: Text("Restore Options")) {
                     Picker("Data", selection: $scopeRaw) {
                         ForEach(BackupRestoreScope.allCases) { item in
                             Text(clash: item.pickerText).tag(item.rawValue)
@@ -698,7 +698,7 @@ private struct BackupRestorePreviewSheet: View {
 
                 switch preview {
                 case .failure(let error):
-                    Section("Preview") {
+                    Section(header: Text("Preview")) {
                         ClashStatusMessage(
                             text: .format("Preview failed: %@", [ClashErrorCopy.message(error, locale: locale)]),
                             kind: .error
@@ -724,7 +724,7 @@ private struct BackupRestorePreviewSheet: View {
 
     @ViewBuilder
     private func previewSections(_ preview: BackupRestorePreview) -> some View {
-        Section("Summary") {
+        Section(header: Text("Summary")) {
             OverviewValueRow(title: "Added", value: .verbatim("\(preview.addedCount)"))
             OverviewValueRow(title: "Updated", value: .verbatim("\(preview.updatedCount)"))
             OverviewValueRow(title: "Unchanged", value: .verbatim("\(preview.unchangedCount)"))
@@ -749,7 +749,7 @@ private struct BackupRestorePreviewSheet: View {
         }
         .accessibilityIdentifier("backup.preview.summary")
 
-        Section("Security") {
+        Section(header: Text("Security")) {
             ClashStatusMessage(
                 text: .copy("This file carries your credentials so a restore works straight away. Treat it as private."),
                 kind: .information
@@ -774,11 +774,11 @@ private struct BackupRestorePreviewSheet: View {
         }
 
         if !preview.changes.isEmpty {
-            Section("Profile Changes") {
+            Section(header: Text("Profile Changes")) {
                 ForEach(preview.changes) { change in
                     HStack(spacing: ClashTheme.Spacing.row) {
                         Image(systemName: changeSymbol(change.kind).name)
-                            .foregroundStyle(changeTint(change.kind))
+                            .foregroundColor(changeTint(change.kind))
                             .frame(width: 22)
                             .accessibilityHidden(true)
                          
@@ -811,7 +811,7 @@ private struct BackupRestorePreviewSheet: View {
             } else {
                 Text("Clash replaces your data only after everything is ready; if the restore fails, your current data stays in place.")
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Button(role: preview.removedCount > 0 || preview.profileListUnreadable ? .destructive : nil) {
                 onRestore(scope)

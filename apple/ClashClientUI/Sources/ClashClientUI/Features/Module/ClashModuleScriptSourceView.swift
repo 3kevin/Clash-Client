@@ -64,7 +64,7 @@ public struct ClashModuleScriptSourceView: View {
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.row) {
                 Text(clash: source.shownLink)
                     .font(.system(.caption, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
                     .accessibilityIdentifier("modules.script.link")
@@ -72,7 +72,7 @@ public struct ClashModuleScriptSourceView: View {
                      
                     Text(clash: note)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("modules.script.includedInUse")
                 }
@@ -129,7 +129,7 @@ public struct ClashModuleScriptSourceView: View {
                 HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
                     Text(verbatim: row.line.map { Self.number($0, width: width) }
                                  ?? String(repeating: "\u{2007}", count: width))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityHidden(true)
                     Text(verbatim: row.text)
                         .fixedSize(horizontal: false, vertical: true)

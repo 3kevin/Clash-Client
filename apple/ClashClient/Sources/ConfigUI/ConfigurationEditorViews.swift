@@ -1015,7 +1015,7 @@ struct ConfigurationEditorAlerts: ViewModifier {
                     } label: { Text(clash: .copy("Edit Source")) }
                     .accessibilityIdentifier("configuration-editor.refusal.edit-source")
                 }
-                Button(role: .cancel) { session.refusal = nil } label: { Text(clash: .copy("OK")) }
+                Button { session.refusal = nil } label: { Text(clash: .copy("OK")) }
             } message: {
                  
                  
@@ -1123,7 +1123,7 @@ struct ConfigurationCompileResultView: View {
                 switch answer {
                 case .accepted:
                     Label { Text(clash: .copy("Passed")) } icon: {
-                        Image(systemName: ClashSymbol.checkmarkCircleFill.name).foregroundStyle(.green)
+                        Image(systemName: ClashSymbol.checkmarkCircleFill.name).foregroundColor(.green)
                     }
                     .accessibilityIdentifier("configuration-editor.compile.passed")
                 case .refused(let problems):
@@ -1132,7 +1132,7 @@ struct ConfigurationCompileResultView: View {
                              
                             Text(verbatim: item.message).textSelection(.enabled)
                             if let place = ConfigurationEditorCopy.place(of: item) {
-                                Text(verbatim: place).font(.footnote).foregroundStyle(.secondary)
+                                Text(verbatim: place).font(.footnote).foregroundColor(.secondary)
                             }
                         }
                         .accessibilityIdentifier("configuration-editor.compile.error")
@@ -1141,7 +1141,7 @@ struct ConfigurationCompileResultView: View {
                     Text(clash: .copy("The configuration could not be checked."))
                         .accessibilityIdentifier("configuration-editor.compile.unavailable")
                     if let words, !words.isEmpty {
-                        Text(verbatim: words).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(verbatim: words).font(.footnote).foregroundColor(.secondary).textSelection(.enabled)
                     }
                 }
             }
@@ -1176,7 +1176,7 @@ struct ConfigurationInboundListenersSection: View {
         let types = ConfigurationTypeWords.names(.listeners, copy: fieldCopy, locale: locale)
         Section {
             if items.isEmpty {
-                Text(clash: ConfigurationEmptyList.sentence(for: "listeners")).foregroundStyle(.secondary)
+                Text(clash: ConfigurationEmptyList.sentence(for: "listeners")).foregroundColor(.secondary)
                     .accessibilityIdentifier("configuration-editor.inbound.listeners.empty")
             }
             ForEach(Array(items.prefix(Self.shownAtMost).enumerated()), id: \.offset) { index, item in
@@ -1557,7 +1557,7 @@ struct ConfigurationSettingsSectionView: View {
         let deletion = ConfigurationRowDeletion.of(path: path, isMapEntry: true, page: session.page,
                                                    running: session.settingsDocument)
         if let deletion {
-            Button(role: .destructive) {
+            Button {
                 if deletion == .sourceOnly {
                     session.refusal = .init(sentence: ClashCopy.string(for: .copy(Self.fromProfileURLSentence),
                                                                       locale: AppPreferences.language().locale),
@@ -1586,7 +1586,7 @@ struct ConfigurationSettingsSectionView: View {
             if entry {
                  
                  
-                Button(role: .destructive) { session.edit([.remove(path: row.path)]) } label: { ClashSwipeLabel(.copy("Delete"), symbol: .trash) }
+                Button { session.edit([.remove(path: row.path)]) } label: { ClashSwipeLabel(.copy("Delete"), symbol: .trash) }
                     .tint(.red)
                     .accessibilityIdentifier("configuration-editor.key.delete")
             } else {
@@ -1595,13 +1595,13 @@ struct ConfigurationSettingsSectionView: View {
                     .accessibilityIdentifier("configuration-editor.key.use-default")
             }
         case .fileText?:
-            Button(role: .destructive) {
+            Button {
                 Task { await session.editOriginal(row.path.map(ConfigurationTextPathStep.key), .delete) }
             } label: { ClashSwipeLabel(.copy("Delete"), symbol: .trash) }
             .tint(.red)
             .accessibilityIdentifier("configuration-editor.key.delete-in-text")
         case .sourceOnly?:
-            Button(role: .destructive) {
+            Button {
                 session.refusal = .init(sentence: ClashCopy.string(for: .copy(Self.fromProfileURLSentence),
                                                                   locale: AppPreferences.language().locale),
                                         coreWords: nil, editTheSourceInstead: true)
@@ -1609,7 +1609,7 @@ struct ConfigurationSettingsSectionView: View {
             .tint(.red)
             .accessibilityIdentifier("configuration-editor.key.delete-in-source")
         case .layerAndFileText?:
-            Button(role: .destructive) {
+            Button {
                 Task { await session.delete(row.path, .layerAndFileText) }
             } label: { ClashSwipeLabel(.copy("Delete"), symbol: .trash) }
             .tint(.red)
@@ -1735,7 +1735,7 @@ struct ConfigurationRowLabel: View {
     var body: some View {
         if #available(iOS 16.0, *) {
             LabeledContent {
-                Text(clash: value).foregroundStyle(valueStyle).lineLimit(1)
+                Text(clash: value).foregroundColor(valueStyle).lineLimit(1)
             } label: {
                 Text(clash: title)
                 if let caption { Text(clash: caption) }
@@ -1744,10 +1744,10 @@ struct ConfigurationRowLabel: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(clash: title)
-                    if let caption { Text(clash: caption).font(.caption).foregroundStyle(.secondary) }
+                    if let caption { Text(clash: caption).font(.caption).foregroundColor(.secondary) }
                 }
                 Spacer()
-                Text(clash: value).foregroundStyle(valueStyle).lineLimit(1)
+                Text(clash: value).foregroundColor(valueStyle).lineLimit(1)
             }
         }
     }
@@ -1868,7 +1868,7 @@ struct ConfigurationValueView: View {
                 Section {
                     Text(clash: ConfigurationValueWords.categoryLine(for: field?.platformDecision, device: ConfigurationDevice.name))
                     if let words = fieldCopy.platformWords(for: field, locale: locale) {
-                        Text(verbatim: words).font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: words).font(.footnote).foregroundColor(.secondary)
                     }
                 }
             }
@@ -2115,7 +2115,7 @@ struct ConfigurationValueEditor: View {
                     .accessibilityIdentifier("configuration-editor.value.choice")
                 } else {
                     TextField(text: $draft.text) { Text(clash: .copy("Value")) }
-                        .textInputAutocapitalization(.never)
+                        Color.never
                         .disableAutocorrection(true)
                         .accessibilityIdentifier("configuration-editor.value.text")
                 }
@@ -2338,7 +2338,7 @@ struct ConfigurationFieldEditor: View {
                 TextField(text: Binding(get: { draft.text }, set: { draft.text = $0; choosesCustom = false })) {
                     Text(clash: .copy("Value"))
                 }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .disableAutocorrection(true)
                 .accessibilityIdentifier("configuration-editor.value.custom")
             }
@@ -2365,7 +2365,7 @@ struct ConfigurationFieldEditor: View {
     private var text: some View {
         Section {
             TextField(text: $draft.text) { Text(clash: .copy("Value")) }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .disableAutocorrection(true)
                 .accessibilityIdentifier("configuration-editor.value.text")
         } footer: {
@@ -2561,7 +2561,7 @@ struct ConfigurationListRows: View {
                     Text(verbatim: item)
                     if misformatted.contains(index) {
                         Spacer()
-                        Image(systemName: ClashSymbol.exclamationmarkTriangle.name).foregroundStyle(.orange)
+                        Image(systemName: ClashSymbol.exclamationmarkTriangle.name).foregroundColor(.orange)
                     }
                 }
                 .accessibilityIdentifier("configuration-editor.value.list.item.\(item)")
@@ -2586,7 +2586,7 @@ struct ConfigurationListRows: View {
                                                                                                 copy: fieldCopy, locale: locale))) {
                     Text(clash: .copy("Add an Item"))
                 }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .disableAutocorrection(true)
                 .keyboardType(keyboard)
                 .submitLabel(.done)
@@ -2678,7 +2678,7 @@ struct ConfigurationKnownValuesPage: View {
         List {
             if loaded && values.isEmpty {
                 Text(clash: .copy("This device has no list for this yet. Update the geo data in Geo Resources."))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             ForEach(shown, id: \.self) { value in
                 Toggle(isOn: Binding(get: { contains(value) }, set: { on in
@@ -2799,7 +2799,7 @@ struct ConfigurationKnownValueChoices: View {
         Section {
             if list.loaded && list.values.isEmpty {
                 Text(clash: .copy("This device has no list for this yet. Update the geo data in Geo Resources."))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             let defaultRow = defaultValue.flatMap { Self.row(for: $0, in: list.values) }
             Picker(selection: Binding(get: { Self.row(for: text, in: list.values) ?? "" }, set: pick)) {
@@ -2820,7 +2820,7 @@ struct ConfigurationKnownValueChoices: View {
                       prompt: Text(clash: .copy("Custom"))) {
                 Text(clash: .copy("Custom"))
             }
-            .textInputAutocapitalization(.characters)
+            Color.characters
             .disableAutocorrection(true)
             .submitLabel(.done)
             .accessibilityIdentifier("configuration-editor.value.known.custom")
@@ -3114,7 +3114,7 @@ struct ConfigurationInlineFieldRow: View {
              
              
             if let caption {
-                Text(clash: caption).font(.caption).foregroundStyle(.secondary)
+                Text(clash: caption).font(.caption).foregroundColor(.secondary)
             }
             if !isDefault { ConfigurationUnavailableReasons(reasons: draft.unavailableInUse) }
         }
@@ -3194,7 +3194,7 @@ struct ConfigurationNewKeyForm: View {
                 TextField(text: $policyValue, prompt: Text(clash: ConfigurationFieldExamples.prompt(for: .domain))) {
                     Text(clash: .copy("Domain Name"))
                 }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .disableAutocorrection(true)
                 .keyboardType(.URL)
                 .accessibilityIdentifier("configuration-editor.new-key.policy-domain")
@@ -3205,7 +3205,7 @@ struct ConfigurationNewKeyForm: View {
                     HStack {
                         Text(clash: .copy("GEOSITE Category"))
                         Spacer()
-                        Text(verbatim: policyValue).foregroundStyle(.secondary)
+                        Text(verbatim: policyValue).foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("configuration-editor.new-key.policy-geosite")
@@ -3297,7 +3297,7 @@ struct ConfigurationNewKeyForm: View {
             TextField(text: $key, prompt: keyFormat.map { Text(clash: ConfigurationFieldExamples.prompt(for: $0)) }) {
                 Text(clash: .copy("Key"))
             }
-            .textInputAutocapitalization(.never)
+            Color.never
             .disableAutocorrection(true)
             .accessibilityIdentifier("configuration-editor.new-key.name")
             if !knownKeys.isEmpty {
@@ -3330,7 +3330,7 @@ struct ConfigurationNewKeyForm: View {
              
             Section {
                 TextField(text: $draft.text) { Text(clash: .copy("Value")) }
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .disableAutocorrection(true)
                     .accessibilityIdentifier("configuration-editor.new-key.value")
             }
@@ -3404,11 +3404,11 @@ struct ConfigurationReadOnlySectionView: View {
              
             if entries.isEmpty, leading == nil {
                 if let key = Self.listKey(section) {
-                    Text(clash: ConfigurationEmptyList.sentence(for: key)).foregroundStyle(.secondary)
+                    Text(clash: ConfigurationEmptyList.sentence(for: key)).foregroundColor(.secondary)
                         .accessibilityIdentifier("configuration-editor.list.empty")
                 } else if editSource == nil {
                     Text(clash: .copy("None"))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             if let editSource {
@@ -3436,7 +3436,7 @@ struct ConfigurationReadOnlySectionView: View {
                         Text(verbatim: entry.title).lineLimit(1)
                         Spacer()
                         Text(clash: ConfigurationValueWords.words(entry.value, field: nil, locale: AppPreferences.language().locale))
-                            .foregroundStyle(.secondary).lineLimit(1)
+                            .foregroundColor(.secondary).lineLimit(1)
                     }
                 }
             }
@@ -3563,7 +3563,7 @@ struct ConfigurationOriginalEntriesView: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(verbatim: entry.name).lineLimit(1)
                         Spacer()
-                        Text(verbatim: ConfigurationTypeWords.word(entry.type, in: types)).foregroundStyle(.secondary)
+                        Text(verbatim: ConfigurationTypeWords.word(entry.type, in: types)).foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("configuration-editor.original.\(key).\(entry.name)")
@@ -3713,7 +3713,7 @@ struct ConfigurationOriginalEntryView: View {
                     HStack {
                         Text(clash: .copy("Name"))
                         Spacer()
-                        Text(verbatim: name).foregroundStyle(.secondary)
+                        Text(verbatim: name).foregroundColor(.secondary)
                     }
                     .contentShape(Rectangle())
                 }
@@ -3796,7 +3796,7 @@ struct ConfigurationOriginalEntryView: View {
         let refusal = ClashTowerGroupDeletionCopy.refusal(
             ConfigurationOriginalGroupDeletion.users(of: name, in: document, places: places), group: name, locale: locale)
         return Section {
-            Button(role: .destructive) {
+            Button {
                 Task {
                     if await ConfigurationOriginalGroupDeletion.delete(name, session: session, feedback: feedback) { dismiss() }
                 }
@@ -3821,7 +3821,7 @@ struct ConfigurationOriginalEntryView: View {
     private var ruleSetDeletionSection: some View {
         let places = OriginalListEdits.uses(ofRuleSet: name, in: document)
         return Section {
-            Button(role: .destructive) {
+            Button {
                 Task {
                     if await ConfigurationOriginalRuleSetDeletion.delete(name, session: session, feedback: feedback) { dismiss() }
                 }
@@ -4256,7 +4256,7 @@ struct ConfigurationSchemeGroupPage: View {
                     .accessibilityIdentifier("configuration.rules.group.name")
                 TextField("Icon URL", text: $editor.icon, prompt: Text(verbatim: "https://…"))
                     .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .onSubmit { Task { await editor.setIcon() } }
                     .accessibilityIdentifier("configuration.rules.group.icon")
                 ClashTowerGroupIconEchoRow(icon: editor.icon)
@@ -4296,7 +4296,7 @@ struct ConfigurationSchemeGroupPage: View {
          
         .alert(Text(clash: .copy("Not Saved")),
                isPresented: Binding(get: { editor.refusal != nil }, set: { if !$0 { editor.refusal = nil } })) {
-            Button(role: .cancel) { editor.refusal = nil } label: { Text(clash: .copy("OK")) }
+            Button { editor.refusal = nil } label: { Text(clash: .copy("OK")) }
         } message: {
             Text(verbatim: editor.refusal ?? "")
         }
@@ -4345,7 +4345,7 @@ struct ConfigurationSchemeGroupPage: View {
     private func deletionSection(_ deletion: ClashTowerGroupPageDeletion) -> some View {
         let refusal = ClashTowerGroupDeletionCopy.refusal(deletion.users, group: request.group.name, locale: locale)
         return Section {
-            Button(role: .destructive) {
+            Button {
                 deletion.delete()
                 if deletion.dismissesPage { dismiss() }
             } label: {
@@ -5315,7 +5315,7 @@ struct ConfigurationOriginalNewEntryForm: View {
             Form {
                 Section {
                     TextField(text: $name) { Text(clash: .copy("Name")) }
-                        .textInputAutocapitalization(.never)
+                        Color.never
                         .disableAutocorrection(true)
                         .accessibilityIdentifier("configuration-editor.original.new.name")
                     Picker(selection: $type) {
@@ -5340,7 +5340,7 @@ struct ConfigurationOriginalNewEntryForm: View {
                                       prompt: fieldCopy.entry(for: locationField, locale: locale)?.example.map { Text(verbatim: $0) }) {
                                 label(locationField, key: type == "http" ? "url" : "path")
                             }
-                                .textInputAutocapitalization(.never)
+                                Color.never
                                 .disableAutocorrection(true)
                                 .keyboardType(type == "http" ? .URL : .default)
                                 .accessibilityIdentifier("configuration-editor.original.new.location")
@@ -5391,7 +5391,7 @@ struct ConfigurationRenameSheet: View {
             Form {
                 Section {
                     TextField(text: $name) { Text(clash: .copy("Name")) }
-                        .textInputAutocapitalization(.never)
+                        Color.never
                         .disableAutocorrection(true)
                         .accessibilityIdentifier("configuration-editor.rename.name")
                 } footer: {
@@ -5558,7 +5558,7 @@ struct ConfigurationPageLoadFailure: View {
                 .font(.headline)
             Text(verbatim: reason)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Button { Task { await session.reload() } } label: { Text(clash: .copy("Try Again")) }
                 .accessibilityIdentifier("configuration-editor.load-failure.retry")
         }

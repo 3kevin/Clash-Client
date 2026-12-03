@@ -230,19 +230,19 @@ struct ClashTVMoreHub: View {
                 }
                  
                  
-                Section("Throughput") {
+                Section(header: Text("Throughput")) {
                     row(.speedUnit, value: Self.speedUnitValue(throughputUnit)) {
                         Self.switchSpeedUnit(in: UserDefaults(suiteName: ClashAppIdentifiers.defaultsSuite))
                     }
                 }
-                Section("System") {
+                Section(header: Text("System")) {
                     row(.diagnostics, value: "") { opened = .diagnostics }
                      
                      
                     row(.logs, value: "") { opened = .logs }
                     row(.geodata, value: state.geodataSource.localizedForTelevision) {}
                 }
-                Section("About") {
+                Section(header: Text("About")) {
                     row(.version, value: Self.version(from: .main)) {}
                 }
             }
@@ -266,10 +266,10 @@ struct ClashTVMoreHub: View {
                         Text(explained.title)
                             .font(.caption)
                             .textCase(.uppercase)
-                            .foregroundStyle(.tertiary)
+                            .foregroundColor(Color(UIColor.tertiaryLabel))
                         Text(Self.explanation(for: explained, state: state))
                             .font(.title3)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         Spacer(minLength: 0)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -293,13 +293,13 @@ struct ClashTVMoreHub: View {
                 .font(.title2)
             Text("Powered by Clash")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(Self.versionLine(from: .main))
                 .font(.body.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(Self.coreVersionLine(Self.coreVersion()))
                 .font(.body.monospacedDigit())
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

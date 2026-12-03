@@ -107,7 +107,7 @@ struct OriginalAddNodesRows: View {
     var body: some View {
         Section {
             if Self.nodeCount(in: session.shownDocument) == 0 {
-                Text(clash: ConfigurationEmptyList.sentence(for: "proxies")).foregroundStyle(.secondary)
+                Text(clash: ConfigurationEmptyList.sentence(for: "proxies")).foregroundColor(.secondary)
                     .accessibilityIdentifier("configuration-editor.original-nodes.empty")
             }
             Button { door = .newNode } label: {
@@ -121,7 +121,7 @@ struct OriginalAddNodesRows: View {
             .disabled(session.isSaving || session.page == nil)
             .accessibilityIdentifier("configuration-editor.original-nodes.library")
             if let notice = session.notice {
-                Text(clash: notice).font(.footnote).foregroundStyle(.secondary)
+                Text(clash: notice).font(.footnote).foregroundColor(.secondary)
                     .accessibilityIdentifier("configuration-editor.original-nodes.notice")
             }
         } header: {

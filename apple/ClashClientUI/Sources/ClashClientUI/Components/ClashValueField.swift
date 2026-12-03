@@ -109,11 +109,7 @@ public struct ClashValueField: View {
              
              
              
-            TextField(
-                text: text,
-                prompt: Text(ClashCopy.key(hint)),
-                label: { EmptyView() }
-            )
+            TextField(placeholder, text: text)
             .labelsHidden()
             .textFieldStyle(.roundedBorder)
             .multilineTextAlignment(.leading)

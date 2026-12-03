@@ -150,7 +150,7 @@ extension View {
         if #available(iOS 26.0, *) {
             return AnyView(buttonStyle(.glass))
         }
-        return AnyView(buttonStyle(.bordered))
+        return AnyView(buttonStyle(CompatBorderedButtonStyle()))
     }
 
 }
@@ -289,7 +289,7 @@ struct ClashDestinationRow: View {
                 HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
                     Text(clash: title)
                         .font(.body)
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
 
                     if let badge, !dynamicTypeSize.isAccessibilitySize {
                         ClashStatusBadge(title: badge, tint: badgeTint, role: badgeRole)
@@ -299,7 +299,7 @@ struct ClashDestinationRow: View {
                 if let subtitle {
                     Text(clash: subtitle)
                         .font(ClashTheme.Typography.rowSubtitle(locale))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -327,7 +327,7 @@ struct ClashDestinationRow: View {
     private var externalLinkIcon: some View {
         ClashSymbolImage(symbol: .link)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.tint)
+            .foregroundColor(Color.accentColor)
             .accessibilityHidden(true)
     }
 }
@@ -354,7 +354,7 @@ struct ClashPrimaryDestinationRow: View {
             if !ClashPlatformLayout.pageUsesSystemSettingsIdiom {
                 ClashSymbolImage(symbol: .chevronForward)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .accessibilityHidden(true)
             }
         }
@@ -450,11 +450,11 @@ struct ClashStatusMessage: View {
         Label {
             Text(clash: text)
                 .font(.subheadline)
-                .foregroundStyle(kind == .information ? .secondary : kind.tint)
+                .foregroundColor(kind == .information ? .secondary : kind.tint)
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: kind.symbol.name)
-                .foregroundStyle(kind.tint)
+                .foregroundColor(kind.tint)
         }
         .accessibilityElement(children: .combine)
     }
@@ -482,7 +482,7 @@ struct ClashFeedbackOverlay: View {
                     VStack(spacing: ClashTheme.Spacing.compact) {
                         Text(clash: presentation.title)
                             .font(.title2.weight(.semibold))
-                            .foregroundStyle(.primary)
+                            .foregroundColor(.primary)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
 
@@ -490,7 +490,7 @@ struct ClashFeedbackOverlay: View {
                            !message.rawValue.isEmpty {
                             Text(clash: message)
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(3)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -555,7 +555,7 @@ struct ClashFeedbackOverlay: View {
     private func statusSymbol(_ symbol: ClashSymbol, tint: Color) -> some View {
         ClashSymbolImage(symbol: symbol)
             .font(.system(size: 52, weight: .semibold))
-            .foregroundStyle(tint)
+            .foregroundColor(tint)
             .accessibilityHidden(true)
     }
 

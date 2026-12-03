@@ -97,7 +97,7 @@ struct ProfileRuntimeTrustEditor: View {
                                 Text("Certificate \(index + 1)")
                                 Text("Public PEM · \(Self.byteCount(value))")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer()
                         }
@@ -106,7 +106,7 @@ struct ProfileRuntimeTrustEditor: View {
                          
                          
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) {
+                            Button {
                                 guard var kept = draft.customTrustCertificates
                                 else { return }
                                 certificateRows.remove(row.id, from: &kept)
@@ -150,7 +150,7 @@ struct ProfileRuntimeTrustEditor: View {
                             .font(.headline)
                         Text(clash: .copy(serverTLSMessage))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -185,7 +185,7 @@ struct ProfileRuntimeTrustEditor: View {
                 }
             }
         }
-        .clashProductModal(isPresented: $addingCertificate, role: .form) {
+        .clashProductModal(isPresented: $addingCertificate) {
             CertificateAddSheet(close: { addingCertificate = false }) { certificate in
                 add(certificate)
                 addingCertificate = false
@@ -351,7 +351,7 @@ struct CertificateAddSheet: View {
                     .textContentType(.URL)
 #if !os(macOS)
                     .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
+                    Color.never
 #endif
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("trust.add.link.address")

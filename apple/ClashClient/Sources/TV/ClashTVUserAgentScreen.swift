@@ -33,7 +33,7 @@ struct ClashTVUserAgentScreen: View {
     var body: some View {
         HStack(alignment: .top, spacing: 56) {
             List {
-                Section("User-Agent") {
+                Section(header: Text("User-Agent")) {
                     ForEach(ClientUserAgent.Preset.allCases) { preset in
                         Button {
                             ClientUserAgent.save(preset: preset, in: defaults)
@@ -63,12 +63,12 @@ struct ClashTVUserAgentScreen: View {
                 Text(shown.value)
                     .font(.body)
                     .monospaced()
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("tvos.userAgent.value")
                 if shown == .clash {
                     Text("Clash, followed by this Apple TV. Keep this unless your profile URL works better with another.")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

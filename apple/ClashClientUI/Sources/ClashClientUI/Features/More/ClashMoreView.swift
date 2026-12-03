@@ -108,7 +108,7 @@ public struct ClashMoreView<Icon: View, DestinationContent: View>: View {
                         } label: {
                             Text(clash: action.title)
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(CompatBorderedButtonStyle())
                         .accessibilityIdentifier("more.legacy-settings-action.\(action.id)")
                     }
                 }

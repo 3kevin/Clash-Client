@@ -54,7 +54,7 @@ struct AppearanceSettingsView: View {
                             Text("Language")
                             Spacer()
                             Text(preferences.language.title)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .accessibilityIdentifier("appearance.language")
@@ -136,13 +136,13 @@ struct AppearanceSettingsView: View {
                         "Text size follows the system text size and accessibility settings.",
                         systemImage: ClashSymbol.infoCircle.name
                     )
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 } else {
                     Label(
                         "Text size follows iOS Dynamic Type and accessibility settings.",
                         systemImage: ClashSymbol.infoCircle.name
                     )
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 }
             }
         }
@@ -186,14 +186,14 @@ private struct LanguageSelectionView: View {
                         ForEach(AppLanguage.allCases) { language in
                             HStack {
                                 Text(language.title)
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 Spacer()
                                 if selection == language {
                                     Image(
                                         systemName:
                                             ClashSymbol.checkmark.rawValue
                                     )
-                                    .foregroundStyle(.tint)
+                                    .foregroundColor(Color.accentColor)
                                 }
                             }
                             .tag(language)
@@ -216,7 +216,7 @@ private struct LanguageSelectionView: View {
                                         isSelected: selection == language
                                     )
                                     Text(language.title)
-                                        .foregroundStyle(.primary)
+                                        .foregroundColor(.primary)
                                     Spacer()
                                 }
                             }

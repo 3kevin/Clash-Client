@@ -61,7 +61,7 @@ struct ClashTVLogsScreen: View {
                 Text("Logs")
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 Text(Self.statusValue(count: snapshot.lines.count, recording: snapshot.recording))
                     .font(.title3)
                     .accessibilityIdentifier("tvos.logs.status")
@@ -72,10 +72,10 @@ struct ClashTVLogsScreen: View {
                 }
                 Text(Self.explanation)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text(Self.exportLine)
                     .font(.body)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 Spacer(minLength: 0)
             }
              

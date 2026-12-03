@@ -50,8 +50,8 @@ public struct ClashWindowDepartureHost<Content: View, WindowGuard: View>: View {
                 if departureGuard.saveBlock == nil {
                     Button("Save") { departureGuard.saveAndLeave() }
                 }
-                Button("Discard", role: .destructive) { departureGuard.discardAndLeave() }
-                Button("Keep Editing", role: .cancel) { departureGuard.keepEditing() }
+                Button("Discard") { departureGuard.discardAndLeave() }
+                Button("Keep Editing") { departureGuard.keepEditing() }
             } message: {
                 if let block = departureGuard.saveBlock {
                     Text(clash: block)

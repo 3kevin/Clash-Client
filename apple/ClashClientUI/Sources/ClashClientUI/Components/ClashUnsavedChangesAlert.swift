@@ -14,9 +14,9 @@ extension View {
         alert("Save your changes?", isPresented: isPresented) {
             Button(ClashCopy.key(saveTitle), action: save)
                 .disabled(isBusy || saveDisabled)
-            Button("Discard", role: .destructive, action: discard)
+            Button("Discard", action: discard)
                 .disabled(isBusy)
-            Button("Keep Editing", role: .cancel) {}
+            Button("Keep Editing") {}
         } message: {
             Text(clash: message)
         }

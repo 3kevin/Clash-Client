@@ -51,7 +51,7 @@ struct ClashModulePanelRow: View {
                 if panel.isRefreshing {
                     Text("Refreshing…")
                         .font(Self.contentFont)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 } else if let content = panel.content, !content.isEmpty {
                     Text(verbatim: content)
                         .font(Self.contentFont)
@@ -108,7 +108,7 @@ struct ClashModulePanelRow: View {
             .frame(minWidth: 44, minHeight: 44)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .disabled(!panel.canRefresh || panel.isRefreshing)
         .accessibilityLabel(Text(clash: .format("Refresh %@", [panel.title])))
         .accessibilityIdentifier("modules.detail.panel.\(panel.id).refresh")
@@ -135,9 +135,9 @@ struct ClashModulePanelRow: View {
                  
                  
                 .font(.system(size: side * 0.52, weight: .semibold))
-                .foregroundStyle(Color.white)
+                .foregroundColor(Color.white)
                 .frame(width: side, height: side)
-                .background(Circle().fill(Self.color(panel.iconColor).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint)))
+                .background(Circle().fill(Self.color(panel.iconColor).map(AnyShapeStyle.init) ?? Color.tint))
                 .accessibilityHidden(true)
         }
     }

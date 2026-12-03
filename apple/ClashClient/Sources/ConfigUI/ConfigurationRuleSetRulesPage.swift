@@ -191,7 +191,7 @@ private struct ConfigurationRuleSetWrittenRules: View {
             } footer: {
                 VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                     if let failure = lines.failure {
-                        Text(clash: failure).foregroundStyle(.red)
+                        Text(clash: failure).foregroundColor(.red)
                             .accessibilityIdentifier("configuration.rule-set-rules.failure")
                     }
                     if let sharedNote {
@@ -254,7 +254,7 @@ private struct ConfigurationRuleSetCollectionRules: View {
                 if reader.rows.isEmpty, let message = reader.page.statusMessage(locale: locale) {
                     Text(verbatim: message).accessibilityIdentifier("configuration.rule-set-rules.status")
                 } else if let error = reader.shownError {
-                    Text(verbatim: error).foregroundStyle(.red)
+                    Text(verbatim: error).foregroundColor(.red)
                 }
             }
         }

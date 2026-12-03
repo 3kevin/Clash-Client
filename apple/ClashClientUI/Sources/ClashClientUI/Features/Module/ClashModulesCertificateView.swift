@@ -68,7 +68,7 @@ public struct ClashModulesCertificateView: View {
             Image(systemName: state == .ready
                   ? ClashSymbol.checkmarkShieldFill.rawValue
                   : ClashSymbol.exclamationmarkShieldFill.rawValue)
-                .foregroundStyle(state == .ready ? Color.green : Color.orange)
+                .foregroundColor(state == .ready ? Color.green : Color.orange)
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("modules.certificate.state")
@@ -95,13 +95,13 @@ public struct ClashModulesCertificateView: View {
             isPresented: $confirmsNewCertificate,
             titleVisibility: .visible
         ) {
-            Button(role: .destructive) {
+            Button {
                 perform(.renewCertificate)
             } label: {
                 Text("Make a New Certificate")
             }
             .accessibilityIdentifier("modules.certificate.renew.confirm")
-            Button(role: .cancel) {} label: {
+            Button {} label: {
                 Text("Cancel")
             }
         } message: {

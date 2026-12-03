@@ -70,7 +70,7 @@ public struct ClashProfilePickerCard: View {
             Section {
                 if items.isEmpty {
                     Text(clash: "No profiles yet")
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("profile.picker.empty")
                 } else {
                     ForEach(items) { row($0) }
@@ -94,7 +94,7 @@ public struct ClashProfilePickerCard: View {
         } label: {
             HStack(spacing: ClashTheme.Spacing.row) {
                 Text(verbatim: item.label)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .lineLimit(2)
                 Spacer(minLength: ClashTheme.Spacing.compact)
                 if item.isSwitching {
@@ -102,7 +102,7 @@ public struct ClashProfilePickerCard: View {
                 } else if item.isCurrent {
                     Image(systemName: "checkmark")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(.tint)
+                        .foregroundColor(Color.accentColor)
                 }
             }
             .contentShape(Rectangle())

@@ -12,7 +12,7 @@ struct ClashTVIPStackScreen: View {
     var body: some View {
         HStack(alignment: .top, spacing: 56) {
             List {
-                Section("IP Query Mode") {
+                Section(header: Text("IP Query Mode")) {
                     ForEach(IPQueryMode.allCases) { mode in
                         choice(mode.title, selected: saved?.queryMode == mode,
                                id: "tvos.ipStack.query.\(mode.rawValue)") {
@@ -48,12 +48,12 @@ struct ClashTVIPStackScreen: View {
                 Text(explainedTitle)
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
-                Text(explained).font(.title3).foregroundStyle(.secondary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
+                Text(explained).font(.title3).foregroundColor(.secondary)
                 if tunnel.state.isConnected {
                     Text(Self.reconnectsLine)
                         .font(.body)
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                         .padding(.top, 8)
                 }
                 if tunnel.isApplyingIPStack {
@@ -61,7 +61,7 @@ struct ClashTVIPStackScreen: View {
                         .accessibilityIdentifier("tvos.ipStack.applying")
                 }
                 if !error.isEmpty {
-                    Text(error).foregroundStyle(.orange)
+                    Text(error).foregroundColor(.orange)
                         .accessibilityIdentifier("tvos.ipStack.error")
                 }
                 if let feedback = tunnel.state.feedback(for: [.ipStack]) {

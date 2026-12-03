@@ -69,7 +69,7 @@ public struct ClashOpeningCancelButton: View {
             } label: {
                 Text(ClashCopy.key("Cancel"))
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(CompatBorderedButtonStyle())
             .accessibilityIdentifier("opening.cancel")
             .clashCapturesDismiss(dismiss)
         }

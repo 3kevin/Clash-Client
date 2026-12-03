@@ -129,7 +129,7 @@ struct ActivityView: View, Equatable {
             #if os(iOS)
              
              
-            .background {
+            .compatBackground {
                 if #available(iOS 26, *), Self.searchFieldStyle == .phoneBottomBar { ClashTabBarFollowsThePush() }
             }
             #endif

@@ -26,8 +26,8 @@ private struct ClashOnProminentForeground: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.foregroundStyle(
-            isFilled ? AnyShapeStyle(.white) : AnyShapeStyle(.primary)
+        content.foregroundColor(
+            isFilled ? Color.white : Color.primary
         )
     }
 }

@@ -450,7 +450,7 @@ struct ConfigurationEmptyListRows<Actions: View>: View {
 
     var body: some View {
         Text(clash: ConfigurationEmptyList.sentence(for: key))
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .accessibilityIdentifier("configuration-editor.list.empty")
         actions()
     }
@@ -529,7 +529,7 @@ struct ConfigurationLibraryNodePicker: View {
                 if let sources {
                     let withNodes = sources.filter { !$0.offered.isEmpty }
                     if withNodes.isEmpty {
-                        Text(clash: .copy("The node library has no nodes yet.")).foregroundStyle(.secondary)
+                        Text(clash: .copy("The node library has no nodes yet.")).foregroundColor(.secondary)
                     }
                     ForEach(withNodes) { source in
                         let nodes = shown(source, types: types)
@@ -552,7 +552,7 @@ struct ConfigurationLibraryNodePicker: View {
                         }
                     }
                 } else if let failure {
-                    Text(verbatim: failure).foregroundStyle(.secondary)
+                    Text(verbatim: failure).foregroundColor(.secondary)
                 } else {
                     ProgressView().frame(maxWidth: .infinity)
                 }
@@ -594,7 +594,7 @@ struct ConfigurationLibraryNodePicker: View {
                 Text(verbatim: node.name).lineLimit(1)
                 Text(clash: state == .inNodeSet ? .copy("Already in Proxy Providers") : state == .added ? .copy("Added")
                      : isChain ? .copy("Proxy Chain") : .verbatim(ConfigurationTypeWords.word(node.type, in: types)))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundColor(.secondary)
             }
         }
         .disabled(isAdded)

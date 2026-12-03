@@ -36,7 +36,7 @@ struct ClashTVProvidersScreen: View {
         HStack(alignment: .top, spacing: 56) {
             List {
                 if let vacancy = Self.vacancy(state.providers) {
-                    Text(vacancy).foregroundStyle(.secondary)
+                    Text(vacancy).foregroundColor(.secondary)
                 }
                 ForEach(rows, id: \.entry.id) { row in
                     Button {} label: {
@@ -47,14 +47,14 @@ struct ClashTVProvidersScreen: View {
                         HStack(spacing: 20) {
                             Text(Self.kindWord(for: row.entry))
                                 .font(.caption.monospaced())
-                                .foregroundStyle(.tertiary)
+                                .foregroundColor(Color(UIColor.tertiaryLabel))
                                 .frame(minWidth: 90, alignment: .leading)
                             Text(row.entry.name)
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                             Spacer(minLength: 20)
                             Text(row.line.label)
-                                .foregroundStyle(Self.style(row.line.tone))
+                                .foregroundColor(Self.style(row.line.tone))
                                 .lineLimit(1)
                                 .truncationMode(.tail)
                         }
@@ -71,16 +71,16 @@ struct ClashTVProvidersScreen: View {
                 if let row = rows.first(where: { $0.entry.id == explainedID }) ?? rows.first {
                     Text(Self.kindWord(for: row.entry))
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                     Text(row.entry.name)
                         .font(.title2)
                     Text(row.line.text)
                         .font(.title3)
-                        .foregroundStyle(Self.style(row.line.tone))
+                        .foregroundColor(Self.style(row.line.tone))
                     if let time = row.time {
                         Text(time)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 Spacer(minLength: 0)
@@ -94,8 +94,8 @@ struct ClashTVProvidersScreen: View {
      
      
      
-    static func style(_ tone: Line.Tone) -> AnyShapeStyle {
-        tone == .failure ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary)
+    static func style(_ tone: Line.Tone) -> Color {
+        tone == .failure ? Color.red : Color.secondary
     }
 
      

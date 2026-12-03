@@ -296,7 +296,7 @@ struct HomeConnectionIssueView: View {
             ) {
                 resetVPNProfile()
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text(
                 "This removes and recreates only Clash’s VPN entry in Settings."
@@ -461,7 +461,7 @@ struct HomeConnectionIssueView: View {
             if let used = unrequestedStop?.footprintSentence {
                 Text(clash: used)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("connection.issue.footprint")
             }
         }
@@ -484,7 +484,7 @@ struct HomeConnectionIssueView: View {
             if let used = UnrequestedStopAccount.footprintSentence(pause.footprintBytes) {
                 Text(clash: used)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("connection.issue.footprint")
             }
         }
@@ -523,7 +523,7 @@ struct HomeConnectionIssueView: View {
                             .accessibilityIdentifier("connection.issue.reason")
                         Text(clash: issue.text)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 } else {
                     Text(
@@ -531,7 +531,7 @@ struct HomeConnectionIssueView: View {
                             ?? issue.text
                     )
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("connection.issue.reason")
                 }
 
@@ -598,7 +598,7 @@ struct HomeConnectionIssueView: View {
              
              
             if startupExplanation != nil, !unreadableRuleSets.isEmpty {
-                Section("Not In Effect") {
+                Section(header: Text("Not In Effect")) {
                     ForEach(unreadableRuleSets) { row in
                         VStack(
                             alignment: .leading,
@@ -611,7 +611,7 @@ struct HomeConnectionIssueView: View {
                             if let note = row.note {
                                 Text(clash: note.displayText(locale: locale))
                                     .font(.caption.monospaced())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                                     .textSelection(.enabled)
                             }
                         }
@@ -630,7 +630,7 @@ struct HomeConnectionIssueView: View {
                     ForEach(strippedNotices, id: \.self) { notice in
                         Text(clash: .verbatim(notice))
                             .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                          
                          
                         if let note = ModuleListenerNotice.note(for: notice, record: modulesListener) {
@@ -645,12 +645,12 @@ struct HomeConnectionIssueView: View {
                 }
             }
 
-            Section("Core Log") {
+            Section(header: Text("Core Log")) {
                     ForEach(Array(coreLog.enumerated()), id: \.offset) {
                         _, line in
                         Text(clash: .verbatim(line))
                             .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .textSelection(.enabled)
                         if let note = ModuleListenerNotice.note(for: line, record: modulesListener) {
                             Text(clash: note.displayText)
@@ -676,7 +676,7 @@ struct HomeConnectionIssueView: View {
              
             if issue.allowsSystemVPNProfileReset {
                 Section {
-                    Button(role: .destructive) {
+                    Button {
                         confirmsVPNProfileReset = true
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
@@ -685,7 +685,7 @@ struct HomeConnectionIssueView: View {
                                 "Recreates Clash’s VPN entry in Settings. Your Clash profiles, profile URLs, and credentials stay unchanged."
                             )
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         }
                     }
                     .accessibilityIdentifier("connection.issue.reset")

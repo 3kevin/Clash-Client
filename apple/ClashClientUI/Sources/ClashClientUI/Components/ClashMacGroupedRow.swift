@@ -81,7 +81,7 @@ private struct ClashMacGroupRow: ViewModifier {
             .padding(.vertical, ClashMacGroupMetrics.verticalPadding)
             .frame(maxWidth: .infinity, minHeight: ClashMacGroupMetrics.rowHeight, alignment: .leading)
             .background(shape.fill(Self.card))
-            .overlay(alignment: .top) {
+            .compatOverlay(alignment: .top) {
                 if !first {
                     Rectangle()
                         .fill(Self.separator)
@@ -129,7 +129,7 @@ public struct ClashMacHardTopEdge: ViewModifier {
 #if os(macOS)
         content.safeAreaInset(edge: .top, spacing: 0) {
             Divider()
-                .background(alignment: .bottom) {
+                .compatBackground(alignment: .bottom) {
                     Color(nsColor: Self.ground)
                         .ignoresSafeArea(.container, edges: .top)
                 }

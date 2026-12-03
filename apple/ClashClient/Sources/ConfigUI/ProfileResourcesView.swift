@@ -120,7 +120,7 @@ struct ProfileResourcesView: View {
                                         plural: "managed files"
                                     ))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                                 }
                             }
                             .padding(.vertical, ClashTheme.Spacing.tight)
@@ -202,10 +202,10 @@ struct ProfileResourcesView: View {
             ClashIconWell(symbol: symbol, tint: tint)
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                 Text(clash: .copy(title))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 Text(subtitle)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .padding(.vertical, ClashTheme.Spacing.tight)
@@ -320,7 +320,7 @@ struct ProfileProviderDefinitionsView: View {
                 set: { if !$0 { errorMessage = "" } }
             )
         ) {
-            Button("OK", role: .cancel) { errorMessage = "" }
+            Button("OK") { errorMessage = "" }
         } message: {
             Text(clash: .copy(errorMessage))
         }
@@ -408,16 +408,16 @@ struct ProfileProviderDefinitionsView: View {
                             )
                             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                                 Text(record.name)
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                     .lineLimit(1)
                                 Text(transportTitle(record.transport))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer(minLength: ClashTheme.Spacing.compact)
                             Image(systemName: ClashSymbol.chevronForward.name)
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.tertiary)
+                                .foregroundColor(Color(UIColor.tertiaryLabel))
                         }
                         .padding(.vertical, ClashTheme.Spacing.tight)
                         .contentShape(Rectangle())
@@ -427,7 +427,7 @@ struct ProfileProviderDefinitionsView: View {
                         "provider-definitions.\(kind.rawValue).\(record.name)"
                     )
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                        Button(role: .destructive) {
+                        Button {
                             remove(record)
                         } label: {
                             Label("Delete", systemImage: ClashSymbol.trash.name)
@@ -435,7 +435,7 @@ struct ProfileProviderDefinitionsView: View {
                         .tint(.red)
                     }
                     .contextMenu {
-                        Button(role: .destructive) {
+                        Button {
                             remove(record)
                         } label: {
                             Label("Delete", systemImage: ClashSymbol.trash.name)
@@ -638,7 +638,7 @@ struct ProfileProviderDefinitionEditorView: View {
                         .clashSpacedValueAlignment(typing: typingName)
                         .font(.body.monospaced())
                         .disableAutocorrection(true)
-                        .textInputAutocapitalization(.never)
+                        Color.never
                 }
                 .accessibilityIdentifier("provider-definition.name")
                 typePicker
@@ -697,7 +697,7 @@ struct ProfileProviderDefinitionEditorView: View {
          
          
          
-        .formStyle(.grouped)
+        Color.grouped
 #else
         .clashInsetGroupedListStyle()
 #endif
@@ -750,7 +750,7 @@ struct ProfileProviderDefinitionEditorView: View {
                 set: { if !$0 { errorMessage = "" } }
             )
         ) {
-            Button("OK", role: .cancel) { errorMessage = "" }
+            Button("OK") { errorMessage = "" }
         } message: {
             Text(clash: .copy(errorMessage))
         }
@@ -932,9 +932,9 @@ private struct ProviderDefinitionCatalogRow: View {
             HStack {
                 Text(verbatim: title)
                 Spacer(minLength: 12)
-                Text(verbatim: draft.string(path: ["path"])).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                Text(verbatim: draft.string(path: ["path"])).foregroundColor(.secondary).lineLimit(1).truncationMode(.middle)
                 Button { chooseFile() } label: { Text(clash: .copy("Choose File")) }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(CompatBorderedButtonStyle())
                     .accessibilityIdentifier("provider-definition.file.choose")
             }
         default:
@@ -1054,7 +1054,7 @@ struct ProviderHeadersEditorView: View {
                                 "provider-definition.header.name"
                         )
                             .disableAutocorrection(true)
-                            .textInputAutocapitalization(.never)
+                            Color.never
                         Divider()
                          
                          
@@ -1069,7 +1069,7 @@ struct ProviderHeadersEditorView: View {
                                 "provider-definition.header.value"
                         )
                             .disableAutocorrection(true)
-                            .textInputAutocapitalization(.never)
+                            Color.never
                     }
                     }
                 }
@@ -1104,7 +1104,7 @@ struct ProviderHeadersEditorView: View {
                 set: { if !$0 { errorMessage = "" } }
             )
         ) {
-            Button("OK", role: .cancel) { errorMessage = "" }
+            Button("OK") { errorMessage = "" }
         } message: {
             Text(clash: .copy(errorMessage))
         }
@@ -1221,17 +1221,17 @@ private struct ProviderInlineProxyPayloadView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                                 Text(record.name)
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 Text(record.protocolDetails?.displayName ?? record.type)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                         }
                         .accessibilityIdentifier(
                             "provider-definition.inline.proxy.\(record.name)"
                         )
                         .contextMenu {
-                            Button(role: .destructive) {
+                            Button {
                                 remove(id: row.id)
                             } label: {
                                 Label(
@@ -1366,12 +1366,12 @@ private struct ProviderInlineRulePayloadView: View {
                         TextField("Rule", text: $row.value)
                             .font(.body.monospaced())
                             .disableAutocorrection(true)
-                            .textInputAutocapitalization(.never)
+                            Color.never
                             .accessibilityIdentifier(
                                 "provider-definition.inline.rule-value"
                             )
 #if os(macOS)
-                        Button(role: .destructive) {
+                        Button {
                             rows.removeAll { $0.id == row.id }
                         } label: {
                             Image(systemName: ClashSymbol.trash.name)
@@ -1383,7 +1383,7 @@ private struct ProviderInlineRulePayloadView: View {
                                 )
                                 .contentShape(Rectangle())
                         }
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .accessibilityLabel("Delete Rule")
                         .accessibilityIdentifier(
                             "provider-definition.inline.rule.\(row.id).delete"

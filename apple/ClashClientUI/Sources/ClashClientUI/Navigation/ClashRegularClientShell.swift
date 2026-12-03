@@ -292,7 +292,7 @@ public struct ClashRegularClientShell<
          
          
          
-        .overlay {
+        .compatOverlay {
             ClashProductModalLayer()
         }
         .environment(\.clashRootDepartureGuard, rootDepartureGuard)
@@ -311,10 +311,10 @@ public struct ClashRegularClientShell<
             if rootDepartureGuard.saveBlock == nil {
                 Button("Save") { rootDepartureGuard.saveAndLeave() }
             }
-            Button("Discard", role: .destructive) {
+            Button("Discard") {
                 rootDepartureGuard.discardAndLeave()
             }
-            Button("Keep Editing", role: .cancel) {
+            Button("Keep Editing") {
                 rootDepartureGuard.keepEditing()
             }
         } message: {
@@ -1121,7 +1121,7 @@ public struct ClashRegularClientShell<
                      
                     Text(clash: .copy(title))
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                          
                          
                          
@@ -1243,8 +1243,8 @@ public struct ClashRegularClientShell<
                     isSelected: isSelected
                 ) {
                     icon()
-                        .foregroundStyle(
-                            isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary)
+                        .foregroundColor(
+                            isSelected ? Color.tint : Color.secondary
                         )
                 }
                 .contentShape(Rectangle())
@@ -1319,10 +1319,10 @@ public struct ClashRegularClientShell<
                 isSelected: navigationState.selectedRoot == destination
             ) {
                 icon(destination)
-                    .foregroundStyle(
+                    .foregroundColor(
                         navigationState.selectedRoot == destination
-                            ? AnyShapeStyle(.tint)
-                            : AnyShapeStyle(.secondary)
+                            ? Color.tint
+                            : Color.secondary
                     )
             }
             .contentShape(Rectangle())
@@ -1634,7 +1634,7 @@ public struct ClashRegularClientShell<
 private struct ClashSidebarFlushContentMargins: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 17.0, macOS 14.0, tvOS 17.0, *) {
-            content.contentMargins(.horizontal, 0, for: .scrollContent)
+            contentColor.horizontal, 0, for: .scrollContent
         } else {
             content
         }

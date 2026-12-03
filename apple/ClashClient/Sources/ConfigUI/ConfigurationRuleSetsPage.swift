@@ -300,7 +300,7 @@ private struct ComposedRuleSets: View {
                 }
                 addSection
             } else if let failure = session.failure {
-                Section { Text(verbatim: failure).foregroundStyle(.orange) }
+                Section { Text(verbatim: failure).foregroundColor(.orange) }
             }
         }
         .clashPageTitle(.verbatim(ConfigurationOriginalRuleSetsPage.title(configurationName, locale: locale)), watchAs: "rule-sets")
@@ -400,7 +400,7 @@ private struct ComposedRuleSets: View {
         let rows = shown(snapshot.mine)
         return Section {
             if snapshot.isEmpty {
-                Text(clash: .copy(ConfigurationRuleSetsSnapshot.emptyKey)).foregroundStyle(.secondary)
+                Text(clash: .copy(ConfigurationRuleSetsSnapshot.emptyKey)).foregroundColor(.secondary)
                     .accessibilityIdentifier("configuration.rule-sets.empty")
             }
             ForEach(rows) { row in
@@ -433,7 +433,7 @@ private struct ComposedRuleSets: View {
         } footer: {
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                 if let failure = session.failure {
-                    Text(verbatim: failure).foregroundStyle(.red).accessibilityIdentifier("configuration.rule-sets.failure")
+                    Text(verbatim: failure).foregroundColor(.red).accessibilityIdentifier("configuration.rule-sets.failure")
                 }
                 if let note = snapshot.note {
                     Text(verbatim: note).accessibilityIdentifier("configuration.rule-sets.note")
@@ -449,7 +449,7 @@ private struct ComposedRuleSets: View {
         Section {
             HStack {
                 TextField(text: $link, prompt: Text(verbatim: "https://")) { Text(clash: .copy("Link")) }
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .disableAutocorrection(true)
                     .keyboardType(.URL)
                     .onSubmit(openLink)
@@ -637,7 +637,7 @@ private struct InfoButton: View {
 
     var body: some View {
         Button(action: action) { Image(systemName: ClashSymbol.infoCircle.name) }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityLabel(Text(clash: .copy("View Details")))
     }
 }
@@ -649,9 +649,9 @@ private struct RuleSetRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: name).foregroundStyle(.primary).lineLimit(1)
+            Text(verbatim: name).foregroundColor(.primary).lineLimit(1)
             if !detail.isEmpty {
-                Text(verbatim: detail).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                Text(verbatim: detail).font(.footnote).foregroundColor(.secondary).lineLimit(1)
             }
         }
     }

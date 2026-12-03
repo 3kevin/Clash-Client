@@ -194,7 +194,7 @@ struct ClientSettingsView: View {
                         Text(clash: .copy("UDP Fallback"))
                         Spacer()
                         Text(clash: .copy(udpFallbackSummary))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("client.udpFallback")
@@ -284,7 +284,7 @@ struct ClientSettingsView: View {
                             Text(clash: .copy("External Controller"))
                             Spacer()
                             Text(clash: externalControllerMode.title)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .accessibilityIdentifier("client.external-controller")
@@ -318,7 +318,7 @@ struct ClientSettingsView: View {
                     .accessibilityIdentifier("client.delay-test-url")
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.mono : .caption.monospaced())
                     .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .onSubmit(save)
                     .focused($editingURL)

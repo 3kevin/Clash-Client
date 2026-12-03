@@ -289,10 +289,10 @@ public struct ClashActiveRulesView: View {
                                 .exclamationmarkTriangleFill
                                 .rawValue
                         )
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
 
                         Text(clash: .copy(Self.emptyMessage(isConnected: isConnected)))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
 
                         if isRefreshing {
                             Spacer()
@@ -306,7 +306,7 @@ public struct ClashActiveRulesView: View {
                         Text("Rules")
                         Spacer()
                         Text("\(filteredRules.count) / \(rules.count)")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .monospacedDigit()
                     }
                 } footer: {
@@ -340,7 +340,7 @@ public struct ClashActiveRulesView: View {
                                 }
                             }
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         } else {
                             ForEach(Array(filteredHits.enumerated()), id: \.offset) { _, rule in
                                 ruleRow(rule)
@@ -416,7 +416,7 @@ public struct ClashActiveRulesView: View {
             HStack {
                 Text(rule.type)
                     .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Spacer()
                 Text(rule.target)
                     .font(.caption.weight(.semibold))
@@ -440,7 +440,7 @@ public struct ClashActiveRulesView: View {
                     }
                 }
                 .font(.caption2.monospacedDigit())
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             }
         }
     }
@@ -789,7 +789,7 @@ public struct ClashDNSQueryView: View {
                 ForEach(
                     ClashDNSCacheMaintenanceAction.allCases
                 ) { action in
-                    Button(role: .destructive) {
+                    Button {
                         pendingMaintenance = action
                     } label: {
                         Label {
@@ -798,7 +798,7 @@ public struct ClashDNSQueryView: View {
                             Image(systemName: ClashSymbol.trash.rawValue)
                                 .accessibilityHidden(true)
                         }
-                        .foregroundStyle(.red)
+                        .foregroundColor(.red)
                     }
                     .disabled(
                         !isConnected || isMaintainingCache
@@ -814,12 +814,12 @@ public struct ClashDNSQueryView: View {
                     HStack {
                         ProgressView()
                         Text("Clearing cache…")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 } else if let maintenanceResult {
                     Text(clash: .copy(maintenanceResult))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier(
                             "dns-query.cache.result"
                         )
@@ -848,7 +848,7 @@ public struct ClashDNSQueryView: View {
             titleVisibility: .visible
         ) {
             if let pendingMaintenance {
-                Button(role: .destructive) {
+                Button {
                     let action = pendingMaintenance
                     self.pendingMaintenance = nil
                     Task {
@@ -862,7 +862,7 @@ public struct ClashDNSQueryView: View {
                 )
             }
 
-            Button("Cancel", role: .cancel) {
+            Button("Cancel") {
                 pendingMaintenance = nil
             }
             .accessibilityIdentifier(
@@ -940,10 +940,10 @@ public struct ClashDNSQueryView: View {
         ) {
             Text(clash: title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(clash: value)
                 .font(monospaced ? .callout.monospaced() : .callout)
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1006,19 +1006,19 @@ public struct ClashDNSQueryView: View {
         if let errorMessage = result.errorMessage,
            !errorMessage.isEmpty
         {
-            Section("Query Error") {
+            Section(header: Text("Query Error")) {
                 Text(clash: Self.readableFailure(errorMessage))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                  
                  
                  
                 Text(clash: .verbatim(errorMessage))
                     .font(.caption2.monospaced())
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .clashTextSelectionEnabled()
             }
         } else if !result.answers.isEmpty {
-            Section("Answers") {
+            Section(header: Text("Answers")) {
                 ForEach(result.answers) { answer in
                     VStack(
                         alignment: .leading,
@@ -1030,7 +1030,7 @@ public struct ClashDNSQueryView: View {
                         if let ttl = answer.ttl {
                             Text("TTL \(ttl)")
                                 .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                                .foregroundColor(Color(UIColor.tertiaryLabel))
                         }
                     }
                 }
@@ -1040,14 +1040,14 @@ public struct ClashDNSQueryView: View {
                 if let attribution = explain?.attributionSentence {
                     Text(clash: attribution)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier(
                             "runtime.dns-query.answered-by"
                         )
                 }
             }
         } else if let rawResponse = result.rawResponse {
-            Section("Raw Response") {
+            Section(header: Text("Raw Response")) {
                 Text(rawResponse)
                     .font(.caption.monospaced())
                     .clashTextSelectionEnabled()

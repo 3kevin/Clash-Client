@@ -58,7 +58,7 @@ public struct ClashNodeScriptResultView: View {
                  
                 Text(verbatim: result.subject)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("proxies.script.result.subject")
                 content
@@ -76,7 +76,7 @@ public struct ClashNodeScriptResultView: View {
             HStack(spacing: ClashTheme.Spacing.compact) {
                 ProgressView()
                 Text("Running")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         case .finished(_, let rendered?) where !rendered.text.characters.isEmpty:
             Text(rendered.text)
@@ -87,7 +87,7 @@ public struct ClashNodeScriptResultView: View {
                 .accessibilityIdentifier("proxies.script.result.message")
         case .finished:
             Text("The script ran and returned nothing.")
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         case .failed(let sentence, let detail):
             Label {
@@ -95,13 +95,13 @@ public struct ClashNodeScriptResultView: View {
                     .fixedSize(horizontal: false, vertical: true)
             } icon: {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                    .foregroundStyle(Color.orange)
+                    .foregroundColor(Color.orange)
             }
             if let detail, !detail.isEmpty {
                  
                 Text(verbatim: detail)
                     .font(.system(.footnote, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
             }

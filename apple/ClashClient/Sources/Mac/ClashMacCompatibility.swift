@@ -213,7 +213,7 @@ struct OverviewCardHeader: View {
             ClashIconWell(symbol: symbol, tint: tint)
             Text(clash: .copy(title))
                 .font(.title2.weight(.semibold))
-                .foregroundStyle(tint)
+                .foregroundColor(tint)
             Spacer(minLength: ClashTheme.Spacing.compact)
             if let badge {
                 ClashStatusBadge(
@@ -296,7 +296,7 @@ struct ClashDestinationRow: View {
                 if let subtitle {
                     Text(clash: subtitle)
                         .font(ClashTheme.Typography.rowSubtitle(locale))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let badge, dynamicTypeSize.isAccessibilitySize {
@@ -314,7 +314,7 @@ struct ClashDestinationRow: View {
             if linksOut {
                 ClashSymbolImage(symbol: .link)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .accessibilityHidden(true)
             }
         }
@@ -350,7 +350,7 @@ struct OverviewValueRow: View {
             Text(clash: title)
             Spacer(minLength: ClashTheme.Spacing.row)
             Text(clash: value)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.trailing)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -372,11 +372,11 @@ struct RuntimeMetricRow: View {
                 Image(systemName: symbol.name)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
             Spacer(minLength: ClashTheme.Spacing.row)
             Text(clash: value)
                 .font(.system(.subheadline, design: .monospaced))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.trailing)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -418,13 +418,13 @@ struct ClashStatusMessage: View {
         Label {
             Text(clash: text)
                 .font(.subheadline)
-                .foregroundStyle(
+                .foregroundColor(
                     kind == .information ? .secondary : kind.tint
                 )
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: kind.symbol.name)
-                .foregroundStyle(kind.tint)
+                .foregroundColor(kind.tint)
         }
         .accessibilityElement(children: .combine)
     }
@@ -486,7 +486,7 @@ extension View {
     }
 
     func clashSecondaryActionButtonStyle() -> some View {
-        buttonStyle(.bordered)
+        buttonStyle(CompatBorderedButtonStyle())
     }
 }
 

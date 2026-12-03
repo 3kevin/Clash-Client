@@ -242,7 +242,7 @@ struct ConfigurationLibraryRuleSetsPage: View {
         Section {
             HStack {
                 TextField(text: $link, prompt: Text(verbatim: "https://")) { Text(clash: .copy("Link")) }
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .disableAutocorrection(true)
                     .keyboardType(.URL)
                     .onSubmit(openLink)

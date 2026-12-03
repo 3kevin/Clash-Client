@@ -92,7 +92,7 @@ public struct ClashFieldRow: View {
                      
                     Text(clash: subtitle)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
             }
@@ -138,7 +138,7 @@ public struct ClashFieldRow: View {
                     || !text.wrappedValue.isEmpty
             {
                 Text(ClashCopy.key(suffix))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
 #if os(macOS)

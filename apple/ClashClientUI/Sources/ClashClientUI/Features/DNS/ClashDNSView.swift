@@ -370,10 +370,10 @@ public struct ClashDNSSettingsView<
                 Section {
                     Label {
                         Text(error)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     } icon: {
                         icon(.exclamationmarkTriangleFill)
-                            .foregroundStyle(.orange)
+                            .foregroundColor(.orange)
                     }
                 }
             }
@@ -398,7 +398,7 @@ public struct ClashDNSSettingsView<
                     } else {
                         HStack(spacing: ClashTheme.Spacing.row) {
                             icon(.globeAsiaAustralia)
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                                 .frame(width: 28, height: 28)
 
                             VStack(
@@ -406,14 +406,14 @@ public struct ClashDNSSettingsView<
                                 spacing: ClashTheme.Spacing.tight
                             ) {
                                 Text("DNS Query")
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 Text(
                                     snapshot.dns.canQueryRuntime
                                         ? "Resolve a name through the DNS service currently running in the tunnel."
                                         : "Connect Clash to query the DNS service running in the tunnel."
                                 )
                                 .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.footnote : .footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .fixedSize(
                                     horizontal: false,
                                     vertical: true
@@ -463,7 +463,7 @@ public struct ClashDNSSettingsView<
             Button("Save Anyway") {
                 saveCoordinator.saveAnyway()
             }
-            Button("Keep Editing", role: .cancel) {
+            Button("Keep Editing") {
                 saveCoordinator.keepEditing()
             }
         } message: {
@@ -476,7 +476,7 @@ public struct ClashDNSSettingsView<
                 set: { if !$0 { saveRefusal = nil } }
             )
         ) {
-            Button("OK", role: .cancel) { saveRefusal = nil }
+            Button("OK") { saveRefusal = nil }
         } message: {
             Text(clash: .verbatim(saveRefusal ?? ""))
         }
@@ -589,7 +589,7 @@ public struct ClashDNSSettingsView<
                             ProgressView()
                         } else {
                             icon(.arrowClockwise)
-                                .foregroundStyle(.tint)
+                                .foregroundColor(Color.accentColor)
                         }
                     }
                 }
@@ -599,7 +599,7 @@ public struct ClashDNSSettingsView<
             if let verdict = selfCheckState.verdict {
                 Text(clash: verdict)
                     .font(.callout)
-                    .foregroundStyle(
+                    .foregroundColor(
                         selfCheckState.isFailure
                             ? Color.orange
                             : Color.secondary
@@ -854,7 +854,7 @@ public struct ClashDNSLocalMappingsView<Icon: View>: View {
                         HStack {
                             Text(mapping.domain)
                                 .font(.body.monospaced())
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                             Spacer(
                                 minLength: ClashTheme.Spacing.compact
                             )
@@ -864,7 +864,7 @@ public struct ClashDNSLocalMappingsView<Icon: View>: View {
                                 )
                             )
                             .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.mono : .callout.monospaced())
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .lineLimit(1)
                             effectMark(mapping.effect)
                         }
@@ -881,13 +881,13 @@ public struct ClashDNSLocalMappingsView<Icon: View>: View {
                         "profile-hosts.entry.\(mapping.domain)"
                     )
                     .accessibilityValue(effectSpeech(mapping.effect))
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
                     .tint(.primary)
                     }
                     if let note = effectNote(mapping.effect) {
                         Text(clash: note)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier(
                                 "profile-hosts.effect.\(mapping.domain)"
                             )
@@ -928,7 +928,7 @@ public struct ClashDNSLocalMappingsView<Icon: View>: View {
             if !error.isEmpty {
                 Section {
                     Text(error)
-                        .foregroundStyle(.orange)
+                        .foregroundColor(.orange)
                 }
             }
         }
@@ -982,14 +982,14 @@ public struct ClashDNSLocalMappingsView<Icon: View>: View {
         case .inEffect:
             icon(.checkmark)
                 .font(.callout)
-                .foregroundStyle(.green)
+                .foregroundColor(.green)
                 .accessibilityHidden(true)
         case .none:
             EmptyView()
         default:
             icon(.exclamationmarkTriangle)
                 .font(.callout)
-                .foregroundStyle(.orange)
+                .foregroundColor(.orange)
                 .accessibilityHidden(true)
         }
     }
@@ -1625,7 +1625,7 @@ private struct ClashDNSManagementValueRow: View {
                 .fixedSize(horizontal: true, vertical: false)
             Spacer(minLength: ClashTheme.Spacing.row)
             Text(clash: .copy(row.value))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: true, vertical: false)
         }
     }
@@ -1637,7 +1637,7 @@ private struct ClashDNSManagementValueRow: View {
         ) {
             Text(clash: .copy(row.title))
             Text(clash: .copy(row.value))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
     }
 }
@@ -1884,7 +1884,7 @@ private struct ClashDNSFallbackFilterView<
                                     .uppercased()
                         )
                         .font(.body.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier(
@@ -2127,7 +2127,7 @@ private struct ClashDNSResolverRow: View {
                 if let summary {
                     Text(clash: .copy(summary))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             Spacer(minLength: ClashTheme.Spacing.compact)
@@ -2150,7 +2150,7 @@ private struct ClashDNSResolverRow: View {
                                 horizontal: true,
                                 vertical: false
                             )
-                            .foregroundStyle(verdictColor)
+                            .foregroundColor(verdictColor)
                         }
                     }
                     .font(.subheadline.weight(.semibold))
@@ -2292,7 +2292,7 @@ private struct ClashDNSResolverCatalogView<
                         )
                         if !customError.isEmpty {
                             Text(customError)
-                                .foregroundStyle(.orange)
+                                .foregroundColor(.orange)
                         }
                     } header: {
                         Text("Custom Address")
@@ -2378,11 +2378,11 @@ private struct ClashDNSResolverCatalogView<
                         ) ?? ""
                     )
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 }
                 Text(preset.address)
                     .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.mono : .caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
@@ -2390,7 +2390,7 @@ private struct ClashDNSResolverCatalogView<
             if existing.contains(preset.address) {
                 icon(.checkmarkCircleFill)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityLabel("Added")
             } else {
                 Button {
@@ -2413,7 +2413,7 @@ private struct ClashDNSResolverCatalogView<
                                 horizontal: true,
                                 vertical: false
                             )
-                            .foregroundStyle(
+                            .foregroundColor(
                                 catalogVerdictColor(
                                     progress.outcomes[
                                         preset.address
@@ -2440,7 +2440,7 @@ private struct ClashDNSResolverCatalogView<
                         .font(.title2)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .accessibilityLabel("Add")
                 .accessibilityIdentifier(
                     "dns-catalog.add.\(preset.address)"
@@ -2675,7 +2675,7 @@ private struct ClashDNSPolicyListSection<
                     )
             )
             .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -2888,7 +2888,7 @@ private struct ClashDNSPolicyEntrySheet<Icon: View>: View {
             .clashProductModalChild(title: .copy(title), backAction: leaveWithoutSaving)
              
              
-            .background {
+            .compatBackground {
                 Color.clear.onAppear {
                     ClashPageProbe.sink?(
                         "dns.policy-sheet insideModal=\(insideProductModal)"
@@ -3006,7 +3006,7 @@ private struct ClashDNSPolicyEntryView<
                         )
                         Text(clash: .copy(kind.title))
                             .font(.body.monospaced())
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier(
@@ -3114,7 +3114,7 @@ private struct ClashDNSPolicyEntryView<
             Spacer(minLength: ClashTheme.Spacing.compact)
             Text(value.isEmpty ? "Required" : value)
                 .font(.body.monospaced())
-                .foregroundStyle(
+                .foregroundColor(
                     value.isEmpty
                         ? Color.secondary
                         : Color.primary
@@ -3173,17 +3173,17 @@ private struct ClashDNSPolicyKindPicker<
                             ) {
                                 Text(clash: .copy(kind.title))
                                     .font(.body.monospaced())
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 Text(clash: .copy(kind.summary))
                                     .font(ClashMacSettingsType.value)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer(
                                 minLength: ClashTheme.Spacing.compact
                             )
                             if kind == selection {
                                 icon(.checkmark)
-                                    .foregroundStyle(
+                                    .foregroundColor(
                                         .tint
                                     )
                             }
@@ -3208,17 +3208,17 @@ private struct ClashDNSPolicyKindPicker<
                                 ) {
                                     Text(clash: .copy(kind.title))
                                         .font(.body.monospaced())
-                                        .foregroundStyle(.primary)
+                                        .foregroundColor(.primary)
                                     Text(clash: .copy(kind.summary))
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundColor(.secondary)
                                 }
                                 Spacer(
                                     minLength: ClashTheme.Spacing.compact
                                 )
                                 if kind == selection {
                                     icon(.checkmark)
-                                        .foregroundStyle(
+                                        .foregroundColor(
                                             .tint
                                         )
                                 }
@@ -3291,12 +3291,12 @@ private struct ClashDNSGeoValuePicker<
                             if let name = regionName(value) {
                                 Text(name)
                                     .font(ClashMacSettingsType.value)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer()
                             if value == current {
                                 icon(.checkmark)
-                                    .foregroundStyle(
+                                    .foregroundColor(
                                         .tint
                                     )
                             }
@@ -3316,12 +3316,12 @@ private struct ClashDNSGeoValuePicker<
                             if let name = regionName(value) {
                                 Text(name)
                                     .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer()
                             if value == current {
                                 icon(.checkmark)
-                                    .foregroundStyle(
+                                    .foregroundColor(
                                         .tint
                                     )
                             }
@@ -3556,7 +3556,7 @@ private struct ClashDNSValuePickerLink<
                 Text(clash: .copy(title))
                 Spacer()
                 Text(clash: .copy("None in this profile"))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         } else {
             ClashRoutedViewLink {
@@ -3574,7 +3574,7 @@ private struct ClashDNSValuePickerLink<
                     Spacer()
                     Text(current.isEmpty ? "Required" : current)
                         .font(.body.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
         }
@@ -3628,11 +3628,11 @@ private struct ClashDNSValuePicker<
                 ) { value in
                     HStack {
                         Text(value)
-                            .foregroundStyle(.primary)
+                            .foregroundColor(.primary)
                         Spacer()
                         if value == current {
                             icon(.checkmark)
-                                .foregroundStyle(
+                                .foregroundColor(
                                     .tint
                                 )
                         }
@@ -3646,11 +3646,11 @@ private struct ClashDNSValuePicker<
                     } label: {
                         HStack {
                             Text(value)
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                             Spacer()
                             if value == current {
                                 icon(.checkmark)
-                                    .foregroundStyle(
+                                    .foregroundColor(
                                         .tint
                                     )
                             }
@@ -3715,11 +3715,7 @@ private struct ClashDNSStringListEditor: View {
                      
                      
                      
-                    TextField(
-                        text: text(for: row.id),
-                        prompt: Text(placeholder),
-                        label: { EmptyView() }
-                    )
+                    TextField(placeholder, text: text(for: row.id))
                     .labelsHidden()
                 } else {
                     TextField(
@@ -4077,7 +4073,7 @@ private enum ClashDNSFieldRows {
                 HStack(spacing: ClashTheme.Spacing.compact) {
                     Text(clash: subtitle)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                     if let adopt {
                         ClashInlineRowActionLink(action: adopt)
@@ -4091,11 +4087,7 @@ private enum ClashDNSFieldRows {
                  
                  
                  
-                TextField(
-                    text: text,
-                    prompt: Text(placeholder),
-                    label: { EmptyView() }
-                )
+                TextField(placeholder, text: text)
                 .labelsHidden()
                 .textFieldStyle(.roundedBorder)
                 .font(ClashMacSettingsType.mono)
@@ -4188,12 +4180,12 @@ private struct ClashDNSMenuValueRow<Content: View>: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(clash: .copy(title))
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
             if let subtitle {
                 HStack(spacing: ClashTheme.Spacing.compact) {
                     Text(clash: subtitle)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                     if let adopt {
                         ClashInlineRowActionLink(action: adopt)

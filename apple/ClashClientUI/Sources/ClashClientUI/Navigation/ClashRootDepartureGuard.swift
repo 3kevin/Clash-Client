@@ -485,7 +485,7 @@ struct ClashDepartureRefusalAlert: View {
                     set: { if !$0 { departureGuard.acknowledgeRefusal() } }
                 )
             ) {
-                Button("OK", role: .cancel) { departureGuard.acknowledgeRefusal() }
+                Button("OK") { departureGuard.acknowledgeRefusal() }
             } message: {
                 Text(clash: departureGuard.refusal ?? .verbatim(""))
             }

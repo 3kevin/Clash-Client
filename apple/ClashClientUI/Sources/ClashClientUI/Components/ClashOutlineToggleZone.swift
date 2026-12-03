@@ -42,7 +42,7 @@ struct ClashOutlineToggleZone: ViewModifier {
 
     func body(content: Content) -> some View {
 #if os(iOS)
-        content.overlay(alignment: .trailing) {
+        content.compatOverlay(alignment: .trailing) {
             Color.clear
                 .frame(width: Self.inner + Self.reach)
                 .frame(maxHeight: .infinity)

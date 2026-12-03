@@ -28,7 +28,7 @@ public struct ClashSelectionMark: View {
     public var body: some View {
         Image(systemName: ClashSymbol.checkmark.rawValue)
             .font(.body.weight(.semibold))
-            .foregroundStyle(tint.map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint))
+            .foregroundColor(tint.map(AnyShapeStyle.init) ?? Color.tint)
             .opacity(isSelected ? 1 : 0)
             .frame(width: 20, height: 22, alignment: .top)
             .accessibilityLabel("Selected")

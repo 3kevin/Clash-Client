@@ -34,7 +34,7 @@ struct ClashProfileRowQuickActions<Icon: View>: ViewModifier {
                         .accessibilityIdentifier("profile-center.row.copy-link")
                     }
                     if profile.canDelete {
-                        Button(role: .destructive, action: delete) {
+                        Button(action: delete) {
                             Label { Text("Delete") } icon: { icon(.trash) }
                         }
                         .accessibilityIdentifier("profile-center.row.delete-menu")

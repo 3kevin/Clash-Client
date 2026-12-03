@@ -366,7 +366,7 @@ private struct ScriptSaveRefusalAlert: ViewModifier {
                     Button("Save Anyway") { saveAnyway() }
                         .accessibilityIdentifier("scripts.refusal.save-anyway")
                 }
-                Button("Keep Editing", role: .cancel) { refusal.keepEditing() }
+                Button("Keep Editing") { refusal.keepEditing() }
                     .accessibilityIdentifier("scripts.refusal.keep-editing")
             } else {
                  
@@ -380,10 +380,10 @@ private struct ScriptSaveRefusalAlert: ViewModifier {
                 if let saveAnyway = refusal.saveAnyway {
                     Button("Use Anyway") { saveAnyway() }
                         .accessibilityIdentifier("scripts.refusal.use-anyway")
-                    Button("Cancel", role: .cancel) { refusal.keepEditing() }
+                    Button("Cancel") { refusal.keepEditing() }
                         .accessibilityIdentifier("scripts.refusal.cancel")
                 } else {
-                    Button("OK", role: .cancel) { refusal.keepEditing() }
+                    Button("OK") { refusal.keepEditing() }
                         .accessibilityIdentifier("scripts.refusal.ok")
                 }
             }

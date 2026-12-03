@@ -146,7 +146,7 @@ public struct ClashConfigurationCreationView: View {
                  
                 ClashProductRootPage(palette: palette, accessibilityIdentifier: "configuration.create.completion") {
                     if let error {
-                        Text(error).foregroundStyle(.red)
+                        Text(error).foregroundColor(.red)
                         Button("Try Again") { finish { _ in } }
                             .disabled(isBusy || !canAdvance)
                             .accessibilityIdentifier("configuration.create.retry")
@@ -164,7 +164,7 @@ public struct ClashConfigurationCreationView: View {
             } else {
         Form {
             if let error {
-                Section { Text(error).foregroundStyle(.red).accessibilityIdentifier("configuration.create.error") }
+                Section { Text(error).foregroundColor(.red).accessibilityIdentifier("configuration.create.error") }
             }
             if !isReady && !isBusy {
                 Section { Button("Retry") { reload() }.accessibilityIdentifier("configuration.create.reload") }
@@ -267,7 +267,7 @@ public struct ClashConfigurationCreationView: View {
 
     private var sourceList: some View {
         List {
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
             if isBusy && !isReady { Section { ProgressView() } }
             if !isReady && !isBusy { Section { Button("Retry", action: reload) } }
             sourceSections
@@ -343,9 +343,9 @@ public struct ClashConfigurationCreationView: View {
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(chosen ? .isSelected : [])
                         Button { sourceDetails(source.id) } label: {
-                            Image(systemName: "info.circle").foregroundStyle(.tint)
+                            Image(systemName: "info.circle").foregroundColor(Color.accentColor)
                                 .frame(minWidth: 44, minHeight: 44)
-                        }.buttonStyle(.borderless).accessibilityLabel("Source Details")
+                        }.buttonStyle(CompatBorderlessButtonStyle()).accessibilityLabel("Source Details")
                             .accessibilityIdentifier("configuration.create.info.\(source.id)")
                     }
                     .clashSelectionRowFill(chosen)
@@ -363,7 +363,7 @@ public struct ClashConfigurationCreationView: View {
      
     private var ruleList: some View {
         List {
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
             if isBusy && !isReady { Section { ProgressView() } }
             if !isReady && !isBusy { Section { Button("Retry", action: reload) } }
             ruleSections
@@ -414,7 +414,7 @@ public struct ClashConfigurationCreationView: View {
                 Group {
                     if dynamicTypeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
-                            Text("Name").font(.caption).foregroundStyle(.secondary)
+                            Text("Name").font(.caption).foregroundColor(.secondary)
                             completionName
                         }
                     } else {
@@ -430,7 +430,7 @@ public struct ClashConfigurationCreationView: View {
                 ClashProfileGroup(title: "Original Configuration", palette: palette, presentationClass: presentationClass) {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                         Text(verbatim: draft.newSources.first.map { $0.record.displayLabel(locale: locale) } ?? draft.label)
-                        Text("Keep the document's nodes, rules and settings.").font(.footnote).foregroundStyle(.secondary)
+                        Text("Keep the document's nodes, rules and settings.").font(.footnote).foregroundColor(.secondary)
                     }.padding(.vertical, ClashMacSettingsMetrics.rowVerticalInset(touch: ClashTheme.Spacing.row))
                 }
             } else {
@@ -553,8 +553,8 @@ public struct ClashConfigurationCreationView: View {
     private func selectionLabel(_ label: String, detail: String?, chosen: Bool = false) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
-                Text(verbatim: label).font(.body.weight(chosen ? .semibold : .regular)).foregroundStyle(.primary).lineLimit(2)
-                if let detail { Text(verbatim: detail).font(.caption).foregroundStyle(.secondary) }
+                Text(verbatim: label).font(.body.weight(chosen ? .semibold : .regular)).foregroundColor(.primary).lineLimit(2)
+                if let detail { Text(verbatim: detail).font(.caption).foregroundColor(.secondary) }
             }
             Spacer(minLength: 0)
         }
@@ -585,7 +585,7 @@ struct ClashConfigurationUpdateButton: View {
                     Image(systemName: "arrow.clockwise").transition(.identity)
                 }
                 Text(ClashCopy.key(isUpdating ? updatingTitle : title))
-                    .foregroundStyle(isUpdating ? AnyShapeStyle(.primary) : AnyShapeStyle(.tint))
+                    .foregroundColor(isUpdating ? Color.primary : Color.tint)
                 Spacer(minLength: 0)
             }
             .frame(minHeight: 32)
@@ -599,7 +599,7 @@ struct ClashConfigurationUpdateButton: View {
             transaction.disablesAnimations = true
         }
         .buttonStyle(.plain)
-        .foregroundStyle(.tint)
+        .foregroundColor(Color.accentColor)
         .disabled(disabled)
          
          
@@ -616,8 +616,8 @@ struct ClashConfigurationUpdateStatus: View {
         VStack(alignment: .leading, spacing: 6) {
             if let progress { Text(verbatim: progress).lineLimit(1).truncationMode(.middle) }
             if let status { Text(verbatim: status) }
-            if let error { Text(verbatim: error).foregroundStyle(.red) }
-        }.font(.footnote).foregroundStyle(.secondary)
+            if let error { Text(verbatim: error).foregroundColor(.red) }
+        }.font(.footnote).foregroundColor(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -688,22 +688,22 @@ public struct ClashConfigurationSourceDetailView: View {
                 switch source.origin {
                 case .subscription: EmptyView()
                 case .file(let name), .bundled(let name):
-                    if name != source.label { Text(verbatim: name).foregroundStyle(.secondary) }
+                    if name != source.label { Text(verbatim: name).foregroundColor(.secondary) }
                 case .customNodes: Text("Custom Nodes")
                 }
             }
             if let usage = source.subscriptionUsage {
-                Section("Data Usage") { ClashConfigurationSubscriptionUsageView(usage: usage, detailed: true) }
+                Section(header: Text("Data Usage")) { ClashConfigurationSubscriptionUsageView(usage: usage, detailed: true) }
             }
             if isSubscription {
                 ClashConfigurationSubscriptionFields(draft: $subscriptionDraft).disabled(isBusy)
             }
             if source.isRetainedSnapshot == true {
-                Section { Text("This saved copy no longer receives source updates.").foregroundStyle(.secondary) }
+                Section { Text("This saved copy no longer receives source updates.").foregroundColor(.secondary) }
             }
             if let editSource, source.isRetainedSnapshot != true {
                 Section {
-                    Button("Edit Nodes Source", action: editSource).buttonStyle(.plain).foregroundStyle(.primary).disabled(isBusy || dirty)
+                    Button("Edit Nodes Source", action: editSource).buttonStyle(.plain).foregroundColor(.primary).disabled(isBusy || dirty)
                         .accessibilityIdentifier("configuration.source.editSource")
                 } footer: {
                     if case .subscription = source.origin {
@@ -712,7 +712,7 @@ public struct ClashConfigurationSourceDetailView: View {
                 }
             }
             if !configurations.isEmpty {
-                Section("Used by Profiles") {
+                Section(header: Text("Used by Profiles")) {
                     ForEach(Array(configurations.enumerated()), id: \.offset) { _, name in Text(verbatim: name) }
                 }
             }
@@ -729,13 +729,13 @@ public struct ClashConfigurationSourceDetailView: View {
             }
             if deleteSource != nil, canDelete, source.isRetainedSnapshot != true {
                 Section {
-                    Button("Delete Source", role: .destructive) { if deletionUndoable { deleteSource?() } else { confirmsDeletion = true } }
+                    Button("Delete Source") { if deletionUndoable { deleteSource?() } else { confirmsDeletion = true } }
                         .disabled(isBusy || dirty)
                         .accessibilityIdentifier("configuration.source.delete")
                 }
             }
             if case .subscription = source.origin {} else if let error {
-                Section { Text(verbatim: error).foregroundStyle(.red).accessibilityIdentifier("configuration.source.error") }
+                Section { Text(verbatim: error).foregroundColor(.red).accessibilityIdentifier("configuration.source.error") }
             }
         }
         .clashPageTitle("Source Details")
@@ -773,8 +773,8 @@ public struct ClashConfigurationSourceDetailView: View {
                 : .copy("Saved profiles keep their current content and stop following this source."),
             identifier: "configuration.source.delete.confirm") { deleteSource?() }
         .confirmationDialog("Discard Changes?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
-            Button("Discard Changes", role: .destructive) { restoreDraft(); close() }
-            Button("Cancel", role: .cancel) {}
+            Button("Discard Changes") { restoreDraft(); close() }
+            Button("Cancel") {}
         }
     }
 
@@ -908,7 +908,7 @@ public struct ClashConfigurationSourceLibraryView: View {
                         ProgressView("Loading Sources…")
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     } else {
-                        if let error { Text(verbatim: error).foregroundStyle(.red) }
+                        if let error { Text(verbatim: error).foregroundColor(.red) }
                         Button("Retry", action: reload)
                     }
                 }
@@ -921,7 +921,7 @@ public struct ClashConfigurationSourceLibraryView: View {
              
             if isReady && quickAdd == nil && sources.isEmpty
                 && !collections.contains(where: { $0.source.isListedInLibrary }) {
-                ClashConfigurationLibraryCard(palette: palette, nativeList: true) { Text("No Sources Yet").foregroundStyle(.secondary) }
+                ClashConfigurationLibraryCard(palette: palette, nativeList: true) { Text("No Sources Yet").foregroundColor(.secondary) }
             }
             sourceSection("From Profile URLs", sources: sources.filter {
                 if case .subscription = $0.origin { return true }; return false
@@ -932,7 +932,7 @@ public struct ClashConfigurationSourceLibraryView: View {
             sourceSection("Custom Nodes", sources: sources.filter { $0.origin == .customNodes && $0.nodeChain == nil })
             sourceSection("Proxy Chains", sources: sources.filter { $0.nodeChain != nil })
             if isReady {
-                if !hasUpdates, let error { ClashConfigurationLibraryCard(palette: palette, nativeList: true) { Text(verbatim: error).foregroundStyle(.red) } }
+                if !hasUpdates, let error { ClashConfigurationLibraryCard(palette: palette, nativeList: true) { Text(verbatim: error).foregroundColor(.red) } }
                 if let updateAll, hasUpdates {
                     Section {
                          
@@ -1106,7 +1106,7 @@ public struct ClashConfigurationSourceLibraryView: View {
             .accessibilityIdentifier("configuration.library.source.copy-link")
         }
         if actions.contains(.delete), let deleteSource {
-            Button(role: .destructive) { deleteSource(source.id) } label: {
+            Button { deleteSource(source.id) } label: {
                 Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
             }
             .disabled(holdsControls)
@@ -1165,7 +1165,7 @@ public struct ClashConfigurationRuleLibraryView: View {
     }
     public var body: some View {
         Form {
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
             if !isReady { Section { Button("Retry", action: reload).disabled(isBusy) } }
             if isBusy { ProgressView() }
             if isReady {
@@ -1179,7 +1179,7 @@ public struct ClashConfigurationRuleLibraryView: View {
                                         if scheme.id == ConfigurationBuiltins.basicRuleID { Text("Default Configuration") }
                                         else { Text(verbatim: scheme.displayLabel) }
                                         Text(clash: .format("Used by %@ profiles", [String(library.recipes.filter { $0.ruleSchemeID == scheme.id }.count)]))
-                                            .font(.footnote).foregroundStyle(.secondary)
+                                            .font(.footnote).foregroundColor(.secondary)
                                     }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                                 }.buttonStyle(.plain).accessibilityIdentifier("configuration.rules.item.\(scheme.id)")
                             }
@@ -1247,10 +1247,10 @@ public struct ClashConfigurationRuleSchemeDetailView: View {
                 Text(verbatim: name)
                 Button(action: browseGroups) {
                     HStack {
-                        Text("Policy Groups").foregroundStyle(.primary)
+                        Text("Policy Groups").foregroundColor(.primary)
                         Spacer()
-                        Text(verbatim: String(source.groupCount)).foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: String(source.groupCount)).foregroundColor(.secondary)
+                        Image(systemName: "chevron.right").font(.footnote).foregroundColor(.secondary)
                     }.contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityIdentifier("configuration.rule.groups.open")
                 if let browseRules {
@@ -1263,7 +1263,7 @@ public struct ClashConfigurationRuleSchemeDetailView: View {
                 if case .subscription(let url) = source.origin { Text(verbatim: url).font(.footnote).textSelection(.enabled) }
             }
             if !configurations.isEmpty {
-                Section("Used by Profiles") {
+                Section(header: Text("Used by Profiles")) {
                     ForEach(Array(configurations.enumerated()), id: \.offset) { _, name in Text(verbatim: name) }
                 }
             }
@@ -1277,11 +1277,11 @@ public struct ClashConfigurationRuleSchemeDetailView: View {
             } footer: { if edit == nil { Text("Copy this rule scheme to make changes.") } }
             if !readOnly {
                 Section {
-                    Button("Delete Rule Scheme", role: .destructive) { if deletionUndoable { delete() } else { confirmsDeletion = true } }
+                    Button("Delete Rule Scheme") { if deletionUndoable { delete() } else { confirmsDeletion = true } }
                         .accessibilityIdentifier("configuration.rule.delete")
                 }
             }
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
         }
         .disabled(isBusy)
         .clashPageTitle("Rule Scheme")
@@ -1337,14 +1337,14 @@ public struct ClashConfigurationRuleEditingView: View {
     public var body: some View {
         Form {
             Section { TextField("Name", text: $draft.label).accessibilityIdentifier("configuration.rule.editor.name") }
-            Section("Policy Groups") {
+            Section(header: Text("Policy Groups")) {
                  
                 let types = ConfigurationTypeWords.names(.proxyGroups, copy: fieldCopy, locale: locale)
                 ForEach(draft.groups) { group in
                     Button { editingGroup = .init(groupID: group.id) } label: {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: group.name).foregroundStyle(.primary).lineLimit(2)
-                            Text(verbatim: ConfigurationTypeWords.word(group.type, in: types)).font(.footnote).foregroundStyle(.secondary)
+                            Text(verbatim: group.name).foregroundColor(.primary).lineLimit(2)
+                            Text(verbatim: ConfigurationTypeWords.word(group.type, in: types)).font(.footnote).foregroundColor(.secondary)
                         }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityIdentifier("configuration.rule.editor.group.\(group.id)")
                 }
@@ -1358,9 +1358,9 @@ public struct ClashConfigurationRuleEditingView: View {
                     let ids = Set(offsets.compactMap { draft.groups.indices.contains($0) ? draft.groups[$0].id : nil })
                     draft.moveGroups(ids, before: draft.groups.indices.contains(destination) ? draft.groups[destination].id : nil)
                 }
-                Button("Add Group") { editingGroup = .init(groupID: nil) }.buttonStyle(.plain).foregroundStyle(.primary)
+                Button("Add Group") { editingGroup = .init(groupID: nil) }.buttonStyle(.plain).foregroundColor(.primary)
                     .accessibilityIdentifier("configuration.rule.editor.group.add")
-                if let groupError { Text(verbatim: groupError).foregroundStyle(.red) }
+                if let groupError { Text(verbatim: groupError).foregroundColor(.red) }
             }
             Section {
                 ForEach(draft.rows.filter { !$0.isFinal }) { row in ruleRow(row) }
@@ -1375,10 +1375,10 @@ public struct ClashConfigurationRuleEditingView: View {
                     }
                 ForEach(draft.rows.filter(\.isFinal)) { row in ruleRow(row) }
                     .deleteDisabled(true).moveDisabled(true)
-                Button("Add Rule") { editing = .init(rowID: nil, raw: "") }.buttonStyle(.plain).foregroundStyle(.primary)
+                Button("Add Rule") { editing = .init(rowID: nil, raw: "") }.buttonStyle(.plain).foregroundColor(.primary)
                     .accessibilityIdentifier("configuration.rule.editor.add")
             } header: { Text("Rules") }
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
         }
         .clashAlwaysEditing()
         .disabled(isBusy)
@@ -1432,7 +1432,7 @@ public struct ClashConfigurationRuleEditingView: View {
             VStack(alignment: .leading, spacing: 4) {
                 ConfigurationRuleRow(row.raw).opacity(enabled ? 1 : 0.5)
                 if !note.isEmpty {
-                    Text(verbatim: note).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                    Text(verbatim: note).font(.footnote).foregroundColor(.secondary).lineLimit(2)
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
         }.buttonStyle(.plain)
@@ -1472,16 +1472,16 @@ public struct ClashConfigurationNewRuleView: View {
     private var canCreate: Bool { !isBusy && !draft.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     public var body: some View {
         Form {
-            Section("Name") { TextField("Name", text: $draft.label).accessibilityIdentifier("configuration.rule.new.name") }
+            Section(header: Text("Name")) { TextField("Name", text: $draft.label).accessibilityIdentifier("configuration.rule.new.name") }
             Section {
                 Button { draft.templateID = nil } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Blank")
-                            Text("One MATCH rule routes all traffic through the selected nodes.").font(.footnote).foregroundStyle(.secondary)
+                            Text("One MATCH rule routes all traffic through the selected nodes.").font(.footnote).foregroundColor(.secondary)
                         }
                         Spacer()
-                        if draft.templateID == nil { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                        if draft.templateID == nil { Image(systemName: "checkmark").foregroundColor(Color.accentColor) }
                     }.contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityIdentifier("configuration.rule.new.blank")
                 ForEach(templates) { template in
@@ -1491,12 +1491,12 @@ public struct ClashConfigurationNewRuleView: View {
                             if template.id == ConfigurationBuiltins.basicRuleID { Text("Default Configuration") }
                             else { Text(verbatim: template.displayLabel) }
                             Spacer()
-                            if draft.templateID == template.id { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                            if draft.templateID == template.id { Image(systemName: "checkmark").foregroundColor(Color.accentColor) }
                         }.contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityIdentifier("configuration.rule.new.template.\(template.id)")
                 }
             } header: { Text("Start From") }
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
         }
         .disabled(isBusy)
         .safeAreaInset(edge: .top, spacing: 0) { if let tabHeader { tabHeader(dirty).disabled(isBusy) } }
@@ -1584,12 +1584,12 @@ public struct ClashConfigurationRuleGroupsView: View {
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(verbatim: group.name).foregroundStyle(.primary).lineLimit(2)
-                                    Text(verbatim: ConfigurationTypeWords.word(group.type, in: typeNames)).font(.footnote).foregroundStyle(.secondary)
+                                    Text(verbatim: group.name).foregroundColor(.primary).lineLimit(2)
+                                    Text(verbatim: ConfigurationTypeWords.word(group.type, in: typeNames)).font(.footnote).foregroundColor(.secondary)
                                 }
                                 Spacer()
                                 Image(systemName: expanded.contains(group.id) ? "chevron.down" : "chevron.right")
-                                    .font(.footnote).foregroundStyle(.secondary)
+                                    .font(.footnote).foregroundColor(.secondary)
                             }.contentShape(Rectangle())
                         }.buttonStyle(.plain).accessibilityIdentifier("configuration.rule.groups.item.\(group.id)")
                         if expanded.contains(group.id) {
@@ -1599,13 +1599,13 @@ public struct ClashConfigurationRuleGroupsView: View {
                                 if group.includesAllProviders { Text("Include all providers") }
                             }
                             if !group.members.isEmpty {
-                                Text("Members").font(.subheadline).foregroundStyle(.secondary)
+                                Text("Members").font(.subheadline).foregroundColor(.secondary)
                                 ForEach(Array(group.members.enumerated()), id: \.offset) { _, member in
                                     Text(verbatim: member).textSelection(.enabled)
                                 }
                             }
                             if !group.providers.isEmpty {
-                                Text("Proxy Providers").font(.subheadline).foregroundStyle(.secondary)
+                                Text("Proxy Providers").font(.subheadline).foregroundColor(.secondary)
                                 ForEach(Array(group.providers.enumerated()), id: \.offset) { _, provider in
                                     Text(verbatim: provider).textSelection(.enabled)
                                 }
@@ -1616,7 +1616,7 @@ public struct ClashConfigurationRuleGroupsView: View {
                                     ForEach(Array(fields.enumerated()), id: \.offset) { _, field in
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text(verbatim: field.key).font(.subheadline)
-                                            Text(verbatim: field.value).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
+                                            Text(verbatim: field.value).font(.footnote).foregroundColor(.secondary).textSelection(.enabled)
                                         }
                                     }
                                 }.clashRowDisclosure().accessibilityIdentifier("configuration.rule.groups.advanced.\(group.id)")
@@ -1758,7 +1758,7 @@ public struct ClashConfigurationContentsView: View {
         return List {
             if loading { ProgressView() }
             if let error {
-                Text(verbatim: error).foregroundStyle(.red)
+                Text(verbatim: error).foregroundColor(.red)
                 Button("Retry", action: reload)
             }
             if !loading && error == nil && sections.allSatisfy({ !$0.rows.contains(where: { matches($0, words: words) }) }) { Text("No results") }
@@ -1785,7 +1785,7 @@ public struct ClashConfigurationContentsView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(verbatim: collection.name)
                                     Text(verbatim: words.line(collection))
-                                        .font(.footnote).foregroundStyle(.secondary)
+                                        .font(.footnote).foregroundColor(.secondary)
                                 }
                             }
                         } else if let content = row.content {
@@ -1794,7 +1794,7 @@ public struct ClashConfigurationContentsView: View {
                             } label: {
                                 VStack(alignment: .leading) {
                                     Text(verbatim: row.title)
-                                    if let subtitle = subtitle(row, words: words) { Text(verbatim: subtitle).foregroundStyle(.secondary).font(.footnote) }
+                                    if let subtitle = subtitle(row, words: words) { Text(verbatim: subtitle).foregroundColor(.secondary).font(.footnote) }
                                 }
                             }
                         } else { Text(verbatim: row.title).textSelection(.enabled) }
@@ -1802,8 +1802,8 @@ public struct ClashConfigurationContentsView: View {
                 } header: { Text(clash: section.title) }
                 }
             }
-            if let addNode { Section { Button("Add Custom Node", action: addNode).buttonStyle(.plain).foregroundStyle(.primary) } }
-            if let edit { Section { Button("Edit", action: edit).buttonStyle(.plain).foregroundStyle(.primary) } }
+            if let addNode { Section { Button("Add Custom Node", action: addNode).buttonStyle(.plain).foregroundColor(.primary) } }
+            if let edit { Section { Button("Edit", action: edit).buttonStyle(.plain).foregroundColor(.primary) } }
         }
     }
     public var body: some View {
@@ -1832,7 +1832,7 @@ private struct ClashConfigurationSubscriptionFields: View {
     @Binding var draft: ConfigurationSourceSettingsDraft
     var body: some View {
         Group {
-            Section("Profile URL") { TextField("URL", text: $draft.url).accessibilityIdentifier("configuration.source.subscription.url").clashConfigurationResolverInput() }
+            Section(header: Text("Profile URL")) { TextField("URL", text: $draft.url).accessibilityIdentifier("configuration.source.subscription.url").clashConfigurationResolverInput() }
             Section {
                 Picker("Update Interval", selection: $draft.intervalHours) {
                     Text("Manually").tag(0)
@@ -1875,7 +1875,7 @@ public struct ClashConfigurationSourceSettingsView: View {
     public var body: some View {
         Form {
             ClashConfigurationSubscriptionFields(draft: $draft)
-            if let error { Section { Text(verbatim: error).foregroundStyle(.red) } }
+            if let error { Section { Text(verbatim: error).foregroundColor(.red) } }
         }
         .disabled(isBusy)
         .clashPageTitle("Profile URL Settings")
@@ -1939,7 +1939,7 @@ public struct ClashConfigurationSubscriptionImportView: View {
             }
             if loading { Section { ProgressView() } }
             if let preview, previewRequest == request {
-                Section("Read from Source") {
+                Section(header: Text("Read from Source")) {
                     HStack { Text("Nodes"); Spacer(); Text(verbatim: String(preview.record.nodeCount)) }
                     HStack { Text("Proxy Provider Count"); Spacer(); Text(verbatim: String(preview.record.providerCount)) }
                     HStack { Text("Policy Groups"); Spacer(); Text(verbatim: String(preview.record.groupCount)) }
@@ -1947,10 +1947,10 @@ public struct ClashConfigurationSubscriptionImportView: View {
                     if preview.record.hasRules { Toggle("Register Its Rules", isOn: $registerRules).accessibilityIdentifier("configuration.subscription.import.rules") }
                 }
             }
-            Section("Name (Optional)") { TextField("Name", text: $name).accessibilityIdentifier("configuration.subscription.import.name") }
+            Section(header: Text("Name (Optional)")) { TextField("Name", text: $name).accessibilityIdentifier("configuration.subscription.import.name") }
             if let failure {
                 Section {
-                    Text(verbatim: failure).foregroundStyle(.red)
+                    Text(verbatim: failure).foregroundColor(.red)
                     Button("Retry") { retry += 1 }.disabled(saving)
                 }
             }
@@ -2065,19 +2065,19 @@ public struct ClashConfigurationLibraryRow: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: title)
-                    .font(.body).foregroundStyle(Color.primary)
+                    .font(.body).foregroundColor(Color.primary)
                     .lineLimit(1).truncationMode(.tail)
                 if let inUse {
                     Text(clash: inUse)
-                        .font(.caption).foregroundStyle(Color.secondary)
+                        .font(.caption).foregroundColor(Color.secondary)
                         .lineLimit(1).truncationMode(.tail)
                 }
                 caption
-                    .font(.caption).foregroundStyle(Color.secondary)
+                    .font(.caption).foregroundColor(Color.secondary)
                     .lineLimit(1)
                 if let failure {
                     Text(verbatim: failure)
-                        .font(.caption).foregroundStyle(Color.red)
+                        .font(.caption).foregroundColor(Color.red)
                         .lineLimit(3)
                         .accessibilityIdentifier("configuration.library.source.refusal")
                 }
@@ -2090,7 +2090,7 @@ public struct ClashConfigurationLibraryRow: View {
             Spacer(minLength: 8)
             if showsInfo {
                 Image(systemName: ClashSymbol.infoCircle.rawValue)
-                    .font(.title3).foregroundStyle(.tint)
+                    .font(.title3).foregroundColor(Color.accentColor)
                     .frame(width: 44, height: 44)
                     .accessibilityHidden(true)
             }
@@ -2133,7 +2133,7 @@ public struct ClashConfigurationLibraryHeader: View {
             if let count { Text("\(count)").monospacedDigit() }
         }
         .font(.caption.weight(.semibold))
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .textCase(nil)
         .accessibilityAddTraits(.isHeader)
     }
@@ -2474,14 +2474,14 @@ public struct ClashConfigurationNodeScopeView: View {
         let saving = selection
         List {
             if !collections.isEmpty {
-                Section("Node Collections") {
+                Section(header: Text("Node Collections")) {
                     ForEach(collections.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }) { collection in
                         choiceRow(.provider(collection.name), label: collection.name, detail: nil)
                             .accessibilityIdentifier("configuration.scope.collection.\(collection.name)")
                     }
                 }
             }
-            Section("Nodes") {
+            Section(header: Text("Nodes")) {
                 ForEach(nodes.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) || $0.type.localizedCaseInsensitiveContains(search) }) { node in
                     choiceRow(.node(node.name), label: node.name,
                               detail: Self.nodeDetail(node, saving: saving, configurationName: configurationName))
@@ -2529,8 +2529,8 @@ public struct ClashConfigurationNodeScopeView: View {
 
     private func choiceLabel(_ name: String, detail: ClashDisplayText?) -> some View {
         VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
-            Text(verbatim: name).foregroundStyle(.primary)
-            if let detail, !detail.isBlank { Text(clash: detail).font(.caption).foregroundStyle(.secondary) }
+            Text(verbatim: name).foregroundColor(.primary)
+            if let detail, !detail.isBlank { Text(clash: detail).font(.caption).foregroundColor(.secondary) }
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
@@ -2789,14 +2789,14 @@ struct ClashConfigurationSubscriptionUsageView: View {
             }
             if let expiry = ClashSubscriptionUsageFormat.expiry(usage, locale: locale) {
                 Text(clash: expiry)
-                    .foregroundStyle(usage.expire < Int64(Date().timeIntervalSince1970) ? Color.red : Color.secondary)
+                    .foregroundColor(usage.expire < Int64(Date().timeIntervalSince1970) ? Color.red : Color.secondary)
             }
             if detailed {
                 Text(clash: ClashSubscriptionUsageFormat.uploaded(usage))
                 Text(clash: ClashSubscriptionUsageFormat.downloaded(usage))
             }
         }
-        .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+        .font(.caption).foregroundColor(.secondary).monospacedDigit()
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("configuration.source.subscription-usage")

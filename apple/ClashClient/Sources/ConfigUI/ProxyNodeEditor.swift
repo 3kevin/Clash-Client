@@ -878,13 +878,13 @@ struct ProxyNodeDetailsView: View {
             isPresented: Binding(get: { pendingType != nil }, set: { if !$0 { pendingType = nil } }),
             presenting: pendingType
         ) { type in
-            Button(role: .destructive) {
+            Button {
                 if let fieldCatalog { draft.changeType(to: type, catalog: fieldCatalog) }
                 pendingType = nil
             } label: {
                 Text(clash: .copy("Change Proxy Type"))
             }
-            Button(role: .cancel) { pendingType = nil } label: { Text(clash: .copy("Cancel")) }
+            Button { pendingType = nil } label: { Text(clash: .copy("Cancel")) }
         } message: { type in
             if let fieldCatalog {
                  
@@ -1034,7 +1034,7 @@ struct ProxyNodeDetailsView: View {
                 set: { if !$0 { errorMessage = "" } }
             )
         ) {
-            Button("OK", role: .cancel) { errorMessage = "" }
+            Button("OK") { errorMessage = "" }
         } message: {
             Text(clash: .copy(errorMessage))
         }
@@ -1096,7 +1096,7 @@ struct ProxyNodeDetailsView: View {
             valueRow("UDP Relay", "Built in")
         }
 
-        ClashSection("Bandwidth and port hopping") {
+        ClashSection(header: Text("Bandwidth and port hopping")) {
             editableRow("Upload Speed", key: "up", placeholder: "auto")
             editableRow("Download Speed", key: "down", placeholder: "auto")
              
@@ -1109,12 +1109,12 @@ struct ProxyNodeDetailsView: View {
             Text("Leave upload and download empty or set them to 0 to use BBR flow control.")
         }
 
-        ClashSection("Obfuscation packet size") {
+        ClashSection(header: Text("Obfuscation packet size")) {
             editableRow("Minimum", key: "obfs-min-packet-size", number: true)
             editableRow("Maximum", key: "obfs-max-packet-size", number: true)
         }
 
-        ClashSection("QUIC tuning") {
+        ClashSection(header: Text("QUIC tuning")) {
              
              
             ProxyStringMenuRow(
@@ -1141,7 +1141,7 @@ struct ProxyNodeDetailsView: View {
          
          
          
-        ClashSection("Dialing") {
+        ClashSection(header: Text("Dialing")) {
             editableRow("IP Version", key: "ip-version", placeholder: "dual")
         }
 
@@ -1166,7 +1166,7 @@ struct ProxyNodeDetailsView: View {
             .accessibilityIdentifier("proxies.nodeEditor.option.udp")
         }
 
-        ClashSection("Session Pool") {
+        ClashSection(header: Text("Session Pool")) {
             editableRow("Idle Check Interval", key: "idle-session-check-interval", placeholder: "30", number: true)
             editableRow("Idle Session Timeout", key: "idle-session-timeout", placeholder: "30", number: true)
             editableRow("Minimum Idle Sessions", key: "min-idle-session", placeholder: "0", number: true)
@@ -1174,7 +1174,7 @@ struct ProxyNodeDetailsView: View {
             Text("Seconds.")
         }
 
-        ClashSection("Dialing") {
+        ClashSection(header: Text("Dialing")) {
             ClashSettingsToggleRow(
                 Text("TCP Fast Open"),
                 isOn: boolBinding("tfo")
@@ -1193,14 +1193,14 @@ struct ProxyNodeDetailsView: View {
     @ViewBuilder
     private var genericForm: some View {
         if !editableKeys.isEmpty {
-            ClashSection("Configured Options") {
+            ClashSection(header: Text("Configured Options")) {
                 ForEach(editableKeys, id: \.self) { key in
                     genericRow(key)
                 }
             }
         }
         if supportsTLS {
-            ClashSection("Security") {
+            ClashSection(header: Text("Security")) {
                 ProxyNodeDraftNavigationLink(source: draft) { local in
                     ClashLazyView {
                         ProxyTLSEditorView(draft: local)
@@ -1286,7 +1286,7 @@ struct ProxyNodeDetailsView: View {
      
     @ViewBuilder
     private var editorSections: some View {
-        ClashSection("Identity") {
+        ClashSection(header: Text("Identity")) {
              
              
              
@@ -1333,7 +1333,7 @@ struct ProxyNodeDetailsView: View {
                     identifier: "proxies.nodeEditor.name",
                     spaced: true
                 )
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
             } else {
                 valueRow("Name", .verbatim(Self.nameRowText(draftName: draft.string("name"), recordName: record.name, shownName: shownName)))
@@ -1372,7 +1372,7 @@ struct ProxyNodeDetailsView: View {
         if !insideProductModal, !refusalIsTheMissingField, let sentence = missingFieldSentence {
             Text(clash: .verbatim(sentence))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(maxWidth: .infinity, alignment: .center)
                 .listRowBackground(Color.clear)
                  
@@ -1381,7 +1381,7 @@ struct ProxyNodeDetailsView: View {
         }
 
         if showsTesting || record.failureMessage != nil {
-            ClashSection("Latency Test") {
+            ClashSection(header: Text("Latency Test")) {
                 valueRow("Latency", delayTitle)
                  
                  
@@ -1389,7 +1389,7 @@ struct ProxyNodeDetailsView: View {
                 if let message = record.failureMessage {
                     Text(verbatim: message)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityIdentifier("proxies.nodeEditor.failure")
@@ -1487,16 +1487,16 @@ struct ProxyNodeDetailsView: View {
     private var subscriptionSection: some View {
         Section {
             Text(clash: .copy("Edited from the profile URL"))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .accessibilityIdentifier("proxies.nodeEditor.overridden")
-            Button(role: .destructive) {
+            Button {
                 confirmsSubscriptionReset = true
             } label: {
                 Text(clash: .copy("Reset to Profile URL"))
             }
             .accessibilityIdentifier("proxies.nodeEditor.reset")
             .alert("Reset to Profile URL", isPresented: $confirmsSubscriptionReset) {
-                Button("Reset to Profile URL", role: .destructive) {
+                Button("Reset to Profile URL") {
                     do {
                         try subscriptionReset?()
                          
@@ -1509,7 +1509,7 @@ struct ProxyNodeDetailsView: View {
                         errorMessage = error.localizedDescription
                     }
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("Cancel") {}
             } message: {
                 Text(clash: .copy("The profile URL's own values come back; the edit is discarded."))
             }
@@ -1636,7 +1636,7 @@ struct ProxyNodeDetailsView: View {
                  
                 Text(clash: .copy(managed))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         } else if key == "username",
                   ProxyNodeEditorSecretFields.plainUsernameTypes
@@ -1810,7 +1810,7 @@ struct ProxyNodeDetailsView: View {
                 .textContentType(textContentType)
                 .keyboardType(number ? .numbersAndPunctuation : .default)
                 .disableAutocorrection(true)
-                .textInputAutocapitalization(.never)
+                Color.never
                 .id(identifier)
             }
         }
@@ -1849,7 +1849,7 @@ struct ProxyNodeDetailsView: View {
                      
                      
                     .disableAutocorrection(true)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .accessibilityIdentifier(identifier)
             }
             }
@@ -1906,7 +1906,7 @@ struct ProxyNodeDetailsView: View {
                 .id(identifier)
                 .textContentType(.oneTimeCode)
                 .disableAutocorrection(true)
-                .textInputAutocapitalization(.never)
+                Color.never
             }
         }
 #else
@@ -1931,7 +1931,7 @@ struct ProxyNodeDetailsView: View {
             Text(clash: .copy(label))
             Spacer(minLength: ClashTheme.Spacing.standard)
             Text(clash: value.isBlank ? .copy("Not set") : value)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.trailing)
         }
         .frame(maxWidth: .infinity, minHeight: ClashClientUI.ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
@@ -1982,7 +1982,7 @@ struct ProxyNodeDetailsView: View {
     @ViewBuilder
     private var dialerProxySection: some View {
         if let dialerRouting {
-            ClashSection("Routing") {
+            ClashSection(header: Text("Routing")) {
                 ClashStableNavigationLink(value: ProxyEditorRoute.dialerProxy) {
                     DialerProxyPickerView(
                         prepare: dialerCandidates,
@@ -2533,7 +2533,7 @@ private struct DialerProxyPickerView: View {
                     "This node connects out through the group or proxy you pick here. None connects directly."
                 ))
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .listRowSeparator(.hidden)
 
@@ -2630,11 +2630,11 @@ private struct DialerProxyPickerView: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(clash: title).foregroundStyle(.primary)
+                    Text(clash: title).foregroundColor(.primary)
                     if let caption {
                         Text(caption)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 Spacer(minLength: ClashTheme.Spacing.compact)
@@ -3358,13 +3358,13 @@ private struct ProxyStringMenuRow: View {
              
             HStack(spacing: ClashTheme.Spacing.compact) {
                 Text(clash: displayName(selection))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Image(
                     systemName:
                         ClashSymbol.chevronUpChevronDown.name
                 )
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)
@@ -3458,7 +3458,7 @@ private struct ProxyDocumentFieldRow: View {
                 Spacer(minLength: ClashTheme.Spacing.compact)
                 if text.isEmpty {
                     Text(ClashCopy.key(hint))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                         .lineLimit(1)
                 }
             }
@@ -3579,7 +3579,7 @@ private struct ProxyCredentialFieldRow: View {
                 Spacer(minLength: ClashTheme.Spacing.compact)
                 if text.isEmpty {
                     Text(ClashCopy.key(hint))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                         .lineLimit(1)
                 }
             }
@@ -3628,7 +3628,7 @@ private struct ProxyCredentialFieldRow: View {
         .textContentType(.oneTimeCode)
         .multilineTextAlignment(.trailing)
         .disableAutocorrection(true)
-        .textInputAutocapitalization(.never)
+        Color.never
         .clashMacFieldValueWidth()
     }
 
@@ -3968,7 +3968,7 @@ private struct ProxySchemaFieldRow: View {
         )
         .keyboardType(isNumeric ? .numbersAndPunctuation : .default)
         .disableAutocorrection(true)
-        .textInputAutocapitalization(.never)
+        Color.never
     }
 
      
@@ -4008,7 +4008,7 @@ private struct ProxySchemaFieldRow: View {
              
             Text(clash: .verbatim(label))
             Spacer(minLength: ClashTheme.Spacing.standard)
-            Text(clash: value).foregroundStyle(.secondary)
+            Text(clash: value).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: ClashClientUI.ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
         .contentShape(Rectangle())
@@ -4142,7 +4142,7 @@ private struct ProxyTLSEditorView: View {
             }
 
             if supports("certificate") || supports("private-key") {
-                ClashSection("Mutual TLS") {
+                ClashSection(header: Text("Mutual TLS")) {
                     if supports("certificate") {
                          
                          
@@ -4188,7 +4188,7 @@ private struct ProxyTLSEditorView: View {
             identifier: identifier
         )
         .disableAutocorrection(true)
-        .textInputAutocapitalization(.never)
+        Color.never
     }
 
     private func textBinding(_ path: [String]) -> Binding<String> {
@@ -4239,7 +4239,7 @@ private struct ProxyTLSEditorView: View {
         HStack {
             Text(clash: .copy(label))
             Spacer()
-            Text(clash: value).foregroundStyle(.secondary)
+            Text(clash: value).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: ClashClientUI.ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
         .contentShape(Rectangle())
@@ -4289,7 +4289,7 @@ private struct ProxyECHEditorView: View {
             identifier: identifier
         )
         .disableAutocorrection(true)
-        .textInputAutocapitalization(.never)
+        Color.never
     }
 
     private func boolBinding(_ path: [String]) -> Binding<Bool> {
@@ -4344,7 +4344,7 @@ private struct ProxyRealityEditorView: View {
             identifier: identifier
         )
         .disableAutocorrection(true)
-        .textInputAutocapitalization(.never)
+        Color.never
     }
 
     private func textBinding(_ key: String) -> Binding<String> {
@@ -4379,7 +4379,7 @@ private struct ProxyJSONValueEditorView: View {
 
     var body: some View {
         ProxyEditorSeat {
-            ClashSection("JSON") {
+            ClashSection(header: Text("JSON")) {
                 TextEditor(text: $text)
                     .accessibilityIdentifier("proxies.nodeEditor.field.\(key).json")
                     .font(.body.monospaced())
@@ -4848,7 +4848,7 @@ struct ProxyNodeMoreFieldsPage: View {
             } else {
                 Section {
                     Text(clash: .copy("The core does not describe this type. Change it in the source."))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
         }

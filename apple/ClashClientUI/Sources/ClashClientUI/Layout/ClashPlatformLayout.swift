@@ -324,7 +324,7 @@ public struct ClashModalEditorBody<Content: View>: View {
         Form {
             content
         }
-        .formStyle(.grouped)
+        Color.grouped
 #else
         List {
             content
@@ -445,10 +445,10 @@ private struct ClashDirectReorderRowModifier: ViewModifier {
                         onMove: onMove
                     )
                 )
-                .overlay(alignment: .top) {
+                .compatOverlay(alignment: .top) {
                     insertionLine(.before)
                 }
-                .overlay(alignment: .bottom) {
+                .compatOverlay(alignment: .bottom) {
                     insertionLine(.after)
                 }
                 .contextMenu {

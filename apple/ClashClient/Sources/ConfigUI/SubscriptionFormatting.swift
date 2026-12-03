@@ -133,7 +133,7 @@ struct SubscriptionInfoView: View {
              
             summaryLine
                 .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let fraction = info.usageFraction {
                 ProgressView(value: fraction)

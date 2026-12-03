@@ -1617,7 +1617,7 @@ struct InstallLinkConfirmationAlert: ViewModifier {
                 router.acceptPendingConfirmation()
                 added()
             }
-            Button("Don't Add", role: .cancel) {
+            Button("Don't Add") {
                 router.declinePendingConfirmation()
                 declined()
             }
@@ -1708,7 +1708,7 @@ struct ProfileHandoffRefusalAlert: ViewModifier {
                 set: { _ in }
             )
         ) {
-            Button("OK", role: .cancel) { router.dismissRefusals() }
+            Button("OK") { router.dismissRefusals() }
                 .accessibilityIdentifier("profile-center.import-refusal.ok")
         } message: {
             Text(verbatim: router.untoldRefusals
@@ -1809,7 +1809,7 @@ private struct ProfileSubscriptionSettingsAdapter: View {
                                   prompt: Text(verbatim: "https://example.com/config.yaml"))
                             .labelsHidden()
                             .keyboardType(.URL)
-                            .textInputAutocapitalization(.never)
+                            Color.never
                             .autocorrectionDisabled()
                             .accessibilityIdentifier("profile-metadata.url")
                          
@@ -1849,7 +1849,7 @@ private struct ProfileSubscriptionSettingsAdapter: View {
                     )
                     .labelsHidden()
                     .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("profile-metadata.url")
 
@@ -1872,7 +1872,7 @@ private struct ProfileSubscriptionSettingsAdapter: View {
                                 Text(
                                     "\(updateIntervalHours) hours"
                                 )
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                             }
                         }
                         .accessibilityIdentifier(
@@ -1889,7 +1889,7 @@ private struct ProfileSubscriptionSettingsAdapter: View {
                     from: profile
                 ) != nil {
                     Section {
-                        Button(role: .destructive) {
+                        Button {
                             confirmsCredentialRemoval = true
                         } label: {
                             Text("Remove Stored URL Credentials")
@@ -1911,9 +1911,9 @@ private struct ProfileSubscriptionSettingsAdapter: View {
             }
             .clashPageTitle("Profile URL Settings")
             .alert("Remove Stored URL Credentials", isPresented: $confirmsCredentialRemoval) {
-                Button("Remove Stored URL Credentials", role: .destructive) { stripStoredCredentials() }
+                Button("Remove Stored URL Credentials") { stripStoredCredentials() }
                     .accessibilityIdentifier("profile-metadata.strip-credentials.confirm")
-                Button("Cancel", role: .cancel) {}
+                Button("Cancel") {}
             } message: {
                 Text("The saved profile URL carries sign-in details or query values. Removing them keeps the scheme, host and path only, and may require re-importing if the provider needs them.")
             }
@@ -1977,7 +1977,7 @@ private struct ProfileSubscriptionSettingsAdapter: View {
                     Label { Text("Copy Profile URL") } icon: { Image(systemName: ClashSymbol.docOnDoc.name) }
                     if copiedLink {
                         Spacer()
-                        Text("Copied").foregroundStyle(.secondary)
+                        Text("Copied").foregroundColor(.secondary)
                     }
                 }
             }
@@ -2163,7 +2163,7 @@ struct ProfileEditorOpeningPlaceholder: View {
             ProgressView()
             Text(clash: .copy("Opening Editor"))
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             ClashOpeningCancelButton()
             Spacer()
         }
@@ -2233,7 +2233,7 @@ struct ProfileSourceEditorLoader: View {
                  
                 List {
                     Text(clash: .copy("These rules are too many to edit one by one here. They run as written in the configuration's file."))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("profile.sourceEditor.tooLarge")
                     if ClashSheetSurface.coversOnThisSystem { ClashOpeningCancelButton() }
                 }

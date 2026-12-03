@@ -132,7 +132,7 @@ struct ClashTVRulesScreen: View {
             Text(Self.header(category: shownCategory, count: count))
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             List {
                  
                 ForEach(Array(lines.enumerated()), id: \.offset) { place, rule in
@@ -168,10 +168,10 @@ struct ClashTVRulesScreen: View {
              
             Text(explainedRule.map(Self.explanation(for:)) ?? " ")
                 .font(.body)
-                .foregroundStyle(
+                .foregroundColor(
                     explainedRule.map { Self.neverMatches($0.type) } == true
-                        ? AnyShapeStyle(.orange)
-                        : AnyShapeStyle(.secondary)
+                        ? Color.orange
+                        : Color.secondary
                 )
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(minHeight: 80, alignment: .topLeading)
@@ -187,7 +187,7 @@ struct ClashTVRulesScreen: View {
              
             Text(Self.kindLabel(for: rule))
                 .font(.caption)
-                .foregroundStyle(inert ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                .foregroundColor(inert ? Color.orange : Color.secondary)
                 .lineLimit(1)
                 .frame(width: Self.kindColumnWidth, alignment: .leading)
             Text(rule.payload.isEmpty ? "—" : rule.payload)
@@ -197,7 +197,7 @@ struct ClashTVRulesScreen: View {
             Spacer(minLength: 20)
             Text(Self.trailing(for: rule))
                 .font(.body)
-                .foregroundStyle(inert ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                .foregroundColor(inert ? Color.orange : Color.secondary)
                 .lineLimit(1)
         }
     }

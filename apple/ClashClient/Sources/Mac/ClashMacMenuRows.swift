@@ -111,7 +111,7 @@ struct ClashMacMenuRow: View {
                 } else {
                     Image(systemName: ClashSymbol.bolt.rawValue)
                         .font(.system(size: pointSize - 1, weight: .semibold))
-                        .foregroundStyle(model.isHighlighted ? .white : .secondary)
+                        .foregroundColor(model.isHighlighted ? .white : .secondary)
                 }
             case .member:
                 badge
@@ -130,7 +130,7 @@ struct ClashMacMenuRow: View {
             in: RoundedRectangle(cornerRadius: 5, style: .continuous)
         )
         .padding(.horizontal, ClashMacMenuRowMetrics.highlightInset)
-        .foregroundStyle(model.isHighlighted ? Color.white : Color(nsColor: .labelColor))
+        .foregroundColor(model.isHighlighted ? Color.white : Color(nsColor: .labelColor))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: accessibilityDescription))
          
@@ -147,7 +147,7 @@ struct ClashMacMenuRow: View {
         if let note = model.emptyNote {
             Text(verbatim: note)
                 .font(.system(size: pointSize - 3, weight: .medium))
-                .foregroundStyle(model.isHighlighted ? .white : .secondary)
+                .foregroundColor(model.isHighlighted ? .white : .secondary)
                 .padding(.horizontal, 6)
         } else {
             latencyBadge
@@ -168,7 +168,7 @@ struct ClashMacMenuRow: View {
             Text(verbatim: model.badgeText)
                 .font(.system(size: pointSize - 3, weight: .semibold, design: .monospaced))
                 .monospacedDigit()
-                .foregroundStyle(model.isHighlighted ? Color.white : tierInk)
+                .foregroundColor(model.isHighlighted ? Color.white : tierInk)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 1)
                 .background(
@@ -178,7 +178,7 @@ struct ClashMacMenuRow: View {
         case .failed, .timedOut:
             Text(verbatim: model.badgeText)
                 .font(.system(size: pointSize - 3, weight: .medium, design: .monospaced))
-                .foregroundStyle(model.isHighlighted ? .white : .secondary)
+                .foregroundColor(model.isHighlighted ? .white : .secondary)
                 .padding(.horizontal, 6)
         case .testing:
             ProgressView()
@@ -473,7 +473,7 @@ final class ClashMacProxySubmenuController: NSObject, NSMenuDelegate {
          
          
         let showAll = group.memberTotal.map {
-            ClashCopy.format("Show All %@ Nodes…", locale: locale, $0.formatted(.number.locale(locale)))
+            ClashCopy.format("Show All %@ Nodes…", locale: locale, $ClashCopy.count(0, locale: locale))
         }
         let width = ClashMacMenuRowMetrics.memberRowWidth(
             names: titles + [ClashCopy.string("Test latency", locale: locale)] + (showAll.map { [$0] } ?? []),

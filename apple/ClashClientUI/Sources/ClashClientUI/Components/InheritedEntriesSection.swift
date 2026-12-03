@@ -49,12 +49,12 @@ public struct InheritedEntriesSection: View {
             Section {
                 if state.inherited.isEmpty {
                     Text(clash: .copy("No entries"))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("\(identifier).empty")
                 } else {
                     ForEach(Array(state.inherited.enumerated()), id: \.offset) { index, entry in
                         Text(clash: .verbatim(entry))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("\(identifier).\(index)")
                     }
                 }

@@ -36,7 +36,7 @@ struct EgressRoutesPage: View {
                     } else {
                         Text(clash: .verbatim(card.routes.map(routeName).joined(separator: " · ")))
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .lineLimit(1)
                             .accessibilityHidden(true)
                     }
@@ -89,10 +89,10 @@ struct EgressRoutesPage: View {
                     Spacer(minLength: ClashTheme.Spacing.compact)
                     Text(clash: .verbatim(String(card.routes.count)))
                         .font(.body.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     ClashSymbolImage(symbol: unfolded.contains(unfoldKey(card)) ? .chevronDown : .chevronForward)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .contentShape(Rectangle())
             }
@@ -128,19 +128,19 @@ struct EgressRoutesPage: View {
                 if !result.regionAndProvider(in: locale).isEmpty {
                     Text(clash: .verbatim(result.regionAndProvider(in: locale)))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
             }
         case .checking:
             Text(ClashCopy.key("Checking…"))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         case .failed:
             Text(ClashCopy.key("Couldn’t Check the External IP"))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         case .loadBalance:
             Text(ClashCopy.key("Each connection may use a different route"))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         case .reject:
             EmptyView()
         }
@@ -158,7 +158,7 @@ struct EgressRoutesPage: View {
                 .lineLimit(1)
             Spacer(minLength: ClashTheme.Spacing.compact)
             trailing(route.trailing)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(1)
         }
         .accessibilityElement(children: .combine)

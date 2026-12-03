@@ -177,7 +177,7 @@ private struct ComposedSubRules: View {
             if let snapshot {
                 Section {
                     if snapshot.rows.isEmpty {
-                        Text(clash: ConfigurationEmptyList.sentence(for: "sub-rules")).foregroundStyle(.secondary)
+                        Text(clash: ConfigurationEmptyList.sentence(for: "sub-rules")).foregroundColor(.secondary)
                     }
                     ForEach(shown(snapshot.rows)) { row in
                         if snapshot.editable, let id = UUID(uuidString: row.id) {
@@ -205,7 +205,7 @@ private struct ComposedSubRules: View {
                             Text(verbatim: notice).accessibilityIdentifier("configuration.sub-rules.read-only")
                         }
                         if let failure = session.failure {
-                            Text(verbatim: failure).foregroundStyle(.red).accessibilityIdentifier("configuration.sub-rules.failure")
+                            Text(verbatim: failure).foregroundColor(.red).accessibilityIdentifier("configuration.sub-rules.failure")
                         }
                         if let note = session.note(locale: locale) {
                             Text(verbatim: note).accessibilityIdentifier("configuration.sub-rules.note")
@@ -213,7 +213,7 @@ private struct ComposedSubRules: View {
                     }
                 }
             } else if let failure = session.failure {
-                Section { Text(verbatim: failure).foregroundStyle(.orange) }
+                Section { Text(verbatim: failure).foregroundColor(.orange) }
             }
         }
         .clashPageTitle(.verbatim(ConfigurationSubRulesPage.title(configurationName, locale: locale)), watchAs: "sub-rules")
@@ -285,7 +285,7 @@ private struct OriginalSubRules: View {
         Form {
             Section {
                 if snapshot.rows.isEmpty {
-                    Text(clash: ConfigurationEmptyList.sentence(for: "sub-rules")).foregroundStyle(.secondary)
+                    Text(clash: ConfigurationEmptyList.sentence(for: "sub-rules")).foregroundColor(.secondary)
                 }
                 ForEach(shown) { row in
                     ClashNativeNavigationLink {
@@ -330,9 +330,9 @@ private struct SubRuleRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
-            Text(verbatim: row.name).foregroundStyle(.primary)
+            Text(verbatim: row.name).foregroundColor(.primary)
             Spacer(minLength: ClashTheme.Spacing.row)
-            Text(verbatim: row.detail).foregroundStyle(.secondary)
+            Text(verbatim: row.detail).foregroundColor(.secondary)
         }
     }
 }
@@ -390,15 +390,15 @@ struct ConfigurationSubRuleNameSheet: View {
             Form {
                 Section {
                     TextField(text: $name) { Text(clash: .copy("Name")) }
-                        .textInputAutocapitalization(.never)
+                        Color.never
                         .disableAutocorrection(true)
                         .accessibilityIdentifier("configuration.sub-rules.new.name")
                 } footer: {
                     if let problem = verdict.problem {
-                        Text(clash: .copy(problem)).foregroundStyle(.red)
+                        Text(clash: .copy(problem)).foregroundColor(.red)
                             .accessibilityIdentifier("configuration.sub-rules.new.problem")
                     } else if let said {
-                        Text(verbatim: said).foregroundStyle(.red)
+                        Text(verbatim: said).foregroundColor(.red)
                             .accessibilityIdentifier("configuration.sub-rules.new.failure")
                     }
                 }

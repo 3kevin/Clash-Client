@@ -87,7 +87,7 @@ struct ClashTVDiagnosticsScreen: View {
                         ready: ClashTVProvidersScreen.readyCount(state.providers, tunnel: state.providerRefresh, running: state.isConnected),
                         total: state.providers.count), action: openProviders)
                 }
-                Section("DNS") {
+                Section(header: Text("DNS")) {
                     row(.resolvers, value: "\(state.dnsNameservers.count)", action: openDNS)
                 }
             }
@@ -99,7 +99,7 @@ struct ClashTVDiagnosticsScreen: View {
                 Text(explained.title)
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 if explained == .memory {
                      
                      
@@ -117,11 +117,11 @@ struct ClashTVDiagnosticsScreen: View {
                         .font(.title3)
                     Text(Self.lastProblemWhen(problem) ?? "")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 Text(explained.explanation)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 if explained == .lastProblem, let advice = Self.lastProblemAdvice(for: state.lastProblem) {
                      
                      
@@ -131,7 +131,7 @@ struct ClashTVDiagnosticsScreen: View {
                      
                     Text(advice)
                         .font(.body)
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 if explained == .memory, state.isConnected {
                      

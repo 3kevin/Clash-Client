@@ -40,7 +40,7 @@ struct ClashTVOutboundModeScreen: View {
             if !footer.isEmpty {
                 Text(footer)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
@@ -92,10 +92,10 @@ struct ClashTVOutboundModeScreen: View {
                 }
                 Text(mode.kernelToken)
                     .font(.body.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text(mode.explanation)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                      
                      
                      

@@ -72,7 +72,7 @@ public struct ClashScriptNotificationView: View {
                 if !text.subtitle.isEmpty {
                     Text(verbatim: text.subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .textSelection(.enabled)
                         .accessibilityIdentifier("notification.script.subtitle")
@@ -87,7 +87,7 @@ public struct ClashScriptNotificationView: View {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.compact) {
                         Text("Copied")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         Text(verbatim: copied)
                             .font(.system(.body, design: .monospaced))
                             .fixedSize(horizontal: false, vertical: true)

@@ -107,19 +107,19 @@ struct BatchUpdateReportView: View {
                              
                             Text("\(report.completedCount) of \(report.expectedCount) complete")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .padding(.vertical, ClashTheme.Spacing.tight)
                 }
 
-                Section("Results") {
+                Section(header: Text("Results")) {
                      
                      
                      
                     if report.items.isEmpty, !isRunning, !report.wasCancelled {
                         Text("Nothing needed an update.")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     if isRunning {
                         ForEach(inFlight.filter { name in !report.items.contains { $0.id == name } }, id: \.self) { name in
@@ -137,7 +137,7 @@ struct BatchUpdateReportView: View {
                     ForEach(report.items) { item in
                         HStack(alignment: .top, spacing: ClashTheme.Spacing.row) {
                             Image(systemName: symbol(for: item.state))
-                                .foregroundStyle(tint(for: item.state))
+                                .foregroundColor(tint(for: item.state))
                                 .frame(width: 24, height: 24)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
@@ -149,18 +149,18 @@ struct BatchUpdateReportView: View {
                                     ?? item.message.map { .copy($0) }
                                     ?? .copy(item.state.title))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
                                 if let failure = item.failure {
                                     Text(failure.diagnosticCode)
                                         .font(.caption2.monospaced())
-                                        .foregroundStyle(.secondary)
+                                        .foregroundColor(.secondary)
                                 }
                             }
                             Spacer(minLength: ClashTheme.Spacing.compact)
                             if item.state == .failed, !isRunning {
                                 Button("Try Again") { retry(item.id) }
-                                    .buttonStyle(.borderless)
+                                    .buttonStyle(CompatBorderlessButtonStyle())
                                     .accessibilityIdentifier("batch.retry.\(item.id)")
                             }
                         }
@@ -175,7 +175,7 @@ struct BatchUpdateReportView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if isRunning {
-                        Button("Cancel", role: .cancel, action: cancel)
+                        Button("Cancel", action: cancel)
                             .accessibilityIdentifier("batch.cancel")
                     }
                 }

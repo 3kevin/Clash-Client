@@ -89,7 +89,7 @@ struct ProxyProviderCatalogRow: View {
             Spacer()
             Text(clash: ConfigurationValueWords.summary(row.value, field: row.field, locale: AppPreferences.language().locale,
                                                        copy: fieldCopy))
-                .foregroundStyle(.secondary).lineLimit(1)
+                .foregroundColor(.secondary).lineLimit(1)
         }
     }
 

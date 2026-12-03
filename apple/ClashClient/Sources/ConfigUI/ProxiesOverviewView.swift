@@ -543,12 +543,12 @@ struct ProxiesOverviewAdapter: View {
             presenting: testAllDecision
         ) { decision in
             if decision.action == .confirm {
-                Button("Test All", role: .destructive) {
+                Button("Test All") {
                     if let shown = pendingShown { testShown?(shown) } else { testAll?() }
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("Cancel") {}
             } else {
-                Button("OK", role: .cancel) {}
+                Button("OK") {}
             }
         } message: { decision in
             Text(clash: .copy(decision.message))

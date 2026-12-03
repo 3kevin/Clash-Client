@@ -66,10 +66,10 @@ public struct ClashCardTitle<Title: View, Icon: View>: View {
                  
                  
                 .font(.headline)
-                .foregroundStyle(
+                .foregroundColor(
                     followsAccent
-                        ? AnyShapeStyle(.tint)
-                        : AnyShapeStyle(titleTint)
+                        ? Color.tint
+                        : titleTint
                 )
         } icon: {
             icon
@@ -77,10 +77,10 @@ public struct ClashCardTitle<Title: View, Icon: View>: View {
                  
                  
                 .font(.headline)
-                .foregroundStyle(
+                .foregroundColor(
                     followsAccent
-                        ? AnyShapeStyle(.tint)
-                        : AnyShapeStyle(iconTint)
+                        ? Color.tint
+                        : iconTint
                 )
         }
     }

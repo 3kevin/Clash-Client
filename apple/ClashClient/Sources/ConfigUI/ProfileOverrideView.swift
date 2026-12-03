@@ -239,7 +239,7 @@ struct ProfileOverrideView: View {
             ClashStatusMessage(text: .copy("Unsaved edits from last time were restored."), kind: .information)
                 .accessibilityIdentifier("profile.override.restored")
             Spacer(minLength: 0)
-            Button("Discard", role: .destructive) { discardDraft() }
+            Button("Discard") { discardDraft() }
                 .font(.subheadline)
                 .accessibilityIdentifier("profile.override.restored.discard")
         }
@@ -383,7 +383,7 @@ struct ProfileOverrideView: View {
                         }
                         .accessibilityIdentifier("profile-override.quick-fill")
                         .clashMacFormActionChrome()
-                        Button("Remove Custom Overrides", role: .destructive) {
+                        Button("Remove Custom Overrides") {
                             customGroups = []
                             customRules = []
                             mode = .standard
@@ -494,8 +494,8 @@ struct ProfileOverrideView: View {
                 "Replace your custom groups and rules?",
                 isPresented: $isConfirmingQuickFill
             ) {
-                Button("Replace", role: .destructive) { quickFill() }
-                Button("Cancel", role: .cancel) {}
+                Button("Replace") { quickFill() }
+                Button("Cancel") {}
             } message: {
                 Text("Quick Fill reads this profile's source and replaces everything you have built here. This cannot be undone.")
             }
@@ -838,7 +838,7 @@ struct ProfileOverrideView: View {
                         if selected {
                             Image(systemName: ClashSymbol.checkmark.rawValue)
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(.tint)
+                                .foregroundColor(Color.accentColor)
                         } else {
                             Color.clear
                         }
@@ -847,7 +847,7 @@ struct ProfileOverrideView: View {
                     .accessibilityHidden(true)
                     Text(verbatim: script.label)
                         .font(.body.weight(selected ? .semibold : .regular))
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                         .lineLimit(1)
                     Spacer(minLength: ClashTheme.Spacing.compact)
                 }
@@ -873,12 +873,12 @@ struct ProfileOverrideView: View {
             } label: {
                 Image(systemName: ClashSymbol.infoCircle.rawValue)
                     .font(.title3)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .frame(width: ClashClientUI.ClashTheme.Control.minimumHitTarget,
                            height: ClashClientUI.ClashTheme.Control.minimumHitTarget)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
 #if os(iOS)
             .accessibilityLabel(configurationCenter ? Text(clash: .format("%@ details", [script.label])) : Text("Edit"))
 #else
@@ -1089,7 +1089,7 @@ struct ProfileOverrideView: View {
                 TextField("", text: $scriptAddress, prompt: Text(verbatim: "https://example.com/script.js"))
 #if !os(macOS)
                     .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
+                    Color.never
 #endif
                     .autocorrectionDisabled()
                     .submitLabel(.done)
@@ -1105,7 +1105,7 @@ struct ProfileOverrideView: View {
             if importingScript {
                 HStack(spacing: ClashTheme.Spacing.compact) {
                     ProgressView().controlSize(.small)
-                    Text(clash: .copy("Importing…")).font(.subheadline).foregroundStyle(.secondary)
+                    Text(clash: .copy("Importing…")).font(.subheadline).foregroundColor(.secondary)
                 }
                 .accessibilityIdentifier("scripts.add.status")
             }
@@ -1190,7 +1190,7 @@ struct ProfileOverrideView: View {
         HStack(spacing: ClashTheme.Spacing.standard) {
             TextField("", text: $scriptAddress, prompt: Text(verbatim: "https://example.com/script.js"))
                 .keyboardType(.URL)
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
                 .submitLabel(.done)
                 .onSubmit { importScriptLink() }
@@ -1205,7 +1205,7 @@ struct ProfileOverrideView: View {
         if importingScript {
             HStack(spacing: ClashTheme.Spacing.compact) {
                 ProgressView().controlSize(.small)
-                Text(clash: .copy("Importing…")).font(.subheadline).foregroundStyle(.secondary)
+                Text(clash: .copy("Importing…")).font(.subheadline).foregroundColor(.secondary)
             }
             .accessibilityIdentifier("scripts.add.status")
         }
@@ -1406,7 +1406,7 @@ struct ProfileOverrideView: View {
                                 } label: {
                                     Text(rule)
                                         .font(.caption.monospaced())
-                                        .foregroundStyle(.primary)
+                                        .foregroundColor(.primary)
                                 }
                             }
                         }
@@ -1932,19 +1932,19 @@ struct ProfileProxyChainEditor: View {
             }
             Text(clash: .copy(relay.pathDescription))
                 .font(.subheadline.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let blocker = relay.blocker {
                 Text(clash: .copy(blocker.explanation))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Edit the profile or rebuild the affected proxies and group before using this profile.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else if isConfirmed(relay) {
-                Button("Remove Migration", role: .destructive) {
+                Button("Remove Migration") {
                     confirmingRelayRemoval = relay
                 }
                 .accessibilityIdentifier(
@@ -2296,7 +2296,7 @@ struct ProfileProxyChainEditor: View {
             presenting: confirmingRelay
         ) { relay in
             Button("Enable") { setConfirmed(relay) }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: { _ in
             Text("UDP is not available on this chain.")
         }
@@ -2308,12 +2308,12 @@ struct ProfileProxyChainEditor: View {
             ),
             presenting: confirmingRelayRemoval
         ) { relay in
-            Button("Remove", role: .destructive) {
+            Button("Remove") {
                 legacyRelayMigrations.removeAll {
                     $0.groupName == relay.groupName
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: { _ in
             Text("This profile will stop before connection until this legacy relay is reviewed again. The downloaded source stays unchanged.")
         }
@@ -2425,7 +2425,7 @@ struct ProfileProxyChainEditor: View {
                     text: .copy(error.localizedDescription), kind: .error
                 )
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .contentShape(Rectangle())
             .accessibilityIdentifier("proxy-chain.proxy.\(proxy.name)")
         } else {
@@ -2448,7 +2448,7 @@ struct ProfileProxyChainEditor: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .contentShape(Rectangle())
                 .accessibilityIdentifier("proxy-chain.proxy.\(proxy.name)")
 
@@ -2465,14 +2465,14 @@ struct ProfileProxyChainEditor: View {
                             ProgressView().controlSize(.small)
                         }
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(
                         width: 32,
                         height: ClashClientUI.ClashTheme.Control.minimumHitTarget
                     )
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .disabled(measure == nil || !measuring.isDisjoint(with: hops))
                 .accessibilityLabel("Test Chain")
                 .accessibilityIdentifier("proxy-chain.test.\(proxy.name)")
@@ -2490,12 +2490,12 @@ struct ProfileProxyChainEditor: View {
             HStack(spacing: 6) {
                 Text(clash: .copy(role))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(width: 34, alignment: .leading)
                  
                 Text(clash: .verbatim(name))
                     .font(.subheadline)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -2504,7 +2504,7 @@ struct ProfileProxyChainEditor: View {
                     overlaidInventory.first { $0.name == name }?.type ?? ""
                 ))
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(1)
                 delayText(for: name)
             }
@@ -2514,7 +2514,7 @@ struct ProfileProxyChainEditor: View {
                  
                 Image(systemName: ClashSymbol.arrowDown.rawValue)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(width: 34, alignment: .center)
             }
         }
@@ -2535,7 +2535,7 @@ struct ProfileProxyChainEditor: View {
                 ? .verbatim("\(delay) ms")
                 : .copy(ClashProbeFailureCopy.neutralBadge))
                 .font(.caption2.monospacedDigit())
-                .foregroundStyle(delay > 0 ? Color.secondary : Color.red)
+                .foregroundColor(delay > 0 ? Color.secondary : Color.red)
         }
     }
 
@@ -2573,7 +2573,7 @@ struct ProfileProxyChainEditor: View {
                                  
                                  
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .frame(
                                     width: ClashClientUI.ClashTheme.Control
                                         .minimumHitTarget,
@@ -2972,7 +2972,7 @@ private struct ChainEndRow: View {
                 Text(clash: selection.isEmpty
                     ? .copy(allowsNone ? "No Entry" : "Choose")
                     : .verbatim(selection))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
@@ -3014,7 +3014,7 @@ private struct ChainEndPicker: View {
                         Spacer()
                         if selection.isEmpty {
                             Image(systemName: ClashSymbol.checkmark.rawValue)
-                                .foregroundStyle(.tint)
+                                .foregroundColor(Color.accentColor)
                         }
                     }
                     .frame(
@@ -3039,7 +3039,7 @@ private struct ChainEndPicker: View {
                         Spacer(minLength: ClashTheme.Spacing.compact)
                         if selection == proxy.name {
                             Image(systemName: ClashSymbol.checkmark.rawValue)
-                                .foregroundStyle(.tint)
+                                .foregroundColor(Color.accentColor)
                         }
                     }
                     .frame(
@@ -3301,11 +3301,11 @@ private struct ProxyDialerEditor: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(hop.name)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
                 .lineLimit(1)
             Text(hop.type)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .padding(.horizontal, ClashTheme.Spacing.row)
         .padding(.vertical, ClashTheme.Spacing.compact)
@@ -3335,7 +3335,7 @@ private struct ProxyDialerEditor: View {
      
     private func keyValue(_ key: String, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(clash: .copy(key)).foregroundStyle(.secondary)
+            Text(clash: .copy(key)).foregroundColor(.secondary)
             Spacer(minLength: ClashTheme.Spacing.standard)
             Text(clash: .verbatim(value)).multilineTextAlignment(.trailing)
         }
@@ -3383,7 +3383,7 @@ private struct ProxyIdentityMigrationView: View {
                 }
 
                 if !candidates.isEmpty {
-                    Section("Migrate Identity") {
+                    Section(header: Text("Migrate Identity")) {
                         Picker("New proxy", selection: $selection) {
                             ForEach(candidates, id: \.self) { Text($0).tag($0) }
                         }
@@ -3394,7 +3394,7 @@ private struct ProxyIdentityMigrationView: View {
                 }
 
                 Section {
-                    Button("Remove Chain Override", role: .destructive) {
+                    Button("Remove Chain Override") {
                         remove()
                         dismissPresentation()
                     }

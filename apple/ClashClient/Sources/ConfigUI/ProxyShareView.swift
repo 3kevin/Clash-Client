@@ -310,7 +310,7 @@ struct ProxyShareView: View {
             isPresented: $confirmsReset,
             titleVisibility: .visible
         ) {
-            Button("Reset Credentials", role: .destructive) {
+            Button("Reset Credentials") {
                 Task {
                     if await model.reset() {
                         password = ""
@@ -318,7 +318,7 @@ struct ProxyShareView: View {
                     }
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text("Sharing stops first. The saved username and password are then removed from this device.")
         }
@@ -364,7 +364,7 @@ struct ProxyShareView: View {
                      
                     Text(clash: .copy(model.phase.title))
                         .font(ClashPlatformLayout.pageUsesSystemSettingsIdiom ? ClashMacSettingsType.value : .subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -431,7 +431,7 @@ struct ProxyShareView: View {
                 text: $username,
                 identifier: "proxyShare.username"
             )
-            .textInputAutocapitalization(.never)
+            Color.never
             .autocorrectionDisabled()
             .disabled(inputsDisabled)
 
@@ -449,7 +449,7 @@ struct ProxyShareView: View {
                 text: $password,
                 identifier: "proxyShare.password"
             )
-            .textInputAutocapitalization(.never)
+            Color.never
             .autocorrectionDisabled()
             .disabled(inputsDisabled)
         } header: {
@@ -478,7 +478,7 @@ struct ProxyShareView: View {
              
              
              
-            Button(role: .destructive) {
+            Button {
                 confirmsReset = true
             } label: {
                 Text("Reset Saved Credentials")
@@ -537,7 +537,7 @@ struct ProxyShareView: View {
     private func listenerContent(access: ConfigurationEditorSession?) -> some View {
         if #available(iOS 17.0, *) {
             touchListenerForm(access: access)
-                .contentMargins(.top, ClashTheme.Spacing.row, for: .scrollContent)
+                Color.top, ClashTheme.Spacing.row, for: .scrollContent
         } else {
             touchListenerForm(access: access)
         }
@@ -800,12 +800,12 @@ struct ProxyShareView: View {
                     Text("Allow LAN Connections")
                     Text(clash: .copy(kernelShareSourceLine))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("proxyShare.allowLan.source")
                     if !kernelShare.isOn, !model.kernelShareReach(running: isRunningConfiguration).ports.isEmpty {
                         Text("When off, apps on this device can still use it (127.0.0.1)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("proxyShare.allowLan.thisDevice")
                     }
                 }
@@ -837,10 +837,10 @@ struct ProxyShareView: View {
                 Label {
                     Text("At the last start, other devices on this network could use this proxy without an account.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 } icon: {
                     Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                        .foregroundStyle(Color.orange)
+                        .foregroundColor(Color.orange)
                 }
                 .accessibilityIdentifier("proxyShare.lanExposure")
             } header: {
@@ -1577,10 +1577,10 @@ struct OverviewMoreSettingsCard: View {
                         VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                             Text("LAN Proxy Share")
                                 .font(.body)
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                             Text("Authenticated HTTP and SOCKS5 for nearby devices")
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: ClashTheme.Spacing.compact)
@@ -1590,7 +1590,7 @@ struct OverviewMoreSettingsCard: View {
                         )
                         Image(systemName: ClashSymbol.chevronForward.name)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+                            .foregroundColor(Color(UIColor.tertiaryLabel))
                             .accessibilityHidden(true)
                     }
                     .padding(.vertical, ClashTheme.Spacing.tight)

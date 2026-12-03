@@ -32,15 +32,15 @@ public struct ClashEntryRow: View {
         Button(action: action) {
             HStack(spacing: ClashTheme.Spacing.compact) {
                 Text(ClashCopy.key(title))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 Spacer(minLength: ClashTheme.Spacing.standard)
                 if let value, !value.isEmpty {
                     Text(ClashCopy.key(value))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
             }
             .frame(maxWidth: .infinity, minHeight: ClashTheme.Control.fullWidthRowMinHeightOnItsOwnPlatform)
             .contentShape(Rectangle())

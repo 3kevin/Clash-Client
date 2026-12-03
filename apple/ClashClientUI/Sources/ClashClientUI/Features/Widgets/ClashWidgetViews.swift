@@ -271,10 +271,10 @@ private struct ClashWidgetPlaceholder: View {
         VStack(spacing: 6) {
             Image(systemName: symbol)
                 .font(.title2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(clash: .copy(key))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
@@ -295,7 +295,7 @@ private struct ClashWidgetFreshness: View {
                 Text(at, style: .time)
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
         }
@@ -326,12 +326,12 @@ private struct ClashWidgetModeRow: View {
                             .textCase(.uppercase)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
-                            .foregroundStyle(isCurrent ? Color.primary : Color.secondary)
+                            .foregroundColor(isCurrent ? Color.primary : Color.secondary)
                         slots.accent(AnyView(
                             Image(systemName: "arrowtriangle.up.fill")
                                 .font(.system(size: 7))
                                  
-                                .foregroundStyle(.tint)
+                                .foregroundColor(Color.accentColor)
                                 .opacity(isCurrent ? 1 : 0)
                         ))
                     }
@@ -361,7 +361,7 @@ private struct ClashWidgetStatCell: View {
                 Text(clash: .copy(cell.key))
             }
             .font(large ? .caption : .caption2)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
             Text(clash: .verbatim(cell.value))
@@ -434,14 +434,14 @@ public struct ClashWidgetMainView: View {
                  
                 Text(clash: .copy(notice))
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(size == .small ? 4 : 2)
                     .minimumScaleFactor(0.8)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 secondLine
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
@@ -454,7 +454,7 @@ public struct ClashWidgetMainView: View {
         slots.refresh(AnyView(
             Image(systemName: "arrow.clockwise")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                  
                  
                 .frame(width: 24, height: 24, alignment: size == .small ? .leading : .center)
@@ -497,7 +497,7 @@ public struct ClashWidgetMainView: View {
                 .font(.caption)
                 .monospacedDigit()
         }
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .lineLimit(1)
         .fixedSize()
         .frame(height: Self.numberRowHeight)
@@ -552,7 +552,7 @@ public struct ClashWidgetMainView: View {
                 .accessibilityValue(Text(clash: .verbatim(cell.value)))
             }
         }
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .lineLimit(1)
         .fixedSize()
     }
@@ -697,7 +697,7 @@ private struct ClashWidgetGroupHeader: View {
                 .lineLimit(1)
         }
         .font(.caption.weight(.semibold))
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
     }
 }
 
@@ -727,7 +727,7 @@ private struct ClashWidgetGroupRows: View {
                 slots.accent(AnyView(
                     Image(systemName: "checkmark")
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.tint)
+                        .foregroundColor(Color.accentColor)
                 ))
             }
         }

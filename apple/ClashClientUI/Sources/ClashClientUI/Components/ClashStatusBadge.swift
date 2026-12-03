@@ -53,13 +53,13 @@ public struct ClashStatusBadge: View {
     public var body: some View {
         Text(clash: .copy(title))
             .font(font)
-            .foregroundStyle(foreground)
+            .foregroundColor(foreground)
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: true)
             .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
             .background(Capsule().fill(background))
-            .overlay {
+            .compatOverlay {
                 if role == .requirement, requirementBorderOpacity > 0 {
                     Capsule()
                         .stroke(

@@ -206,7 +206,7 @@ struct RuntimeModulesSection: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        Section("Modules") {
+        Section(header: Text("Modules")) {
             if let line = RuntimeModulesPresentation.waitsLine(facts, locale: locale) {
                 Label { Text(clash: line) } icon: { Image(systemName: ClashSymbol.memorychip.name).accessibilityHidden(true) }
                     .font(.subheadline)
@@ -277,7 +277,7 @@ struct RuntimeOversizedResponsePage: View {
                 VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                     Text("URL")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     Text(verbatim: item.lastURL)
                         .font(.footnote.monospaced())
                         .textSelection(.enabled)
@@ -381,7 +381,7 @@ struct RuntimeDetailView: View {
                     } label: {
                         Text(clash: .copy("Technical details"))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                      
                      
@@ -393,7 +393,7 @@ struct RuntimeDetailView: View {
 
                 if let restart,
                    CoreRestartPolicy.isOffered(isConnected: command.isConnected) {
-                    Button(role: .destructive) {
+                    Button {
                         asksAboutRestart = true
                     } label: {
                         Label("Restart Core", systemImage: ClashSymbol.arrowClockwise.rawValue)
@@ -404,8 +404,8 @@ struct RuntimeDetailView: View {
                         isPresented: $asksAboutRestart,
                         titleVisibility: .visible
                     ) {
-                        Button("Restart", role: .destructive, action: restart)
-                        Button("Cancel", role: .cancel) {}
+                        Button("Restart", action: restart)
+                        Button("Cancel") {}
                     } message: {
                         Text(clash: .copy(CoreRestartPolicy.confirmation))
                     }
@@ -415,7 +415,7 @@ struct RuntimeDetailView: View {
             }
 
             if let d = command.runtimeDiagnostics {
-                Section("Diagnostics") {
+                Section(header: Text("Diagnostics")) {
                     RuntimeMetricRow(
                         title: "Started",
                         value: .verbatim(
@@ -458,7 +458,7 @@ struct RuntimeDetailView: View {
             }
 
             if let report = command.previousGoCrashReport {
-                Section("Previous run ended unexpectedly") {
+                Section(header: Text("Previous run ended unexpectedly")) {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                         ClashStatusMessage(
                             text: "The core stopped on an internal error during its last run.",
@@ -493,7 +493,7 @@ struct RuntimeDetailView: View {
              
              
             if let report = appCrashReport.content {
-                Section("The App's last run") {
+                Section(header: Text("The App's last run")) {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                         ClashStatusMessage(
                             text: report.appQuit
@@ -527,7 +527,7 @@ struct RuntimeDetailView: View {
                let triggers = diagnostics.memoryThresholdTriggerCount {
                 let predicted = diagnostics.memoryThresholdPredictedCount ?? 0
                 let shed = diagnostics.memoryThresholdShedCount ?? 0
-                Section("Memory pressure") {
+                Section(header: Text("Memory pressure")) {
                     if triggers == 0, predicted == 0, shed == 0 {
                         RuntimeMetricRow(
                             title: "Pressure",
@@ -564,13 +564,13 @@ struct RuntimeDetailView: View {
             }
 
             if let evidence = command.previousOOMEvidence {
-                Section("Previous memory pressure") {
+                Section(header: Text("Previous memory pressure")) {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                         ClashStatusMessage(text: .copy(evidence.interpretation), kind: .warning)
                         Text(Date(timeIntervalSince1970: TimeInterval(evidence.recordedAtUnix))
                             .formatted(date: .abbreviated, time: .standard))
                             .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
             }

@@ -570,7 +570,7 @@ struct NodeSourceDetailPage: View {
         if let facts {
             if let line = errorMessage ?? model.sourceRefusals()[facts.record.id] ?? updateIssueMessage(currentLibrary, sourceID: facts.record.id, locale: locale) {
                 Section {
-                    Text(verbatim: line).foregroundStyle(.red).textSelection(.enabled)
+                    Text(verbatim: line).foregroundColor(.red).textSelection(.enabled)
                         .accessibilityIdentifier("node-source.error")
                 }
             }
@@ -581,7 +581,7 @@ struct NodeSourceDetailPage: View {
             identitySection(facts)
             deletionSection(facts)
         } else if let readFailure {
-            Section { Text(verbatim: readFailure).foregroundStyle(.secondary) }
+            Section { Text(verbatim: readFailure).foregroundColor(.secondary) }
         } else {
             Section { ProgressView().frame(maxWidth: .infinity) }
         }
@@ -602,7 +602,7 @@ struct NodeSourceDetailPage: View {
                         Text(clash: .copy("Update Source"))
                         Spacer(minLength: 8)
                         Text(verbatim: ProxyNodeLibraryCopy.lastUpdated(facts.record, locale: locale, now: Date()))
-                            .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                            .font(.footnote).foregroundColor(.secondary).lineLimit(1)
                     }
                 }
                 .disabled(busy || updating)
@@ -614,7 +614,7 @@ struct NodeSourceDetailPage: View {
             }
             Section {
                 TextField(text: $link) { Text(clash: .copy("Profile URL")) }
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .keyboardType(.URL)
                     .disableAutocorrection(true)
                     .onSubmit { saveSettings() }
@@ -658,7 +658,7 @@ struct NodeSourceDetailPage: View {
                 }
                 .accessibilityIdentifier("node-source.chain.exit")
             }
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
             .disabled(busy)
         }
     }
@@ -683,7 +683,7 @@ struct NodeSourceDetailPage: View {
                         Button { inspected = node } label: {
                             NodeSourceValueRow { Text(verbatim: typeWord(node.type)) } label: { Text(verbatim: node.name).lineLimit(1) }
                         }
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                         .clashSwipeToDelete(swipe(node, facts))
                         .accessibilityIdentifier("node-source.node")
                     }
@@ -703,7 +703,7 @@ struct NodeSourceDetailPage: View {
                         ClashRoutedViewLink { ClashConfigurationCollectionView(collection: set) } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(verbatim: set.name)
-                                Text(verbatim: words.line(set)).font(.footnote).foregroundStyle(.secondary)
+                                Text(verbatim: words.line(set)).font(.footnote).foregroundColor(.secondary)
                             }
                         }
                         .accessibilityIdentifier("node-source.node-set")
@@ -756,7 +756,7 @@ struct NodeSourceDetailPage: View {
     private func usesSection(_ facts: NodeSourceDetailFacts) -> some View {
         Section {
             if facts.uses.isEmpty {
-                Text(clash: .copy("No configuration uses it")).foregroundStyle(.secondary)
+                Text(clash: .copy("No configuration uses it")).foregroundColor(.secondary)
             }
             ForEach(facts.uses, id: \.id) { use in
                 NodeSourceValueRow { Text(clash: use.how) } label: { Text(verbatim: use.name).lineLimit(1) }
@@ -783,7 +783,7 @@ struct NodeSourceDetailPage: View {
             }
             switch facts.record.origin {
             case .file(let file), .bundled(let file):
-                if file != facts.record.label { Text(verbatim: file).foregroundStyle(.secondary) }
+                if file != facts.record.label { Text(verbatim: file).foregroundColor(.secondary) }
             case .customNodes, .subscription:
                 EmptyView()
             }
@@ -813,7 +813,7 @@ struct NodeSourceDetailPage: View {
     private func deletionSection(_ facts: NodeSourceDetailFacts) -> some View {
         if facts.canBeDeleted {
             Section {
-                Button(role: .destructive) { delete(facts) } label: {
+                Button { delete(facts) } label: {
                     Text(clash: .copy(facts.record.nodeChain == nil ? "Delete Node Source" : "Delete Proxy Chain"))
                 }
                 .disabled(busy || updating)
@@ -829,7 +829,7 @@ struct NodeSourceDetailPage: View {
             }
         } else if case .bundled = facts.record.origin {
             Section {
-                Text(clash: NodeSourceDetailCopy.builtinCannotBeDeleted).foregroundStyle(.secondary)
+                Text(clash: NodeSourceDetailCopy.builtinCannotBeDeleted).foregroundColor(.secondary)
             }
         }
     }
@@ -1054,14 +1054,14 @@ private struct NodeSourceUseSections: View {
                 } label: {
                     Text(clash: NodeSourceDetailCopy.allNodes(use.nodes.count))
                 }
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .accessibilityIdentifier("node-source.use.count")
             }
         } header: {
             Text(clash: NodeSourceDetailCopy.nodesFor(use.configurationName))
         } footer: {
             if let failure = use.writer.failure {
-                Text(verbatim: failure).foregroundStyle(.red).accessibilityIdentifier("node-source.use.failure")
+                Text(verbatim: failure).foregroundColor(.red).accessibilityIdentifier("node-source.use.failure")
             }
         }
         if !facts.nodeSets.isEmpty {
@@ -1086,12 +1086,12 @@ private struct NodeSourceUseSections: View {
                 HStack(spacing: ClashClientUI.ClashTheme.Spacing.row) {
                     ClashSelectionCircle(isSelected: checked)
                     VStack(alignment: .leading, spacing: ClashClientUI.ClashTheme.Spacing.tight) {
-                        Text(verbatim: title).foregroundStyle(.primary).lineLimit(1)
+                        Text(verbatim: title).foregroundColor(.primary).lineLimit(1)
                         if use.keptLastTick == item {
-                            Text(clash: .copy(NodeSourceDetailCopy.lastTick)).font(.caption).foregroundStyle(.orange)
+                            Text(clash: .copy(NodeSourceDetailCopy.lastTick)).font(.caption).foregroundColor(.orange)
                                 .accessibilityIdentifier("node-source.use.last-tick")
                         } else if let detail, !detail.isBlank {
-                            Text(clash: detail).font(.caption).foregroundStyle(.secondary)
+                            Text(clash: detail).font(.caption).foregroundColor(.secondary)
                         }
                     }
                     Spacer(minLength: 0)
@@ -1106,12 +1106,12 @@ private struct NodeSourceUseSections: View {
                 Button { inspect(node) } label: {
                     Image(systemName: ClashSymbol.infoCircle.name)
                         .font(.title3)
-                        .foregroundStyle(.tint)
+                        .foregroundColor(Color.accentColor)
                         .frame(width: ClashClientUI.ClashTheme.Control.minimumHitTarget,
                                height: ClashClientUI.ClashTheme.Control.minimumHitTarget)
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .accessibilityLabel(Text(clash: .copy("Details")))
                 .accessibilityIdentifier("node-source.use.info")
             }
@@ -1135,7 +1135,7 @@ private struct NodeSourceUsageLines: View {
             }
             if let expiry = ClashSubscriptionUsageFormat.expiry(usage, locale: locale) { Text(clash: expiry) }
         }
-        .font(.footnote).foregroundStyle(.secondary).monospacedDigit()
+        .font(.footnote).foregroundColor(.secondary).monospacedDigit()
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("node-source.usage")
     }
@@ -1160,7 +1160,7 @@ private struct NodeSourceValueRow<Content: View, Label: View>: View {
         let row = HStack {
             label
             Spacer(minLength: 12)
-            content.foregroundStyle(.secondary)
+            content.foregroundColor(.secondary)
         }
         if combinesForAccessibility {
             row.accessibilityElement(children: .combine)

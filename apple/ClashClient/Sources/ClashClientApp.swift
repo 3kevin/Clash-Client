@@ -1063,7 +1063,7 @@ struct AppShellView: View {
             ),
             error: pickerSwitchFailure
         ) { _ in
-            Button("OK", role: .cancel) { pickerSwitchFailure = nil }
+            Button("OK") { pickerSwitchFailure = nil }
         } message: { failure in
             Text(verbatim: failure.messageText)
         }

@@ -156,7 +156,7 @@ struct AddProfileView: View {
                     Section {
                         Text(clash: .copy(requirement))
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                              
                              
                              
@@ -415,7 +415,7 @@ struct AddProfileView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .background {
+        .compatBackground {
             if draft.tab == tab {
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
                     .fill(selectedSegmentFill)
@@ -496,7 +496,7 @@ struct AddProfileView: View {
                     Button(ClashCopy.key("Move to File")) {
                         draft.movePendingConfigTextToFileTab()
                     }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
                     .accessibilityIdentifier("profile.add.cross-reference")
                 }
             case .nodeBelongsInCustomNodes:
@@ -527,7 +527,7 @@ struct AddProfileView: View {
                     )
             }
             .clashMacListAddChrome()
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
             .accessibilityIdentifier("profile.add.qr")
 
             if !draft.importError.isEmpty {
@@ -583,7 +583,7 @@ struct AddProfileView: View {
         }
 #if !os(macOS)
         .keyboardType(.URL)
-        .textInputAutocapitalization(.never)
+        Color.never
         .autocorrectionDisabled()
 #endif
         .frame(maxWidth: .infinity)
@@ -609,7 +609,7 @@ struct AddProfileView: View {
                     draft.tab = draft.tab == .blank ? .file : .blank
                 } label: {
                     HStack {
-                        Label(ClashCopy.key("New Blank File"), systemImage: ClashSymbol.docBadgePlus.name).foregroundStyle(.primary)
+                        Label(ClashCopy.key("New Blank File"), systemImage: ClashSymbol.docBadgePlus.name).foregroundColor(.primary)
                         Spacer()
                         if draft.tab == .blank { Image(systemName: ClashSymbol.checkmark.name) }
                     }
@@ -636,14 +636,14 @@ struct AddProfileView: View {
                 }
             }
             .clashMacListAddChrome()
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
             .accessibilityIdentifier("profile.add.file")
 
              
              
             ForEach(draft.importedResourceNames, id: \.self) { name in
                 Label(name, systemImage: ClashSymbol.docText.name)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
 
             if !draft.importError.isEmpty {
@@ -699,7 +699,7 @@ struct AddProfileView: View {
                     }
                 }
                 .font(.caption.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .accessibilityIdentifier("profile.add.config-preview")
             }
 
@@ -718,7 +718,7 @@ struct AddProfileView: View {
                         Spacer()
                         Image(systemName: ClashSymbol.chevronForward.name)
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("profile.add.review-config")
@@ -759,7 +759,7 @@ struct AddProfileView: View {
                     showsQRCapture = false
                     showsQRPhotoPicker = true
                 } label: {
-                    Label("Choose QR Image", systemImage: ClashSymbol.photo.name).foregroundStyle(.primary)
+                    Label("Choose QR Image", systemImage: ClashSymbol.photo.name).foregroundColor(.primary)
                 }
                 .accessibilityIdentifier("profile.add.qr.file")
             }
@@ -785,7 +785,7 @@ struct AddProfileView: View {
                     showsQRCapture = false
                     showsQRPhotoPicker = true
                 } label: {
-                    Label("Choose QR from Photos", systemImage: ClashSymbol.photo.name).foregroundStyle(.primary)
+                    Label("Choose QR from Photos", systemImage: ClashSymbol.photo.name).foregroundColor(.primary)
                 }
                 .accessibilityIdentifier("profile.add.qr.photos")
             }

@@ -93,7 +93,7 @@ struct ClashTVICloudRestoreScreen: View {
             switch availability {
             case nil:
                 Text("Downloading from iCloud…")
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             case .unavailable:
                 Text("Sign in to iCloud on this Apple TV to restore from your iPhone.")
             case .noBackups:
@@ -103,7 +103,7 @@ struct ClashTVICloudRestoreScreen: View {
                 Text(verbatim: sentence)
             case .ready(let backups):
                 if backups.count > 1, plan == nil {
-                    Section("Choose the device to restore from") {
+                    Section(header: Text("Choose the device to restore from")) {
                         ForEach(backups) { summary in
                             Button(ClashTVICloudRestorePresentation.sourceChoice(summary)) {
                                 state.beginOperation()
@@ -133,7 +133,7 @@ struct ClashTVICloudRestoreScreen: View {
                  
                  
                 Text(verbatim: failure)
-                    .foregroundStyle(.red)
+                    .foregroundColor(.red)
             }
         }
         .listStyle(.grouped)

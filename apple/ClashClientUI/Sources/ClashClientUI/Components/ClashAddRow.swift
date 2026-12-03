@@ -66,7 +66,7 @@ public struct ClashAddRow<TouchLabel: View>: View {
                     title
                 }
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(CompatBorderedButtonStyle())
             .controlSize(.small)
             .tint(.primary)
         } else {
@@ -102,7 +102,7 @@ public struct ClashAddRow<TouchLabel: View>: View {
             title
             Spacer(minLength: 0)
         }
-        .foregroundStyle(.tint)
+        .foregroundColor(Color.accentColor)
         .padding(
             context == .standaloneCard
                 ? EdgeInsets(

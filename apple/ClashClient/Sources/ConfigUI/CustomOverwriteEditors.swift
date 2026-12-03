@@ -210,7 +210,7 @@ struct CustomProxyGroupsEditor: View {
             }
         }
         .clashProductModalChild(title: "Proxy Groups")
-        .clashProductModal(item: $editing, role: .page) { target in
+        .clashProductModal(item: $editing) { target in
             CustomProxyGroupEditor(
                 group: target.group,
                 existingNames: Set(groups.enumerated().compactMap {
@@ -341,14 +341,14 @@ struct CustomProxyGroupEditor: View {
                             ClashStatusMessage(text: .copy("Unsaved edits from last time were restored."), kind: .information)
                                 .accessibilityIdentifier("custom.proxy-group.restored")
                             Spacer(minLength: 0)
-                            Button("Discard", role: .destructive) { discardDraft() }
-                                .buttonStyle(.borderless)
+                            Button("Discard") { discardDraft() }
+                                .buttonStyle(CompatBorderlessButtonStyle())
                                 .font(.subheadline)
                                 .accessibilityIdentifier("custom.proxy-group.restored.discard")
                         }
                     }
                 }
-                Section("Group") {
+                Section(header: Text("Group")) {
                     TextField("Name", text: $group.name)
                         .accessibilityIdentifier("custom.proxy-group.name")
                     Picker("Type", selection: $group.type) {
@@ -367,7 +367,7 @@ struct CustomProxyGroupEditor: View {
                     }
                 }
 
-                Section("Proxies") {
+                Section(header: Text("Proxies")) {
                      
                      
                      
@@ -390,7 +390,7 @@ struct CustomProxyGroupEditor: View {
                     memberCandidateMenu
                 }
 
-                Section("Proxy Providers") {
+                Section(header: Text("Proxy Providers")) {
                     Toggle("Include all providers", isOn: $group.includeAllProviders)
                         .accessibilityIdentifier("custom.proxy-group.include-all-providers")
                     StringListEditor(
@@ -428,9 +428,9 @@ struct CustomProxyGroupEditor: View {
                     Text("Selection")
                 }
 
-                Section("Health Check") {
+                Section(header: Text("Health Check")) {
                     TextField("Test URL", text: optionalBinding(\.url))
-                                                .textInputAutocapitalization(.never)
+                                                Color.never
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("custom.proxy-group.url")
                     TextField("Interval (seconds)", text: $interval)
@@ -448,7 +448,7 @@ struct CustomProxyGroupEditor: View {
                         .accessibilityIdentifier("custom.proxy-group.lazy")
                 }
 
-                Section("Filters") {
+                Section(header: Text("Filters")) {
                     TextField("Include regex", text: optionalBinding(\.filter))
                         .accessibilityIdentifier("custom.proxy-group.filter")
                     TextField("Exclude regex", text: optionalBinding(\.excludeFilter))
@@ -459,7 +459,7 @@ struct CustomProxyGroupEditor: View {
                         .accessibilityIdentifier("custom.proxy-group.empty-fallback")
                 }
 
-                Section("Options") {
+                Section(header: Text("Options")) {
                     Toggle("Disable UDP", isOn: $group.disableUDP)
                         .accessibilityIdentifier("custom.proxy-group.disable-udp")
                     Toggle("Hide from list", isOn: $group.hidden)
@@ -468,7 +468,7 @@ struct CustomProxyGroupEditor: View {
 
                 Section {
                     TextField("emoji, a name, or https URL", text: optionalBinding(\.icon))
-                                                .textInputAutocapitalization(.never)
+                                                Color.never
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("custom.proxy-group.icon")
                     iconEcho
@@ -586,7 +586,7 @@ struct CustomProxyGroupEditor: View {
         HStack {
             Text(clash: .copy(label))
             Spacer(minLength: ClashTheme.Spacing.compact)
-            value().foregroundStyle(.secondary)
+            value().foregroundColor(.secondary)
         }
         .accessibilityIdentifier("custom.proxy-group.icon.echo")
     }
@@ -805,7 +805,7 @@ struct CustomRulesEditor: View {
             }
         }
         .clashProductModalChild(title: "Rules")
-        .clashProductModal(item: $editing, role: .form) { target in
+        .clashProductModal(item: $editing) { target in
             RuleBuilderAdapter(raw: target.raw, options: options,
                                draftKey: draftScope.map {
                                    ClashRuleBuilderDraft.key(scope: $0, raw: target.raw,

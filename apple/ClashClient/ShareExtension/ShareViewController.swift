@@ -85,18 +85,18 @@ private struct ShareImportView: View {
             VStack(spacing: 20) {
                 Image(systemName: ShareImportSymbol.document.rawValue)
                     .font(.system(size: 40, weight: .semibold))
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
                     .accessibilityHidden(true)
                 Text("Import Configuration")
                     .font(.title2.weight(.semibold))
                 Text("Clash will copy this YAML into protected storage and validate it with Mihomo the next time the app opens.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                 if !errorMessage.isEmpty {
                     Text(errorMessage)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundColor(.red)
                         .multilineTextAlignment(.center)
                 }
                 Spacer(minLength: 0)

@@ -59,7 +59,7 @@ struct ClashTVUtilitiesHub: View {
     var body: some View {
         HStack(alignment: .top, spacing: 56) {
             List {
-                Section("Utilities") {
+                Section(header: Text("Utilities")) {
                     ForEach(Door.allCases, id: \.self) { door in
                         Button {
                             opened = door
@@ -79,10 +79,10 @@ struct ClashTVUtilitiesHub: View {
                 Text(explained.title)
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 Text(explained.explanation)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

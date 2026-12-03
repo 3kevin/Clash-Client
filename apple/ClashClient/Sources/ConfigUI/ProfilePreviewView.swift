@@ -24,13 +24,13 @@ struct ProfilePreviewView: View {
                 Group {
                     if isLoading {
                         ProgressView("Preparing local configuration")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("profile-preview.loading")
                     } else if let failure {
                         ScrollView {
                             VStack(alignment: .leading, spacing: ClashTheme.Spacing.standard) {
                                 Text("Unable to Read Runtime Configuration").font(.headline)
-                                Text(verbatim: failure).foregroundStyle(.secondary)
+                                Text(verbatim: failure).foregroundColor(.secondary)
                                     .textSelection(.enabled)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -498,7 +498,7 @@ struct ProfileFinalConfigurationView: View {
                                 Image(
                                     systemName: ClashSymbol.chevronForward.rawValue
                                 )
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                             }
                             .contentShape(Rectangle())
                         }
@@ -831,7 +831,7 @@ struct ProfileFinalConfigurationView: View {
     private func sectionExplanationRow(_ copy: String) -> some View {
         Text(clash: .copy(copy))
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
     }
 #endif
@@ -890,7 +890,7 @@ struct ProfileFinalConfigurationView: View {
                     ? ClashSymbol.checkmarkCircleFill.rawValue
                     : ClashSymbol.exclamationmarkTriangleFill.rawValue
             )
-            .foregroundStyle(verdict?.ok ?? true ? Color.green : Color.orange)
+            .foregroundColor(verdict?.ok ?? true ? Color.green : Color.orange)
             VStack(alignment: .leading, spacing: 2) {
                 Text(clash: verdict == nil
                     ? "Checking with the core…"
@@ -903,7 +903,7 @@ struct ProfileFinalConfigurationView: View {
                      
                     Text(clash: .verbatim(message))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .textSelection(.enabled)
                 }
             }
@@ -940,7 +940,7 @@ struct ProfileFinalConfigurationView: View {
                 ForEach(blockedRuleSets) { set in
                     HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.compact) {
                         Image(systemName: ClashSymbol.xmarkCircle.rawValue)
-                            .foregroundStyle(Color.orange)
+                            .foregroundColor(Color.orange)
                         VStack(alignment: .leading, spacing: 2) {
                              
                              
@@ -949,7 +949,7 @@ struct ProfileFinalConfigurationView: View {
                                 .font(.subheadline.weight(.medium))
                             Text(clash: .verbatim(set.reason))
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .textSelection(.enabled)
                         }
                     }
@@ -1007,7 +1007,7 @@ struct ProfileFinalConfigurationView: View {
                 ForEach(Array(planNotices.enumerated()), id: \.offset) { index, notice in
                     Text(clash: .verbatim(notice))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .textSelection(.enabled)
                         .accessibilityIdentifier("final-configuration.plan-notice.\(index)")
                 }
@@ -1142,13 +1142,13 @@ struct ProfileFinalConfigurationView: View {
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                 Text(clash: .copy(title))
                     .font(.body.weight(.medium))
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                  
                  
                 ForEach(Array(detail.components(separatedBy: "\n").enumerated()), id: \.offset) { _, sentence in
                     Text(clash: .copy(sentence))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if !strippedKeys.isEmpty {
@@ -1157,7 +1157,7 @@ struct ProfileFinalConfigurationView: View {
                      
                     Text("Stripped: \(strippedKeys.joined(separator: ", "))")
                         .font(.caption.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel(
                             "Stripped keys: \(strippedKeys.joined(separator: ", "))"
@@ -1168,7 +1168,7 @@ struct ProfileFinalConfigurationView: View {
                 ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                     Text(verbatim: line)
                         .font(.caption.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

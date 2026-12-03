@@ -51,7 +51,7 @@ public struct ClashModalActionBar: View {
             if primaryDisabled, !isBusy, let primaryHint {
                 Text(clash: Self.visibleHint(primaryHint))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityHidden(true)
             }
@@ -81,13 +81,13 @@ public struct ClashModalActionBar: View {
             if ClashPlatformLayout.pageUsesSystemSettingsIdiom {
                 ClashActionProgressLabel(.copy(primaryTitle), isBusy: isBusy)
                     .font(.subheadline.bold())
-                    .foregroundStyle(.white)
+                    .foregroundColor(.white)
                     .frame(maxWidth: .infinity, minHeight: 32)
                     .contentShape(Capsule())
             } else {
                 ClashActionProgressLabel(.copy(primaryTitle), isBusy: isBusy)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: ClashTheme.Control.minimumHitTarget)
                     .contentShape(Capsule())
@@ -99,8 +99,8 @@ public struct ClashModalActionBar: View {
                  
                  
                 primaryDisabled || isBusy
-                    ? AnyShapeStyle(.tint.opacity(0.35))
-                    : AnyShapeStyle(.tint)
+                    ? Color.tint.opacity(0.35)
+                    : Color.tint
             )
         )
         .clipShape(Capsule())
@@ -142,10 +142,10 @@ private struct ClashModalActionBarSurface: ViewModifier {
         if ClashPlatformLayout.pageUsesSystemSettingsIdiom {
             content
                 .frame(maxWidth: .infinity)
-                .background(alignment: .top) {
+                .compatBackground(alignment: .top) {
                     ZStack(alignment: .top) {
                         Rectangle()
-                            .fill(.bar)
+                            .fill(Color(UIColor.systemBackground))
                         Divider()
                     }
                      

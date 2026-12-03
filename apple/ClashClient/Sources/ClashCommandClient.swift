@@ -2073,7 +2073,7 @@ return
         diagnosticScene = next
          
         invalidateDiagnosticRequests()
-        if next == .background {
+        if next == .compatBackground {
             connectionDiagnosticsLease?.release(reason: .noForegroundScene)
             connectionDiagnosticsLease = nil
         }

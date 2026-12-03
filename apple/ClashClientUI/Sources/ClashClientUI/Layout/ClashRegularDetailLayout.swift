@@ -578,7 +578,7 @@ private struct ClashRegularDetailSurfacePolicy: ViewModifier {
     func body(content: Content) -> some View {
 #if os(macOS)
         content
-            .formStyle(.grouped)
+            Color.grouped
             .listStyle(.inset)
             .scrollContentBackground(.hidden)
 #else
@@ -651,7 +651,7 @@ private struct ClashPushedTopAccessory: ViewModifier {
             if draws, let accessory { accessory }
             content.environment(\.clashDetailTopAccessoryPlaced, true)
         }
-        .background {
+        .compatBackground {
             if draws { background.ignoresSafeArea() }
         }
 #else

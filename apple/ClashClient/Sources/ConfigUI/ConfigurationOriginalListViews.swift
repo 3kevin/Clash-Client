@@ -213,10 +213,10 @@ struct ConfigurationKeptRulesView: View {
         let query = pager.query.trimmingCharacters(in: .whitespaces)
         if !query.isEmpty, let matched = pager.matched {
              
-            return .format(matched == 1 ? "%@ match" : "%@ matches", [matched.formatted(.number.locale(locale))])
+            return .format(matched == 1 ? "%@ match" : "%@ matches", [ClashCopy.count(matched, locale: locale)])
         }
         let total = pager.total ?? kept.count
-        return .format(total == 1 ? "%@ rule" : "%@ rules", [total.formatted(.number.locale(locale))])
+        return .format(total == 1 ? "%@ rule" : "%@ rules", [ClashCopy.count(total, locale: locale)])
     }
 
     var body: some View {
@@ -231,10 +231,10 @@ struct ConfigurationKeptRulesView: View {
                         }
                 }
                 if pager.matched == 0 {
-                    Text(clash: .copy("No matching rules")).foregroundStyle(.secondary)
+                    Text(clash: .copy("No matching rules")).foregroundColor(.secondary)
                 }
                 if let failure = pager.failure {
-                    Text(verbatim: failure).foregroundStyle(.secondary)
+                    Text(verbatim: failure).foregroundColor(.secondary)
                 }
                 if pager.loading {
                     ProgressView()
@@ -281,7 +281,7 @@ struct ConfigurationRawRuleEditor: View {
                     TextEditor(text: $text)
                         .font(.body.monospaced())
                         .frame(minHeight: 96)
-                        .textInputAutocapitalization(.never)
+                        Color.never
                         .disableAutocorrection(true)
                         .accessibilityIdentifier("configuration-editor.original-rules.text")
                 } footer: {
@@ -363,7 +363,7 @@ struct ConfigurationOriginalProxiesView: View {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: node.name).lineLimit(1)
                             Spacer()
-                            Text(verbatim: ConfigurationTypeWords.word(node.type, in: types)).foregroundStyle(.secondary)
+                            Text(verbatim: ConfigurationTypeWords.word(node.type, in: types)).foregroundColor(.secondary)
                         }
                     }
                     .accessibilityIdentifier("configuration-editor.original-proxies.node")
@@ -532,7 +532,7 @@ struct ConfigurationOriginalNodePage: View {
                 ConfigurationOriginalValueView(session: session, title: name, value: node.value, choices: nil) { _ in }
             }
         } else {
-            List { Text(clash: .copy("None")).foregroundStyle(.secondary) }
+            List { Text(clash: .copy("None")).foregroundColor(.secondary) }
         }
     }
 
@@ -648,7 +648,7 @@ struct ConfigurationOriginalProxyProvidersView: View {
         }
         List {
             if library == nil, let libraryFailure {
-                Section { Text(verbatim: libraryFailure).foregroundStyle(.secondary) }
+                Section { Text(verbatim: libraryFailure).foregroundColor(.secondary) }
             } else if library == nil {
                 Section { ProgressView().frame(maxWidth: .infinity) }
             } else if !shownLinks.isEmpty {
@@ -662,7 +662,7 @@ struct ConfigurationOriginalProxyProvidersView: View {
             }
             Section {
                 if entries.isEmpty, links.isEmpty {
-                    Text(clash: ConfigurationEmptyList.sentence(for: "proxy-providers")).foregroundStyle(.secondary)
+                    Text(clash: ConfigurationEmptyList.sentence(for: "proxy-providers")).foregroundColor(.secondary)
                         .accessibilityIdentifier("configuration-editor.list.empty")
                 }
                 ForEach(ownEntries) { entry in
@@ -673,7 +673,7 @@ struct ConfigurationOriginalProxyProvidersView: View {
                         HStack(alignment: .firstTextBaseline) {
                             Text(verbatim: entry.name).lineLimit(1)
                             Spacer()
-                            Text(verbatim: ConfigurationTypeWords.word(entry.type, in: types)).foregroundStyle(.secondary)
+                            Text(verbatim: ConfigurationTypeWords.word(entry.type, in: types)).foregroundColor(.secondary)
                         }
                     }
                      
@@ -712,7 +712,7 @@ struct ConfigurationOriginalProxyProvidersView: View {
         })) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: ConfigurationLibraryPicks.linkTitle(source, in: document))
-                Text(clash: Self.detail(source, in: document)).font(.caption).foregroundStyle(.secondary)
+                Text(clash: Self.detail(source, in: document)).font(.caption).foregroundColor(.secondary)
             }
         }
         .accessibilityIdentifier("configuration-editor.library-sources.source")
@@ -800,7 +800,7 @@ struct ConfigurationOriginalProxyProviderView: View {
                     HStack {
                         Text(clash: .copy("Name"))
                         Spacer()
-                        Text(verbatim: name).foregroundStyle(.secondary)
+                        Text(verbatim: name).foregroundColor(.secondary)
                     }
                     .contentShape(Rectangle())
                 }
@@ -856,7 +856,7 @@ struct ConfigurationOriginalProxyProviderView: View {
                                 Text(verbatim: field.key)
                                 Spacer()
                                 Text(clash: ConfigurationValueWords.words(field.value, field: nil, locale: AppPreferences.language().locale))
-                                    .foregroundStyle(.secondary).lineLimit(1)
+                                    .foregroundColor(.secondary).lineLimit(1)
                             }
                         }
                     }
@@ -909,7 +909,7 @@ struct ConfigurationNewProxyProviderForm: View {
             Form {
                 Section {
                     TextField(text: $name) { Text(clash: .copy("Name")) }
-                        .textInputAutocapitalization(.never)
+                        Color.never
                         .disableAutocorrection(true)
                         .accessibilityIdentifier("configuration-editor.original-providers.new.name")
                     Picker(selection: $type) {
@@ -923,7 +923,7 @@ struct ConfigurationNewProxyProviderForm: View {
                                   prompt: fieldCopy.entry(for: locationField, locale: locale)?.example.map { Text(verbatim: $0) }) {
                             Text(verbatim: fieldCopy.title(for: locationField, key: type == "http" ? "url" : "path", locale: locale))
                         }
-                            .textInputAutocapitalization(.never)
+                            Color.never
                             .disableAutocorrection(true)
                             .keyboardType(type == "http" ? .URL : .default)
                             .accessibilityIdentifier("configuration-editor.original-providers.new.location")

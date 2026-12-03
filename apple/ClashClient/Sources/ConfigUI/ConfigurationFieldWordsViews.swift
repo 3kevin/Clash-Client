@@ -78,7 +78,7 @@ struct ConfigurationFieldAbout: View {
                     if let key {
                         Text(clash: .format("Written as %@ in the configuration file", [key]))
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundColor(Color(UIColor.tertiaryLabel))
                     }
                 }
             }

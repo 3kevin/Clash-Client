@@ -61,7 +61,7 @@ public struct ClashModuleEditorView: View {
                          
                         if let refusal = editor.refusal {
                             Text(clash: refusal)
-                                .foregroundStyle(.red)
+                                .foregroundColor(.red)
                                 .accessibilityIdentifier("modules.editor.refusal")
                         } else {
                             Text("Write the module's name after #!name= on the first line.")
@@ -99,13 +99,13 @@ public struct ClashModuleEditorView: View {
             }
             .clashProductModalRoot(title: .copy(titleKey), actionTitle: "Save", actionDisabled: !canSave, action: save)
             .confirmationDialog(Text("Discard Changes?"), isPresented: $confirmsDiscard, titleVisibility: .visible) {
-                Button(role: .destructive) {
+                Button {
                     perform(.closeEditor)
                 } label: {
                     Text("Discard Changes")
                 }
                 .accessibilityIdentifier("modules.editor.discard")
-                Button(role: .cancel) {} label: {
+                Button {} label: {
                     Text("Keep Editing")
                 }
             }
@@ -162,7 +162,7 @@ public struct ClashModuleText: View {
                 .font(.body.monospaced())
                 .autocorrectionDisabled()
 #if os(iOS)
-                .textInputAutocapitalization(.never)
+                Color.never
 #endif
                 .disabled(!isEditable)
         }

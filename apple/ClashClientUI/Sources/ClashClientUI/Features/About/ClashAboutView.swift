@@ -280,7 +280,7 @@ public struct ClashAboutView<
                     "The Clash family of clients, powered by the Clash core."
                 )
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             }
 
              
@@ -342,7 +342,7 @@ public struct ClashAboutView<
          
         icon(.catCircleFill)
             .font(.system(size: 70, weight: .semibold))
-            .foregroundStyle(.tint)
+            .foregroundColor(Color.accentColor)
             .frame(width: 64, height: 64)
             .accessibilityHidden(true)
     }
@@ -354,22 +354,22 @@ public struct ClashAboutView<
         ) {
             Text("Clash")
                 .font(.title2.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
             Text("Powered by Clash")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
              
              
              
             Text("Version \(snapshot.versionLine)")
                 .font(.subheadline.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if !snapshot.sourceRevision.isEmpty {
                 Text(snapshot.sourceRevision)
                     .font(.caption.monospaced())
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .clashTextSelectionEnabled()
                     .accessibilityLabel(
                         Text(clash: .format(
@@ -443,10 +443,10 @@ public struct ClashAboutView<
             ) {
                 Text(project.title)
                     .font(.body)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 Text(clash: .copy(project.role))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: ClashTheme.Spacing.compact)
@@ -574,10 +574,10 @@ public struct ClashAboutView<
         ) {
             Text(LocalizedStringKey(component.title))
                 .font(.body.weight(.medium))
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
             Text(LocalizedStringKey(component.description))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -589,7 +589,7 @@ public struct ClashAboutView<
         if component.detailRole == .version {
             Text(snapshot.coreVersion)
                 .font(.subheadline.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         } else {
             ClashStatusBadge(
                 title: "Upstream",
@@ -619,18 +619,18 @@ public struct ClashAboutView<
             if let symbol {
                 icon(symbol)
                     .font(.body)
-                    .foregroundStyle(markTint.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.primary))
+                    .foregroundColor(markTint.map { $0 } ?? Color.primary)
                     .frame(width: linkMarkColumn, height: linkMarkColumn)
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                 Text(LocalizedStringKey(title))
                     .font(.body)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 if let detail {
                     Text(verbatim: detail)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -660,7 +660,7 @@ public struct ClashAboutView<
                     .accessibilityIdentifier("about.privacy")
             }
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.top, ClashTheme.Spacing.compact)
         }
@@ -673,7 +673,7 @@ public struct ClashAboutView<
     private var componentLinkIcon: some View {
         icon(.link)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.tint)
+            .foregroundColor(Color.accentColor)
             .accessibilityHidden(true)
     }
 }

@@ -22,7 +22,7 @@ struct ClashMacKeptRulesList: View {
         let query = pager.query.trimmingCharacters(in: .whitespaces)
         if !query.isEmpty, let matched = pager.matched {
              
-            return .format(matched == 1 ? "%@ match" : "%@ matches", [matched.formatted(.number.locale(locale))])
+            return .format(matched == 1 ? "%@ match" : "%@ matches", [ClashCopy.count(matched, locale: locale)])
         }
         return .format("%@ rules", [(pager.total ?? kept.count).formatted(.number.locale(locale))])
     }
@@ -39,10 +39,10 @@ struct ClashMacKeptRulesList: View {
                         }
                 }
                 if pager.matched == 0 {
-                    Text(clash: .copy("No matching rules")).foregroundStyle(.secondary)
+                    Text(clash: .copy("No matching rules")).foregroundColor(.secondary)
                 }
                 if let failure = pager.failure {
-                    Text(verbatim: failure).foregroundStyle(.secondary)
+                    Text(verbatim: failure).foregroundColor(.secondary)
                 }
                 if pager.loading {
                     ProgressView()
@@ -55,7 +55,7 @@ struct ClashMacKeptRulesList: View {
                     Text(clash: header).accessibilityIdentifier("configuration-center.kept-rules.count")
                     Text(clash: Self.note)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

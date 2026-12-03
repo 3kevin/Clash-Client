@@ -396,7 +396,7 @@ struct ClashKeyboardCursorRowModifier: ViewModifier {
         let _ = register()
         content
             .environment(\.clashKeyboardCursorRow, id)
-            .overlay {
+            .compatOverlay {
                 if ring == id {
                      
                      

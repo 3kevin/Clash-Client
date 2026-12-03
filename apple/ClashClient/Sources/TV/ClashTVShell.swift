@@ -370,7 +370,7 @@ struct ClashTVShell: View {
                     globalTicket = nil
                     Task { await tunnel.switchGlobalAnyway(ticket) }
                 }
-                Button("Cancel", role: .cancel) { tunnel.dropGlobalQuestion() }
+                Button("Cancel") { tunnel.dropGlobalQuestion() }
             } message: { exit in
                 Text(ClashTVGlobalModeQuestion.message(exit).localizedForTelevision)
             }
@@ -737,7 +737,7 @@ struct ClashTVShell: View {
          
          
          
-        .overlay(alignment: .topTrailing) { feedbackBanner }
+        .compatOverlay(alignment: .topTrailing) { feedbackBanner }
         .onChange(of: feedbackScreen, initial: true) { previous, current in
              
              

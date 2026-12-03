@@ -92,7 +92,7 @@ struct ClashHomeIssueLineLabel: View {
                 .imageScale(.small)
         }
          
-        .foregroundStyle(.tint)
+        .foregroundColor(Color.accentColor)
         .accessibilityHidden(true)
     }
 }

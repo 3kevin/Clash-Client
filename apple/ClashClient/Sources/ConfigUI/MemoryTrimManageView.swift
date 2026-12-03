@@ -80,7 +80,7 @@ struct MemoryTrimManageView: View {
                                         RoundedRectangle(cornerRadius: 4)
                                             .strokeBorder(.tertiary)
                                     )
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             Spacer(minLength: 0)
                             if item.fromEarlierRun {
@@ -92,7 +92,7 @@ struct MemoryTrimManageView: View {
                                         RoundedRectangle(cornerRadius: 4)
                                             .strokeBorder(.tertiary)
                                     )
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                             if let bytes = item.measuredBytes {
                                 Text(clash: .verbatim(
@@ -101,7 +101,7 @@ struct MemoryTrimManageView: View {
                                 ))
                                 .font(.footnote)
                                 .monospacedDigit()
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                             }
                         }
                     }

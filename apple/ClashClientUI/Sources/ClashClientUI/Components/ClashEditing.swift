@@ -71,7 +71,7 @@ extension View {
     ) -> some View {
 #if os(macOS)
         Form { rows() }
-            .formStyle(.grouped)
+            Color.grouped
 #else
         List { rows() }
 #endif
@@ -85,8 +85,8 @@ extension View {
     public func clashConfigurationFormSpacing() -> some View {
         #if os(iOS)
         if #available(iOS 17.0, *) {
-            self.listSectionSpacing(ClashTheme.Spacing.standard)
-                .contentMargins(.top, ClashTheme.Spacing.tight, for: .scrollContent)
+            selfClashTheme.Spacing.standard
+                Color.top, ClashTheme.Spacing.tight, for: .scrollContent
         } else { self }
         #else
         self
@@ -149,9 +149,9 @@ public extension View {
                                 identifier: String,
                                 action: @escaping () -> Void) -> some View {
         alert(Text(clash: .format("Delete %@?", [name])), isPresented: isPresented) {
-            Button(role: .destructive, action: action) { Text(clash: actionTitle) }
+            Button(action: action) { Text(clash: actionTitle) }
                 .accessibilityIdentifier(identifier)
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             if let message { Text(clash: message) }
         }
@@ -173,9 +173,9 @@ public extension View {
         alert(Text(clash: .format("Delete %@?", [item.wrappedValue.map(name) ?? ""])),
               isPresented: Binding(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } }),
               presenting: item.wrappedValue) { presented in
-            Button(role: .destructive) { action(presented) } label: { Text(clash: actionTitle) }
+            Button { action(presented) } label: { Text(clash: actionTitle) }
                 .accessibilityIdentifier(identifier)
-            Button("Cancel", role: .cancel) { cancel?() }
+            Button("Cancel") { cancel?() }
         } message: { presented in
             if let text = message?(presented) { Text(clash: text) }
         }
@@ -194,7 +194,7 @@ public extension View {
                            _ delete: (() -> Void)?) -> some View {
         swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if let delete {
-                Button(role: .destructive, action: delete) {
+                Button(action: delete) {
                     Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
                 }
                 .tint(.red)

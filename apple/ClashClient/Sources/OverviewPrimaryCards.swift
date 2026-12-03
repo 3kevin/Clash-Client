@@ -21,7 +21,7 @@ struct ConnectionCard: View {
                         .font(.headline)
                     Text(clash: .copy(connection.subtitle))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
 
                 connectionAction
@@ -38,13 +38,13 @@ struct ConnectionCard: View {
                 ProgressView()
                 Text("Working…")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             .frame(
                 minHeight: ClashClientUI.ClashTheme.Control.minimumHitTarget
             )
         } else if connection.isConnected {
-            Button(role: .destructive, action: stop) {
+            Button(action: stop) {
                 Label("Disconnect", systemImage: ClashSymbol.power.name)
                     .frame(maxWidth: .infinity)
             }
@@ -76,7 +76,7 @@ struct OverviewErrorCard: View {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.name)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(.red)
+            .foregroundColor(.red)
             .accessibilityElement(children: .combine)
         }
     }
@@ -95,7 +95,7 @@ struct OverviewNoticeCard: View {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.name)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(.orange)
+            .foregroundColor(.orange)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("overview.configuration.notice")
         }
@@ -163,14 +163,14 @@ private struct TrafficMetric: View {
         VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
             Label { Text(clash: .copy(title)) } icon: { Image(systemName: symbol.name).accessibilityHidden(true) }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Text(rate)
                 .font(.system(.headline, design: .monospaced))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text("Total \(total)")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .padding(ClashTheme.Spacing.row)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -246,10 +246,10 @@ struct RoutingModeRow: View {
                 VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                     Text(clash: .copy(option.title))
                         .font(.body)
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                     Text(clash: .copy(option.subtitle))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 

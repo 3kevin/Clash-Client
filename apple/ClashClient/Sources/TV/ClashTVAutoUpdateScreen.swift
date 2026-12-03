@@ -24,7 +24,7 @@ struct ClashTVAutoUpdateScreen: View {
     var body: some View {
         HStack(alignment: .top, spacing: 56) {
             List {
-                Section("Auto update") {
+                Section(header: Text("Auto update")) {
                     ForEach(Self.choices, id: \.self) { hours in
                         Button {
                             store.setUpdateInterval(id, hours: hours)
@@ -49,10 +49,10 @@ struct ClashTVAutoUpdateScreen: View {
                 Text("What happens")
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 Text("The profile in use is fetched again once this long has passed since it last updated — when Clash opens, and in the background when tvOS allows it. The interval is the earliest a fetch may happen, not a promised time.")
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .topLeading)

@@ -239,7 +239,7 @@ struct ClashTextFieldAlertModifier<Item>: ViewModifier {
                 Button(ClashCopy.key(confirm)) { onConfirm(item, text) }
                     .disabled(!isConfirmEnabled(item, text))
                     .accessibilityIdentifier(confirmIdentifier ?? "")
-                Button(ClashCopy.key("Cancel"), role: .cancel) {}
+                Button(ClashCopy.key("Cancel")) {}
             }
         }
     }
@@ -269,7 +269,7 @@ private struct ClashTextFieldAlertKeyboard: ViewModifier {
 #else
             content
                 .keyboardType(.URL)
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
 #endif
         }

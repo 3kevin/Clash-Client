@@ -63,7 +63,7 @@ struct ClashTVSubscriptionsScreen: View {
                      
                      
                     Text("No profiles on this Apple TV")
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 ForEach(store.subscriptions) { subscription in
                     row(subscription)
@@ -118,10 +118,10 @@ struct ClashTVSubscriptionsScreen: View {
             Text(explainedLabel)
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             Text(explainedDetail)
                 .font(.title3)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

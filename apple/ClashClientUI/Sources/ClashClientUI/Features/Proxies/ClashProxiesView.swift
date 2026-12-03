@@ -1344,7 +1344,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("proxies.newGroup")
             }
         }
@@ -1439,7 +1439,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                                 .font(.subheadline.weight(.semibold))
                             Text(verbatim: provider.loadFailure ?? "")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -1455,10 +1455,10 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                         [String(failedProviders.count), failedProviders.map(\.title).joined(separator: ", ")]
                     ))
                     .font(.subheadline)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                 } icon: {
                     icon(.exclamationmarkTriangle)
-                        .foregroundStyle(.orange)
+                        .foregroundColor(.orange)
                 }
             }
              
@@ -1731,7 +1731,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                                             : .regular
                                     )
                                 )
-                                .foregroundStyle(
+                                .foregroundColor(
                                     tab == active ? Color.blue : Color.primary
                                 )
                                 .padding(.horizontal, 12)
@@ -1814,7 +1814,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                 HStack(spacing: 6) {
                     Text(clash: ClashProxyGroupKindName.text(for: group.type, locale: locale, otherwise: group.type))
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                      
                      
                      
@@ -1826,7 +1826,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                             unpin(group)
                         }
                         .font(.caption)
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                         .padding(.horizontal, 4)
                         .padding(.vertical, 2)
                         .contentShape(Rectangle())
@@ -1838,11 +1838,11 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                          
                         Text(clash: .copy("· No nodes"))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     } else if let current = selection {
                         ClashRegionalFlag.label("→ \(snapshot.proxies.displayName(of: current))", pointSize: 12, relativeTo: .caption)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .lineLimit(1)
                     }
                 }
@@ -1857,7 +1857,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                 if group.isEmpty, let note = group.emptyNote {
                     Text(clash: .verbatim(note))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("proxies.group.emptyNote.\(group.name)")
                 }
@@ -1925,7 +1925,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                             memberCard(member, in: group)
                         }
                     }
-                    .overlay(alignment: .top) {
+                    .compatOverlay(alignment: .top) {
                         locateMarkerOverlay(for: row, count: end - range.lowerBound)
                     }
                     .padding(.bottom, ClashTheme.Spacing.compact)
@@ -1956,14 +1956,14 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
             revealedFullGroups.insert(revealKey)
             if let group, !group.hasEveryMember { send(.loadMembers(group: group.name)) }
         } label: {
-            Text(clash: .format("Show all %@ nodes", [totalCount.formatted(.number.locale(locale))]))
+            Text(clash: .format("Show all %@ nodes", [ClashCopy.count(totalCount, locale: locale)]))
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, ClashTheme.Spacing.row)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(.tint)
+        .foregroundColor(Color.accentColor)
         .accessibilityIdentifier("proxies.showAll.\(revealKey)")
     }
 
@@ -2002,7 +2002,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier(
                     "proxies.showAll.\(revealKey)"
                 )
@@ -2222,7 +2222,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
            snapshot.proxies.actionRefusals[group.name] == nil {
             Text(clash: .copy(refusal.message))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, ClashTheme.Spacing.compact)
@@ -2251,7 +2251,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                         .font(.headline)
                 } icon: {
                     icon(.serverRack)
-                        .foregroundStyle(.primary)
+                        .foregroundColor(.primary)
                 }
                 memberGrid(
                     members: browsedUngrouped.map {
@@ -2298,7 +2298,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                             .font(.headline)
                     } icon: {
                         icon(.shippingbox)
-                            .foregroundStyle(.primary)
+                            .foregroundColor(.primary)
                     }
                     providerRows
                 }
@@ -2352,7 +2352,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                     icon(.exclamationmarkTriangle)
                 }
                 .font(.caption)
-                .foregroundStyle(.orange)
+                .foregroundColor(.orange)
                 .accessibilityIdentifier(
                     "proxies.provider.loadFailure.\(provider.name)"
                 )
@@ -2361,7 +2361,7 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                  
                 Text(note)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("proxies.provider.note.\(provider.name)")
             }
@@ -2381,19 +2381,19 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
             if canOpen {
                 icon(.chevronDown)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .rotationEffect(.degrees(isOpen ? 0 : -90))
             }
             Spacer(minLength: 8)
             if let count = provider.nodeCount {
                 Text("\(count)")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .monospacedDigit()
             }
             Text(provider.type)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
 
              
              
@@ -2494,14 +2494,14 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
                  
                 icon(.arrowLeftAndRight)
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text("Direct Mode")
                     .font(.headline)
                 Text(
                     "This mode sends all traffic without a proxy, so proxy groups and nodes are not listed."
                 )
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
@@ -2519,12 +2519,12 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
             VStack(spacing: ClashTheme.Spacing.compact) {
                 icon(.serverRack)
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text("No Proxies")
                     .font(.headline)
                 Text("This profile has no proxy groups or nodes.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                 emptyAddNodes
                     .padding(.top, ClashTheme.Spacing.compact)
@@ -2554,14 +2554,14 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
             } label: {
                 Text(ClashCopy.key("Add Nodes"))
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(CompatBorderedButtonStyle())
             .fixedSize()
             .accessibilityIdentifier("proxies.state.empty.add")
         case .addCard:
             Button { send(.addNodes) } label: {
                 Text(ClashCopy.key("Add Nodes"))
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(CompatBorderedButtonStyle())
             .accessibilityIdentifier("proxies.state.empty.add")
         case .none:
             EmptyView()
@@ -2578,10 +2578,10 @@ public struct ClashProxiesView<Icon: View>: View, Equatable {
             VStack(spacing: ClashTheme.Spacing.row) {
                 icon(.magnifyingglass)
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text("No Results for \u{201C}\(effectiveQuery)\u{201D}")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
@@ -3140,10 +3140,10 @@ struct ClashProxyMemberCard: View, Equatable {
                      
                      
                     .fill(isCurrent
-                        ? AnyShapeStyle(.tint.opacity(0.16))
-                        : AnyShapeStyle(fill))
+                        ? Color.tint.opacity(0.16)
+                        : fill)
                 )
-                .overlay(alignment: .leading) {
+                .compatOverlay(alignment: .leading) {
                      
                      
                      
@@ -3224,9 +3224,9 @@ struct ClashProxyMemberCard: View, Equatable {
             Button(action: inspect) {
                 Image(systemName: ClashSymbol.infoCircle.rawValue)
                     .font(.body)
-                    .foregroundStyle(.tint)
+                    .foregroundColor(Color.accentColor)
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityLabel(Text(ClashCopy.key("Node Details")))
             .accessibilityIdentifier("proxies.member.info.\(member.name)")
         }
@@ -3247,7 +3247,7 @@ struct ClashProxyMemberCard: View, Equatable {
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .accessibilityElement(children: .combine)
             .accessibilityLabel(ClashCopy.key("Enters through"))
             .accessibilityValue(shown(entry))
@@ -3277,12 +3277,12 @@ struct ClashProxyMemberCard: View, Equatable {
         ) {
             ClashRegionalFlag.label(shownName, pointSize: 15, relativeTo: .subheadline)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .foregroundColor(isCurrent ? Color.tint : Color.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.leading)
             Text(clash: .copy(detail))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             chainLine
              
@@ -3305,13 +3305,13 @@ struct ClashProxyMemberCard: View, Equatable {
             VStack(alignment: .leading, spacing: 6) {
                 ClashRegionalFlag.label(shownName, pointSize: 15, relativeTo: .subheadline)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                    .foregroundColor(isCurrent ? Color.tint : Color.primary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                 HStack(spacing: 6) {
                     Text(clash: .copy(detail))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                     Spacer(minLength: 4)
                     ClashProxyLatencyIndicator(
@@ -3343,13 +3343,13 @@ struct ClashProxyMemberCard: View, Equatable {
             VStack(alignment: .leading, spacing: 3) {
                 ClashRegionalFlag.label(shownName, pointSize: 13, relativeTo: .footnote)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                    .foregroundColor(isCurrent ? Color.tint : Color.primary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 HStack(spacing: 4) {
                     Text(clash: .copy(detail))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                     Spacer(minLength: 2)
                     ClashProxyLatencyIndicator(
@@ -3375,7 +3375,7 @@ struct ClashProxyMemberCard: View, Equatable {
         HStack(spacing: 4) {
             ClashRegionalFlag.label(shownName, pointSize: 12, relativeTo: .caption)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .foregroundColor(isCurrent ? Color.tint : Color.primary)
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer(minLength: 2)
@@ -3461,7 +3461,7 @@ private struct ClashProxyLatencyIndicator: View {
                  
                 let inProgress = ClashProxyLatencyAffordance.of(state) == .inProgress
                 Button(action: inProgress ? {} : onTest) { indicator }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
             } else {
                 indicator
             }
@@ -3502,13 +3502,13 @@ private struct ClashProxyLatencyIndicator: View {
              
             Image(systemName: ClashSymbol.bolt.rawValue)
                 .font(.caption2)
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .accessibilityLabel("Test latency")
         case .measured(let milliseconds):
             Text("\(milliseconds)ms")
                 .font(.caption2.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(color(milliseconds))
+                .foregroundColor(color(milliseconds))
         case .failed, .timedOut:
              
              
@@ -3530,7 +3530,7 @@ private struct ClashProxyLatencyIndicator: View {
     private func status(_ title: ClashDisplayText, color: Color) -> some View {
         Text(clash: title)
             .font(.caption2.weight(.semibold))
-            .foregroundStyle(color)
+            .foregroundColor(color)
     }
 
     private func color(_ milliseconds: Int) -> Color {
@@ -3714,7 +3714,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
         case .symbol(let symbol):
             icon(symbol)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         case .remote where !showsIconImages:
              
              
@@ -3733,7 +3733,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                     cornerRadius: ClashTheme.Layout.proxyGroupIconCornerRadius,
                     style: .continuous
                 )
-                .fill(.quaternary)
+                .fill(Color(UIColor.quaternarySystemFill))
                 .frame(
                     width: ClashTheme.Layout.proxyGroupIconSize,
                     height: ClashTheme.Layout.proxyGroupIconSize
@@ -3769,12 +3769,12 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                             groupIcon
                             ClashRegionalFlag.label(group.name, pointSize: 17, relativeTo: .body)
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                                 .lineLimit(1)
                             Spacer(minLength: ClashTheme.Spacing.compact)
                             Text("\(group.memberCount)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .monospacedDigit()
                                 .frame(
                                     minWidth: 28,
@@ -3788,7 +3788,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                                 )
                             icon(.chevronDown)
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .rotationEffect(
                                     .degrees(isOpen ? 180 : 0)
                                 )
@@ -3815,7 +3815,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                         } label: {
                             icon(.scope)
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .frame(width: ClashTheme.Control.pointerRowTarget,
                                        height: ClashTheme.Control.pointerRowTarget)
                                 .contentShape(Rectangle())
@@ -3849,7 +3849,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                             ClashLatencySpinner(isSpinning: shownTesting, diameter: 14)
                         }
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .frame(
                              
                              
@@ -3881,7 +3881,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                         Button(action: onInfo) {
                             icon(.infoCircle)
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .frame(width: ClashTheme.Control.pointerRowTarget,
                                        height: ClashTheme.Control.pointerRowTarget)
                                 .contentShape(Rectangle())
@@ -3896,7 +3896,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                 HStack(spacing: 6) {
                     Text(clash: ClashProxyGroupKindName.text(for: group.type, locale: locale, otherwise: group.type))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                      
                      
                      
@@ -3906,7 +3906,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                             onUnpin()
                         }
                         .font(.caption)
-                        .buttonStyle(.borderless)
+                        .buttonStyle(CompatBorderlessButtonStyle())
                          
                          
                          
@@ -3918,21 +3918,21 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                     if group.isEmpty {
                         Text(clash: .copy("· No nodes"))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     } else if let current = currentSelection {
                         Text("→")
                             .font(.caption)
-                            .foregroundStyle(.tertiary)
+                            .foregroundColor(Color(UIColor.tertiaryLabel))
                         ClashRegionalFlag.label(shown(current), pointSize: 12, relativeTo: .caption)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .lineLimit(1)
                             .truncationMode(.middle)
                         if case .measured(let milliseconds) = shownLatency {
                             Text(clash: .verbatim("(\(milliseconds) ms)"))
                                 .font(.caption)
                                 .monospacedDigit()
-                                .foregroundStyle(ClashProxyLatencyPalette.color(milliseconds))
+                                .foregroundColor(ClashProxyLatencyPalette.color(milliseconds))
                                 .accessibilityLabel("\(milliseconds)ms")
                         }
                     }
@@ -3943,7 +3943,7 @@ private struct ClashProxyGroupHeader<Icon: View>: View, Equatable {
                      
                     Text(clash: .verbatim(note))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("proxies.group.emptyNote.\(group.name)")
                 }
@@ -4182,7 +4182,7 @@ struct ClashProxiesDisplayOptionsView: View {
         ) {
             Text(clash: .copy(title))
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             content()
                 .pickerStyle(.segmented)
                 .labelsHidden()
@@ -4708,7 +4708,7 @@ private struct ClashSweepControl<Icon: View>: View {
                 maxHeight: height
             )
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(CompatBorderedButtonStyle())
         .controlSize(.small)
         .disabled(!isConnected)
         .accessibilityHint(

@@ -20,13 +20,13 @@ struct ClashTVWelcomeView: View {
             if restoreLine != nil {
                 Text("Your iPhone or Mac keeps profiles in iCloud: restore them here, or add one by its address.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 900)
             } else {
             Text("Add a profile to get started. Type its address here, or on your iPhone when the keyboard appears there.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 900)
             }

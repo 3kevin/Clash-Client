@@ -105,7 +105,7 @@ struct ConfigurationOnlineRuleLibraryPage: View {
         Form {
             Section {
                 ForEach(entries) { entry in row(entry) }
-                if entries.isEmpty { Text("No results").foregroundStyle(.secondary) }
+                if entries.isEmpty { Text("No results").foregroundColor(.secondary) }
             } header: {
                 HStack(alignment: .firstTextBaseline) {
                     Spacer()
@@ -120,7 +120,7 @@ struct ConfigurationOnlineRuleLibraryPage: View {
                 }
             } footer: {
                 if let failure = library.failure {
-                    Text(verbatim: failure).foregroundStyle(.red)
+                    Text(verbatim: failure).foregroundColor(.red)
                         .accessibilityIdentifier("configuration.online-rule-library.failure")
                 }
             }
@@ -143,7 +143,7 @@ struct ConfigurationOnlineRuleLibraryPage: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: entry.name).font(.body)
                 Text(verbatim: entry.provider.displayName + " · " + ConfigurationOnlineRuleLibrary.route(entry.defaultRoute, locale: locale))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundColor(.secondary)
             }
             Spacer(minLength: 8)
             if library.isLoading(entry) {

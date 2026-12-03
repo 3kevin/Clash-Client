@@ -65,8 +65,12 @@ enum ClashActivityRowTextFactory {
         return formatter
     }
 
-    static func timeStyle(locale: Locale) -> Date.FormatStyle {
-        Date.FormatStyle(date: .omitted, time: .standard, locale: locale)
+    static func timeStyle(locale: Locale) -> DateFormatter {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .none
+        formatter.timeStyle = .medium
+        formatter.locale = locale
+        return formatter
     }
 
     static func text(
@@ -74,7 +78,7 @@ enum ClashActivityRowTextFactory {
         at moment: Date?,
         locale: Locale,
         bytes: ByteCountFormatter,
-        time: Date.FormatStyle
+        time: DateFormatter
     ) -> ClashActivityRowText {
         let download = bytes.string(fromByteCount: connection.download)
         let upload = bytes.string(fromByteCount: connection.upload)
@@ -83,7 +87,7 @@ enum ClashActivityRowTextFactory {
             traffic: "↓ \(download)  ↑ \(upload)",
             download: connection.download == 0 ? "–" : download,
             upload: connection.upload == 0 ? "–" : upload,
-            time: moment.map { time.format($0) }
+            time: moment.map { time.string(from: $0) }
         )
     }
 
@@ -133,7 +137,7 @@ final class ClashActivityRowTextCache {
 
     private var entries: [String: (key: Key, text: ClashActivityRowText)] = [:]
     private let bytes = ClashActivityRowTextFactory.bytesFormatter()
-    private var time: (locale: Locale, style: Date.FormatStyle)?
+    private var time: (locale: Locale, style: DateFormatter)?
      
     private(set) var builds = 0
 
@@ -467,10 +471,10 @@ public struct ClashConnectionsView<Icon: View>: View {
                 "Close all active connections?",
                 isPresented: $confirmsCloseAll
             ) {
-                Button("Close All", role: .destructive) {
+                Button("Close All") {
                     send(.closeAllConnections)
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("Cancel") {}
             } message: {
                 Text("Apps may reconnect automatically.")
             }
@@ -515,7 +519,7 @@ public struct ClashConnectionsView<Icon: View>: View {
                         spacing: ClashTheme.Spacing.compact
                     ) {
                         Text(error)
-                            .foregroundStyle(.red)
+                            .foregroundColor(.red)
                          
                          
                          
@@ -678,7 +682,7 @@ public struct ClashConnectionsView<Icon: View>: View {
                     ["\(visibleConnections.count)", "\(preparedTotal)"]
                 ))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .accessibilityIdentifier("connections.renderCap")
             }
             } header: {
@@ -913,7 +917,7 @@ public struct ClashConnectionsView<Icon: View>: View {
     static var compactChainCount: Int { 3 }
 
     private var filterSection: some View {
-        Section("Filters") {
+        Section(header: Text("Filters")) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: ClashTheme.Spacing.compact) {
                     ForEach(keywords.sorted(), id: \.self) {
@@ -1031,7 +1035,7 @@ public struct ClashConnectionsView<Icon: View>: View {
                     ClashToolbarDivider()
 #endif
 
-                    Button(role: .destructive) {
+                    Button {
                         confirmsCloseAll = true
                     } label: {
                         Label(
@@ -1156,7 +1160,7 @@ public struct ClashRequestsView<Icon: View>: View {
 #endif
                  
                  
-                Button(role: .destructive) {
+                Button {
                     pause.clear()
                     send(.clearRequests)
                 } label: {
@@ -1208,7 +1212,7 @@ public struct ClashRequestsView<Icon: View>: View {
                 Section {
                     VStack(alignment: .leading, spacing: ClashTheme.Spacing.compact) {
                         Text(error)
-                            .foregroundStyle(.red)
+                            .foregroundColor(.red)
                         Button {
                             send(.refresh)
                         } label: {
@@ -1218,7 +1222,7 @@ public struct ClashRequestsView<Icon: View>: View {
                 }
             }
             if !keywords.isEmpty {
-                Section("Filters") {
+                Section(header: Text("Filters")) {
                     ScrollView(
                         .horizontal,
                         showsIndicators: false
@@ -1774,7 +1778,7 @@ public struct ClashLogsView<Icon: View>: View {
                             .accessibilityIdentifier("logs.settings")
                         }
                         if snapshot.activity.canClearLogs {
-                            Button(role: .destructive) {
+                            Button {
                                 send(.clearLogs)
                             } label: {
                                 Label(
@@ -2114,7 +2118,7 @@ struct ClashActivityColumnTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(.caption.weight(.medium))
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
              
             .textCase(nil)
@@ -2136,7 +2140,7 @@ private struct ClashActivityRuleCell: View {
             if !row.connection.rulePayload.isEmpty {
                 Text(verbatim: row.connection.rulePayload)
                     .font(isReadable ? .footnote : .caption)
-                    .foregroundStyle(isReadable ? AnyShapeStyle(ClashActivityBadgeStyle.detailInk) : AnyShapeStyle(.secondary))
+                    .foregroundColor(isReadable ? ClashActivityBadgeStyle.detailInk : Color.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
@@ -2284,7 +2288,7 @@ private struct ClashActivityConnectionRow: View {
     }
 
     private var closeButton: some View {
-        Button(role: .destructive, action: onClose) {
+        Button(action: onClose) {
             Label("Close connection", systemImage: ClashSymbol.xmarkCircle.rawValue)
         }
     }
@@ -2304,7 +2308,7 @@ private struct ClashActivityConnectionRow: View {
                         ClashSymbol.xmarkCircle.rawValue
                 )
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .disabled(isCloseDisabled)
             .accessibilityLabel("Close connection")
         }
@@ -2674,7 +2678,7 @@ private struct ClashActivityConnectionDetailView: View {
 
     var body: some View {
         List {
-            Section("Session") {
+            Section(header: Text("Session")) {
                 if let start = connection.start {
                     detailRow(
                         "Created",
@@ -2701,7 +2705,7 @@ private struct ClashActivityConnectionDetailView: View {
                 )
             }
 
-            Section("Endpoints") {
+            Section(header: Text("Endpoints")) {
                 detailRow(
                     "Host",
                     connection.host,
@@ -2724,7 +2728,7 @@ private struct ClashActivityConnectionDetailView: View {
                 )
             }
 
-            Section("Traffic") {
+            Section(header: Text("Traffic")) {
                 detailRow(
                     "Upload",
                     ClashActivityByteFormatter.count(
@@ -2752,7 +2756,7 @@ private struct ClashActivityConnectionDetailView: View {
             }
 
             if !connection.chains.isEmpty {
-                Section("Proxy chain") {
+                Section(header: Text("Proxy chain")) {
                     ForEach(
                         Array(connection.chains.enumerated()),
                         id: \.offset
@@ -2762,7 +2766,7 @@ private struct ClashActivityConnectionDetailView: View {
                 }
             }
 
-            Section("Metadata") {
+            Section(header: Text("Metadata")) {
                 detailRow(
                     "Destination GeoIP",
                     connection.destinationGeoIP.joined(
@@ -2826,7 +2830,7 @@ private struct ClashActivityConnectionDetailView: View {
                 spacing: ClashTheme.Spacing.standard
             ) {
                 Text(clash: .copy(label))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Spacer(minLength: ClashTheme.Spacing.standard)
                 Text(value)
                     .multilineTextAlignment(.trailing)
@@ -2840,7 +2844,7 @@ private struct ClashActivityConnectionDetailView: View {
                                 .docOnClipboard.rawValue
                         )
                     }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
                     .accessibilityLabel("Copy \(label)")
                 }
             }

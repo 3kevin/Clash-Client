@@ -267,7 +267,7 @@ private struct ComposedSubRuleDetail: View {
         Form {
             Section {
                 TextField(text: $name) { Text(clash: .copy("Name")) }
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .disableAutocorrection(true)
                     .focused($naming)
                     .onSubmit(rename)
@@ -276,7 +276,7 @@ private struct ComposedSubRuleDetail: View {
             } header: { Text(clash: .copy("Name")) }
             Section {
                 if rows.isEmpty {
-                    Text(clash: ConfigurationEmptyList.sentence(for: "rules")).foregroundStyle(.secondary)
+                    Text(clash: ConfigurationEmptyList.sentence(for: "rules")).foregroundColor(.secondary)
                 }
                 ForEach(shown) { row in
                     Button {
@@ -305,7 +305,7 @@ private struct ComposedSubRuleDetail: View {
                 VStack(alignment: .leading, spacing: ClashTheme.Spacing.tight) {
                      
                     if let failure = session.failure {
-                        Text(verbatim: failure).foregroundStyle(.red)
+                        Text(verbatim: failure).foregroundColor(.red)
                             .accessibilityIdentifier("configuration.sub-rule-detail.failure")
                     }
                     if let note = session.note(locale: locale) {
@@ -315,7 +315,7 @@ private struct ComposedSubRuleDetail: View {
             }
             if editable {
                 Section {
-                    Button(role: .destructive, action: delete) { Text(clash: .copy(ConfigurationSubRuleDetail.deleteKey)) }
+                    Button(action: delete) { Text(clash: .copy(ConfigurationSubRuleDetail.deleteKey)) }
                         .disabled(!leading.isEmpty || session.isSaving)
                         .accessibilityIdentifier("configuration.sub-rule-detail.delete")
                 } footer: {
@@ -429,7 +429,7 @@ private struct OriginalSubRuleDetail: View {
             } header: { Text(clash: .copy("Name")) }
             Section {
                 if rules.isEmpty {
-                    Text(clash: ConfigurationEmptyList.sentence(for: "rules")).foregroundStyle(.secondary)
+                    Text(clash: ConfigurationEmptyList.sentence(for: "rules")).foregroundColor(.secondary)
                 }
                 ForEach(shown, id: \.index) { item in
                     Button {
@@ -464,7 +464,7 @@ private struct OriginalSubRuleDetail: View {
                 if let note { Text(verbatim: note).accessibilityIdentifier("configuration.sub-rule-detail.note") }
             }
             Section {
-                Button(role: .destructive, action: delete) { Text(clash: .copy(ConfigurationSubRuleDetail.deleteKey)) }
+                Button(action: delete) { Text(clash: .copy(ConfigurationSubRuleDetail.deleteKey)) }
                     .disabled(!leading.isEmpty || session.isSaving)
                     .accessibilityIdentifier("configuration.sub-rule-detail.delete")
             } footer: {

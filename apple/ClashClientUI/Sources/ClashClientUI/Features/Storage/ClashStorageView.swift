@@ -141,12 +141,12 @@ public struct ClashStorageView: View {
          
          
         ClashMacSettingsContainer {
-            ClashSection("On This Device") {
+            ClashSection(header: Text("On This Device")) {
                 HStack {
                     Text(clash: .copy("Total"))
                     Spacer()
                     Text(verbatim: Self.formatted(snapshot?.totalBytes))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .monospacedDigit()
                 }
                 .accessibilityElement(children: .combine)
@@ -156,7 +156,7 @@ public struct ClashStorageView: View {
                 }
             }
 
-            ClashSection("Clean Up") {
+            ClashSection(header: Text("Clean Up")) {
                  
                  
                  
@@ -172,7 +172,7 @@ public struct ClashStorageView: View {
                         .accessibilityIdentifier("storage.reclaim")
                         Text(clash: reclaimableLine)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         Spacer()
                     }
                 } else {
@@ -183,7 +183,7 @@ public struct ClashStorageView: View {
                             Text(clash: .copy("Clean Up Unused Data"))
                             Text(clash: reclaimableLine)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .disabled(isWorking || (snapshot?.reclaimableBytes ?? 0) == 0)
@@ -191,12 +191,12 @@ public struct ClashStorageView: View {
                 }
                 if let freed {
                     Text(clash: .format("Freed %@", [Self.formatted(freed)]))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("storage.reclaim.echo")
                 }
                 if let failure {
                     Text(verbatim: failure)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("storage.failure")
                 }
             } footer: {
@@ -213,8 +213,8 @@ public struct ClashStorageView: View {
                  
                  
                  
-                ClashSection("Reset Local Data") {
-                    Button(role: .destructive) {
+                ClashSection(header: Text("Reset Local Data")) {
+                    Button {
                         confirmingReset = true
                     } label: {
                         ClashMacFormDestructiveLabel(.copy("Reset Local Data…"))
@@ -224,12 +224,12 @@ public struct ClashStorageView: View {
                     .accessibilityIdentifier("storage.reset")
                     if didReset {
                         Text(clash: .copy("Local data was reset."))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("storage.reset.echo")
                     }
                     if let resetFailure {
                         Text(verbatim: resetFailure)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("storage.reset.failure")
                     }
                 } footer: {
@@ -249,12 +249,12 @@ public struct ClashStorageView: View {
             isPresented: $confirmingReset,
             titleVisibility: .visible
         ) {
-            Button(role: .destructive) {
+            Button {
                 Task { await reset() }
             } label: {
                 Text(clash: .copy("Reset Local Data"))
             }
-            Button(role: .cancel) {} label: {
+            Button {} label: {
                 Text(clash: .copy("Cancel"))
             }
         } message: {
@@ -278,7 +278,7 @@ public struct ClashStorageView: View {
                 Text(clash: .copy(row.area.title))
                 Spacer()
                 Text(verbatim: Self.formatted(row.bytes))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .monospacedDigit()
             }
             .accessibilityElement(children: .combine)
@@ -287,7 +287,7 @@ public struct ClashStorageView: View {
                 HStack(spacing: ClashTheme.Spacing.compact) {
                     Text(clash: .format("%@ can be freed", [Self.formatted(row.reclaimable)]))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     Spacer()
                     Button {
                         Task { await reclaim([row.area]) }
@@ -301,19 +301,19 @@ public struct ClashStorageView: View {
                      
                      
                     .clashMacFormActionChrome()
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
                     .disabled(isWorking)
                     .accessibilityIdentifier("storage.row.\(area).reclaim")
                 }
             } else if row.bytes > 0, let reason = unreclaimableReason(for: row) {
                 Text(clash: .copy(reason))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             if let freed = freedByArea[row.area] {
                 Text(clash: .format("Freed %@", [Self.formatted(freed)]))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("storage.row.\(area).echo")
             }
         }

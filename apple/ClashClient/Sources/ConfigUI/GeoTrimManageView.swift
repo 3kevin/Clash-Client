@@ -113,7 +113,7 @@ struct GeoTrimManageView: View {
                 Text(clash: .verbatim(ClashStartupExplanation.megabytes(bytes)))
                     .font(.footnote)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
     }

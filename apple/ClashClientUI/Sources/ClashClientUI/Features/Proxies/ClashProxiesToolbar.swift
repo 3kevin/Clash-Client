@@ -511,7 +511,7 @@ private struct ClashSweepToolbarButton<Icon: View>: View {
                         Text(clash: .verbatim("\(completed ?? 0)/\(total)"))
                             .font(.caption2)
                             .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
             } else {

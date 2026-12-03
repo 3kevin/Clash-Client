@@ -187,7 +187,7 @@ struct ModuleAddModuleSheet: View {
     private func refusalOr(_ hint: Text) -> some View {
         if let refusal {
             Text(clash: refusal)
-                .foregroundStyle(.red)
+                .foregroundColor(.red)
                 .accessibilityIdentifier("modules.add.refusal")
         } else {
             hint
@@ -201,7 +201,7 @@ struct ModuleAddModuleSheet: View {
         .accessibilityIdentifier("modules.add.link")
         .disableAutocorrection(true)
 #if os(iOS)
-        .textInputAutocapitalization(.never)
+        Color.never
         .keyboardType(.URL)
         .textContentType(.URL)
 #endif
@@ -266,7 +266,7 @@ struct ModuleQuickAddCard: View {
                 }
                 .disableAutocorrection(true)
 #if os(iOS)
-                .textInputAutocapitalization(.never)
+                Color.never
                 .keyboardType(.URL)
                 .textContentType(.URL)
 #endif
@@ -288,7 +288,7 @@ struct ModuleQuickAddCard: View {
                     if let host = URL(string: typedLink)?.host {
                         Text(clash: .format("Downloading %@…", [host]))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                 }
                 .accessibilityIdentifier("modules.quick-add.status")

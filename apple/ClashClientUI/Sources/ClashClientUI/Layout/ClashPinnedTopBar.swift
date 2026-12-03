@@ -81,7 +81,7 @@ public extension View {
                     .hidden()
                     .accessibilityHidden(true)
                     .allowsHitTesting(false)
-                    .overlay(alignment: .top) {
+                    .compatOverlay(alignment: .top) {
                         bar()
                     }
             }
@@ -92,7 +92,7 @@ public extension View {
              
              
              
-            .overlay(alignment: .top) {
+            .compatOverlay(alignment: .top) {
                  
                  
                  
@@ -109,7 +109,7 @@ public extension View {
                     .hidden()
                     .accessibilityHidden(true)
                     .allowsHitTesting(false)
-                    .overlay(alignment: .top) {
+                    .compatOverlay(alignment: .top) {
                          
                          
                          

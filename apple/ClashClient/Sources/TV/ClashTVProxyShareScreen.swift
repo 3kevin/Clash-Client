@@ -62,7 +62,7 @@ struct ClashTVProxyShareScreen: View {
                 Text(ClashTVProxySharePresentation.profilePortsTitle)
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 ClashTVSwitch(isOn: $permitsProfileListener, identifier: "tvos.proxyShare.allowLan") {
                     Text(ClashTVProxySharePresentation.profilePortsSwitch)
                 }
@@ -75,7 +75,7 @@ struct ClashTVProxyShareScreen: View {
                 Text("Share with a username and password")
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .padding(.top, 20)
                 Button(model.status.enabled ? "Stop sharing" : "Start sharing") {
                      
@@ -118,7 +118,7 @@ struct ClashTVProxyShareScreen: View {
                  
                 TextField("Username", text: $username)
                     .textContentType(.username)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .disabled(model.status.enabled)
                     .onClashTVFocus { explained = .share }
@@ -131,7 +131,7 @@ struct ClashTVProxyShareScreen: View {
                  
                  
                 TextField("Password", text: $password)
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .disabled(model.status.enabled)
                     .onClashTVFocus { explained = .share }
@@ -145,14 +145,14 @@ struct ClashTVProxyShareScreen: View {
                 case .profile:
                     Text(ClashTVProxySharePresentation.profileListenerExplanation)
                         .font(.title3)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("tvos.proxyShare.profileExplanation")
                      
                     ForEach(lanExposureNotices, id: \.self) { notice in
                         Text(notice)
                             .font(.body)
                             .monospaced()
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     .accessibilityIdentifier("tvos.proxyShare.lanExposure")
                 case .share:
@@ -162,7 +162,7 @@ struct ClashTVProxyShareScreen: View {
                     if model.status.enabled {
                         Text("Point the other device's proxy at one of these addresses:")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         VStack(alignment: .leading, spacing: 8) {
                             ForEach(
                                 ClashTVProxySharePresentation.addressLines(model.localAddresses, port: model.status.port),
@@ -177,7 +177,7 @@ struct ClashTVProxyShareScreen: View {
                         .accessibilityIdentifier("tvos.proxyShare.address")
                         Text("HTTP and SOCKS5 · username and password required")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                      
                      
@@ -186,7 +186,7 @@ struct ClashTVProxyShareScreen: View {
                          
                         Text(model.errorMessage)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .accessibilityIdentifier("tvos.proxyShare.error")
                     }
                 }

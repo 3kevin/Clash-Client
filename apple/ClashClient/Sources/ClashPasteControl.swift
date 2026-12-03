@@ -80,7 +80,7 @@ public struct ClashPasteControl: View {
             } label: {
                 if style == .square {
                     Image(systemName: ClashSymbol.docOnClipboard.name)
-                        .foregroundStyle(.white)
+                        .foregroundColor(.white)
                         .frame(width: Self.squareSide, height: Self.squareSide)
                         .background(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -101,7 +101,7 @@ public struct ClashPasteControl: View {
         }
          
          
-        .buttonStyle(.bordered)
+        .buttonStyle(CompatBorderedButtonStyle())
         .tint(.primary)
         .accessibilityLabel("Paste")
         .accessibilityIdentifier("clash.paste")

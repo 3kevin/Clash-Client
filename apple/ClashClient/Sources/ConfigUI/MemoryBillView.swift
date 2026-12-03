@@ -56,7 +56,7 @@ struct MemoryBillSection: View {
             if let count = line.count {
                 Text(clash: .verbatim("· \(count)"))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             if line.detail == .unprobed {
                 Text("Awaiting core probes")
@@ -67,18 +67,18 @@ struct MemoryBillSection: View {
                         RoundedRectangle(cornerRadius: 5)
                             .strokeBorder(.tertiary)
                     )
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer(minLength: 0)
             Text(clash: .verbatim(ClashStartupExplanation.megabytes(line.bytes)))
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             switch line.detail {
             case .manage, .breakdown:
                 Image(systemName: ClashSymbol.chevronForward.name)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .accessibilityHidden(true)
             case .none, .unprobed:
                 EmptyView()

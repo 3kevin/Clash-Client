@@ -694,7 +694,7 @@ struct ProxyNodeCatalogRow: View {
              
             VStack(alignment: .leading, spacing: 2) {
                 CatalogLabeledRow(title: title, value: access.text)
-                Text(clash: .copy(note)).font(.caption).foregroundStyle(.secondary)
+                Text(clash: .copy(note)).font(.caption).foregroundColor(.secondary)
             }
         } else if let field = access.row.field {
             if CatalogInlineControl<ProxyNodeEditorDraft>.isInline(field, access: access) {
@@ -786,7 +786,7 @@ struct ProxyNodeCatalogRow: View {
             .multilineTextAlignment(.trailing)
             .autocorrectionDisabled()
 #if os(iOS)
-            .textInputAutocapitalization(.never)
+            Color.never
             .keyboardType(numeric ? .numbersAndPunctuation : .default)
 #endif
         }
@@ -928,7 +928,7 @@ struct ConfigurationUnavailableReasons: View {
                 }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
         }
     }
 }
@@ -1045,10 +1045,10 @@ struct CatalogTextFieldRow<Draft: CatalogEditableDraft>: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: access.title(fieldCopy, locale))
                 if field.isRequired {
-                    Text(clash: .copy("Required")).font(.caption).foregroundStyle(.secondary)
+                    Text(clash: .copy("Required")).font(.caption).foregroundColor(.secondary)
                 }
                 if let problem = refused?.problem {
-                    Text(clash: problem.words).font(.caption).foregroundStyle(.red)
+                    Text(clash: problem.words).font(.caption).foregroundColor(.red)
                 }
             }
             Spacer(minLength: 12)
@@ -1059,7 +1059,7 @@ struct CatalogTextFieldRow<Draft: CatalogEditableDraft>: View {
             .clashSpacedValueAlignment(typing: field.isSpacedText && typing)
             .autocorrectionDisabled()
 #if os(iOS)
-            .textInputAutocapitalization(.never)
+            Color.never
             .keyboardType(numeric
                 ? ConfigurationFormatEditors.numberKeyboard(min: field.min, text: access.text, defaultText: field.defaultText)
                 : ConfigurationFormatEditors.keyboard(for: field.format))
@@ -1087,7 +1087,7 @@ struct CatalogLabeledRow: View {
         HStack {
             Text(verbatim: title)
             Spacer(minLength: 12)
-            Text(clash: value).foregroundStyle(.secondary).lineLimit(1)
+            Text(clash: value).foregroundColor(.secondary).lineLimit(1)
         }
     }
 }
@@ -1115,7 +1115,7 @@ struct CatalogDocumentPage<Draft: CatalogEditableDraft>: View {
                     .frame(minHeight: 220)
                     .autocorrectionDisabled()
 #if os(iOS)
-                    .textInputAutocapitalization(.never)
+                    Color.never
 #endif
                     .accessibilityIdentifier(identifier + ".document")
             }
@@ -1386,7 +1386,7 @@ struct CatalogObjectListPage<Draft: CatalogEditableDraft>: View {
                             .autocorrectionDisabled()
                             .accessibilityIdentifier(identifier + ".item")
                     }
-                    Button(role: .destructive) {
+                    Button {
                         items.remove(at: index)
                         access.objects = items
                     } label: {

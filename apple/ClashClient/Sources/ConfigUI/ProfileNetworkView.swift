@@ -177,7 +177,7 @@ struct ProfileNetworkSettingsView: View {
                 label()
                 Image(systemName: ClashSymbol.chevronForward.rawValue)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
             }
             .contentShape(Rectangle())
         }
@@ -971,7 +971,7 @@ private func optionalTextRow(
         monospaced: true,
         subtitle: state.sourceLine
     )
-    .textInputAutocapitalization(.never)
+    Color.never
     .autocorrectionDisabled()
     .accessibilityIdentifier(identifier)
 }

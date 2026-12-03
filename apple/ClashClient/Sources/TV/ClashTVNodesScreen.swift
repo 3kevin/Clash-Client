@@ -107,7 +107,7 @@ struct ClashTVNodesScreen: View {
                  
                 Text(ClashTunnelOutboundMode.globalNotLoadedKey.localizedForTelevision)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -163,7 +163,7 @@ struct ClashTVNodesScreen: View {
 
     private var groups: some View {
         List {
-            Section("Policy groups") {
+            Section(header: Text("Policy groups")) {
                 ForEach(visibleGroups) { group in
                     Button {
                         shownGroupName = group.name
@@ -191,7 +191,7 @@ struct ClashTVNodesScreen: View {
                                     .fixedSize()
                                     .monospacedDigit()
                                     .font(Self.detailFont)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                              
                              
@@ -208,7 +208,7 @@ struct ClashTVNodesScreen: View {
                                 }
                             }
                             .font(Self.detailFont)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
@@ -235,7 +235,7 @@ struct ClashTVNodesScreen: View {
                     Text(Self.header(for: group, mode: memberMode(group)))
                         .font(.caption)
                         .textCase(.uppercase)
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                     Spacer(minLength: 20)
                     if Self.offersUnpin(for: group) {
                          
@@ -284,7 +284,7 @@ struct ClashTVNodesScreen: View {
                      
                     Text(refusal.localizedForTelevision)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                  
                  
@@ -321,7 +321,7 @@ struct ClashTVNodesScreen: View {
             case .noGroups, .none:
                 Text(state.observations.proxies.hasValue ? String(localized: "No policy groups in this configuration") : "—")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
@@ -337,13 +337,13 @@ struct ClashTVNodesScreen: View {
         VStack(alignment: .leading, spacing: 16) {
             Image(systemName: ClashSymbol.arrowLeftAndRight.rawValue)
                 .font(.title2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .accessibilityHidden(true)
             Text("Direct Mode")
                 .font(.title3)
             Text("This mode sends all traffic without a proxy, so proxy groups and nodes are not listed.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .accessibilityIdentifier("tvos.nodes.direct-mode-notice")
@@ -379,12 +379,12 @@ struct ClashTVNodesScreen: View {
                 HStack {
                     Text(Self.typeLabel(for: member, state: state))
                         .font(Self.detailFont)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .lineLimit(1)
                     Spacer(minLength: 12)
                     Text(Self.readingLabel(for: member, in: group, state: state))
                         .font(Self.detailFont.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

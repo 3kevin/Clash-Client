@@ -112,7 +112,7 @@ struct ClashLatencySpinner: View {
             Circle()
                 .trim(from: 0.12, to: 0.84)
                 .stroke(style: StrokeStyle(lineWidth: max(1.5, diameter / 7), lineCap: .round))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .rotationEffect(Self.angle(at: context.date))
         }
         .id(isSpinning)

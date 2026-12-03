@@ -367,7 +367,7 @@ struct ConfigurationPageSections: View {
                     if session.isSaving || state.choosing {
                         HStack(spacing: ClashTheme.Spacing.compact) {
                             ProgressView()
-                            Text(clash: .copy("Saving…")).foregroundStyle(.secondary)
+                            Text(clash: .copy("Saving…")).foregroundColor(.secondary)
                         }
                         .accessibilityIdentifier("configuration-editor.saving")
                     }
@@ -494,13 +494,13 @@ struct ConfigurationPageSections: View {
             HStack(alignment: .center, spacing: ClashTheme.Spacing.row) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(clash: .copy("Rule Scheme"))
-                    if let shared { Text(clash: shared).font(.caption).foregroundStyle(.secondary) }
+                    if let shared { Text(clash: shared).font(.caption).foregroundColor(.secondary) }
                     if let follows = Self.followsLine(page.followedLink) {
-                        Text(clash: follows).font(.caption).foregroundStyle(.secondary)
+                        Text(clash: follows).font(.caption).foregroundColor(.secondary)
                     }
                 }
                 Spacer(minLength: ClashTheme.Spacing.row)
-                Text(clash: running).foregroundStyle(.secondary).lineLimit(1)
+                Text(clash: running).foregroundColor(.secondary).lineLimit(1)
             }
         }
         .disabled(session.isSaving || state.choosing)
@@ -577,7 +577,7 @@ struct ConfigurationPageSections: View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
             Text(clash: .copy(title))
             Spacer(minLength: ClashTheme.Spacing.row)
-            if let value { Text(clash: value).foregroundStyle(.secondary) }
+            if let value { Text(clash: value).foregroundColor(.secondary) }
         }
     }
 }
@@ -860,7 +860,7 @@ struct ConfigurationPageActions: View {
                             }
                             Text(clash: .copy("Too large to edit here. View only."))
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .accessibilityIdentifier("configuration-editor.action.view-source")
@@ -877,7 +877,7 @@ struct ConfigurationPageActions: View {
                         if keepsRules {
                             Text(clash: .copy("These rules are too many to edit one by one here. They run as written in the configuration's file."))
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                     }
                 }
@@ -924,7 +924,7 @@ struct ConfigurationPageSearchResults: View {
                                                         copy: fieldCopy, locale: locale)
         if objects.isEmpty && settings.isEmpty {
             Section {
-                Text(clash: .copy("No results")).foregroundStyle(.secondary)
+                Text(clash: .copy("No results")).foregroundColor(.secondary)
                     .onAppear(perform: loadSchemeGroups)
                     .accessibilityIdentifier("configuration-editor.search.none")
             }

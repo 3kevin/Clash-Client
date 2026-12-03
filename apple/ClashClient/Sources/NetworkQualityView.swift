@@ -31,7 +31,7 @@ struct NetworkQualityView: View {
                 } else {
                 TextField("URL", text: $model.configURL)
                     .accessibilityIdentifier("networkQuality.configURL.compact")
-                    .textInputAutocapitalization(.never)
+                    Color.never
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .disabled(model.isRunning)
@@ -57,13 +57,13 @@ struct NetworkQualityView: View {
                     : "HTTP/3 is unavailable in this SDK build. HTTP/1.1 and HTTP/2 remain available.")
             }
 
-            Section("Action") {
+            Section(header: Text("Action")) {
                  
                  
                  
                  
                 if model.isRunning {
-                    Button(role: .destructive) { model.cancel() } label: {
+                    Button { model.cancel() } label: {
                         Text("Cancel Test")
                             .font(.subheadline.weight(.bold))
                             .lineLimit(1)
@@ -87,7 +87,7 @@ struct NetworkQualityView: View {
                 }
             }
 
-            Section("Current Network") {
+            Section(header: Text("Current Network")) {
                 OverviewValueRow(title: "Path", value: .verbatim(networkPath.snapshot.summary(locale: locale)))
                     .accessibilityIdentifier("networkQuality.path.summary")
                 OverviewValueRow(
@@ -103,7 +103,7 @@ struct NetworkQualityView: View {
             }
 
             if model.phase >= 0 || !model.lastError.isEmpty {
-                Section("Results") {
+                Section(header: Text("Results")) {
                     if !model.lastError.isEmpty {
                         ClashStatusMessage(text: .verbatim(model.lastError), kind: .error)
                     }
@@ -135,12 +135,12 @@ struct NetworkQualityView: View {
              
              
             if decision.action == .confirm {
-                Button("Continue", role: .destructive) { model.start() }
+                Button("Continue") { model.start() }
                     .accessibilityIdentifier("networkQuality.confirm.continue")
-                Button("Cancel", role: .cancel) {}
+                Button("Cancel") {}
                     .accessibilityIdentifier("networkQuality.confirm.cancel")
             } else {
-                Button("OK", role: .cancel) {}
+                Button("OK") {}
                     .accessibilityIdentifier("networkQuality.confirm.ok")
             }
         } message: { decision in
@@ -206,7 +206,7 @@ private struct ResultRow: View {
             if active { ProgressView().controlSize(.small) }
             Text(value)
                 .font(.system(.body, design: .monospaced))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
         .accessibilityElement(children: .combine)
     }

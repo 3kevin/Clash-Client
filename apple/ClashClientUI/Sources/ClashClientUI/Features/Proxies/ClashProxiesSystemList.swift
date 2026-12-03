@@ -133,7 +133,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
     private func refusalLine(_ refusal: ClashGroupActionRefusal, group: String) -> some View {
         let line = Text(clash: refusal.result)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
         if refusal.coreSentence != nil {
@@ -144,7 +144,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
                     line
                     Image(systemName: "info.circle")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .contentShape(Rectangle())
             }
@@ -209,7 +209,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("proxies.newGroup")
             }
         }
@@ -239,7 +239,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
             } else if isSearching {
                 Section {
                     Text("No Results for \u{201C}\(query)\u{201D}")
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("proxies.search.empty")
                 }
             } else if snapshot.proxies.providers.isEmpty {
@@ -262,7 +262,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
                             Button { send(.addNodes) } label: {
                                 Text(ClashCopy.key("Add Nodes"))
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(CompatBorderedButtonStyle())
                             .accessibilityIdentifier("proxies.state.empty.add")
                         }
                     }
@@ -367,7 +367,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
             } else if choiceRefusal?.group == group.name, let message = choiceRefusal?.message {
                 Text(clash: .copy(message))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("proxies.refusal.\(group.name)")
@@ -381,7 +381,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
                     Text(ClashCopy.key("Update Node Sources"))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .foregroundStyle(.tint)
+                .foregroundColor(Color.accentColor)
                 .accessibilityIdentifier("proxies.group.updateNodeSources.\(group.name)")
             }
             if isOpen {
@@ -406,10 +406,10 @@ struct ClashProxiesSystemList<Icon: View>: View {
             Button {
                 send(.loadMembers(group: group.name))
             } label: {
-                Text(clash: .format("Show all %@ nodes", [group.memberCount.formatted(.number.locale(locale))]))
+                Text(clash: .format("Show all %@ nodes", [group.ClashCopy.count(memberCount, locale: locale)]))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .foregroundStyle(.tint)
+            .foregroundColor(Color.accentColor)
             .accessibilityIdentifier("proxies.showAll.\(group.name)")
         }
     }
@@ -541,12 +541,12 @@ struct ClashProxiesSystemList<Icon: View>: View {
                         if let count = provider.nodeCount {
                             Text("\(count)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                                 .monospacedDigit()
                         }
                         Text(provider.type)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                          
                          
                          
@@ -577,7 +577,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
                             icon(.exclamationmarkTriangle)
                         }
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundColor(.orange)
                         .accessibilityIdentifier(
                             "proxies.provider.loadFailure.\(provider.name)"
                         )
@@ -587,7 +587,7 @@ struct ClashProxiesSystemList<Icon: View>: View {
                          
                         Text(note)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("proxies.provider.note.\(provider.name)")
                     }
@@ -852,7 +852,7 @@ struct ClashProxyMemberListRow: View, Equatable {
                      
                     Image(systemName: ClashSymbol.checkmark.rawValue)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tint)
+                        .foregroundColor(Color.accentColor)
                         .opacity(isCurrent ? 1 : 0)
                         .frame(width: 18)
                         .accessibilityHidden(!isCurrent)
@@ -967,11 +967,11 @@ struct ClashProxyMemberListRow: View, Equatable {
                 Button(action: inspectNode) {
                     Image(systemName: ClashSymbol.infoCircle.rawValue)
                         .font(.body)
-                        .foregroundStyle(Color.blue)
+                        .foregroundColor(Color.blue)
                         .frame(minWidth: ClashTheme.Control.proxyRowTrailingControlWidth, maxHeight: .infinity, alignment: .trailing)
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(CompatBorderlessButtonStyle())
                 .accessibilityLabel(Text(ClashCopy.key("Node Details")))
                 .accessibilityIdentifier("proxies.member.info.\(row.name)")
             }
@@ -1107,7 +1107,7 @@ struct ClashProxyMemberListRow: View, Equatable {
                 Text(clash: .copy("· Not supported"))
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
         } else if row.isEmptyGroup {
             VStack(alignment: .leading, spacing: 1) {
@@ -1135,11 +1135,11 @@ struct ClashProxyMemberListRow: View, Equatable {
                 }
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
         } else if let entry = row.chainedThrough {
             ClashRegionalFlag.label("\(row.shown(entry)) → \(row.shownName)", pointSize: 11, relativeTo: .caption2)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
         } else if let route = shownRoute {
@@ -1164,14 +1164,14 @@ struct ClashProxyMemberListRow: View, Equatable {
                     .truncationMode(.middle)
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .lineLimit(1)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(spokenKind + ", " + row.shown(route))
         } else {
             Text(clash: ClashProxyGroupKindName.text(for: row.type, locale: locale, otherwise: row.type.uppercased()))
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(1)
         }
     }
@@ -1206,7 +1206,7 @@ struct ClashProxyMemberListRow: View, Equatable {
                 .font(.body)
                  
                  
-                .foregroundStyle(canTest ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                .foregroundColor(canTest ? Color.tint : Color.secondary)
                 .accessibilityLabel("Test latency")
         case .measured(let milliseconds):
             Text(clash: .verbatim("\(milliseconds)ms"))
@@ -1216,7 +1216,7 @@ struct ClashProxyMemberListRow: View, Equatable {
                 .fixedSize()
                  
                  
-                .foregroundStyle(
+                .foregroundColor(
                     face.tier == .fast
                         ? Color.green
                         : face.tier == .slow ? .yellow : .orange
@@ -1369,7 +1369,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
         case .symbol(let symbol):
             icon(symbol)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         case .remote where !showsIconImages:
             EmptyView()
         case .remote:
@@ -1382,7 +1382,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                     cornerRadius: ClashTheme.Layout.proxyGroupIconCornerRadius,
                     style: .continuous
                 )
-                .fill(.quaternary)
+                .fill(Color(UIColor.quaternarySystemFill))
                 .frame(
                     width: ClashTheme.Layout.proxyGroupIconSize,
                     height: ClashTheme.Layout.proxyGroupIconSize
@@ -1506,13 +1506,13 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                         }
                     }
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     if group.isEmpty, let note = group.emptyNote {
                          
                          
                         Text(clash: .verbatim(note))
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("proxies.group.emptyNote.\(group.name)")
                     }
@@ -1642,7 +1642,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
             Text(clash: .verbatim("(\(milliseconds) ms)"))
                 .monospacedDigit()
                 .fixedSize()
-                .foregroundStyle(ClashProxyLatencyPalette.color(milliseconds))
+                .foregroundColor(ClashProxyLatencyPalette.color(milliseconds))
                 .accessibilityLabel("\(milliseconds)ms")
         }
     }
@@ -1661,7 +1661,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                     .frame(height: 44)
                     .contentShape(Rectangle().inset(by: -8))
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityIdentifier("proxies.unfix.\(group.name)")
         }
     }
@@ -1683,7 +1683,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                     .frame(minWidth: 28, minHeight: 44)
                     .contentShape(Rectangle().inset(by: -8))
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityLabel(Text(ClashCopy.key("Jump to Current Node")))
             .accessibilityIdentifier("proxies.locate.\(group.name)")
         }
@@ -1700,7 +1700,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                     .frame(minWidth: 28, minHeight: 44)
                     .contentShape(Rectangle().inset(by: -8))
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(CompatBorderlessButtonStyle())
             .accessibilityLabel(Text(ClashCopy.key("Policy Group Details")))
             .accessibilityIdentifier("proxies.group.info.\(group.name)")
         }
@@ -1732,7 +1732,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
             .frame(minWidth: 28, minHeight: 44)
             .contentShape(Rectangle().inset(by: -8))
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .disabled(!canTest)
         .accessibilityLabel("Test \(group.name)")
         .accessibilityIdentifier("proxies.testGroup.\(group.name)")
@@ -1753,12 +1753,12 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                     .font(.body)
                     .monospacedDigit()
                     .hidden()
-                    .overlay(alignment: .trailing) {
+                    .compatOverlay(alignment: .trailing) {
                         Text(clash: .verbatim(
                             group.memberCount > 999 ? "999+" : "\(group.memberCount)"
                         ))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .monospacedDigit()
                         .lineLimit(1)
                         .fixedSize()
@@ -1766,7 +1766,7 @@ struct ClashProxyGroupHeaderRow: View, Equatable {
                 if drawsDisclosure {
                     Image(systemName: isOpen ? "chevron.down" : "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
             }
             .frame(height: 44)
@@ -1880,7 +1880,7 @@ struct ClashGroupRefusalDetailView: View {
     private var sentence: some View {
         let text = Text(verbatim: detail.refusal.coreSentence ?? "")
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("proxies.refusal.detail.\(detail.group)")
 #if os(tvOS)

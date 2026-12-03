@@ -23,7 +23,7 @@ struct ConfigurationFailureView: View {
             ClashStatusMessage(text: failure.putBackTitle ?? .copy(failure.title), kind: .error)
             Text(clash: failure.displayMessage)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
              
              
@@ -38,7 +38,7 @@ struct ConfigurationFailureView: View {
             ) { _, line in
                 Text(verbatim: line)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("configuration.failure.hint")
             }
@@ -50,14 +50,14 @@ struct ConfigurationFailureView: View {
             ) { _, item in
                 Text(verbatim: ProfileSwitchFailureText.detailLine(item, locale: locale))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("configuration.failure.provider")
             }
             if failure.preservesLastKnownGood {
                 Text("The last known good configuration remains published.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             ForEach(actionButtons) { action in
@@ -68,14 +68,14 @@ struct ConfigurationFailureView: View {
                  
                  
                 Button { recover(action) } label: { Text(clash: .copy(action.title)) }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
                     .accessibilityIdentifier("configuration.failure.\(action.rawValue)")
             }
             if failure.recoveryActions.contains(.viewDiagnostics) {
                 DisclosureGroup("Safe diagnostics") {
                     Text(failure.diagnosticCode)
                         .font(.caption.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .textSelection(.enabled)
                         .accessibilityIdentifier("configuration.failure.diagnostic")
                     Button {
@@ -86,7 +86,7 @@ struct ConfigurationFailureView: View {
                             systemImage: ClashSymbol.docOnDoc.name
                         )
                     }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(CompatBorderlessButtonStyle())
                     .accessibilityIdentifier("configuration.failure.copy-diagnostic")
                 }
             }

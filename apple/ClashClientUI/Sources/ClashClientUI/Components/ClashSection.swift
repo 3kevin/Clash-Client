@@ -94,7 +94,7 @@ public struct ClashSection<Content: View, Footer: View>: View {
                 }
                 footer
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         } else {
             Section {
@@ -172,7 +172,7 @@ private struct ClashSectionTitle: View {
              
             Text(ClashCopy.key(title))
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
                  
                  
                 .textCase(nil)

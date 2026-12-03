@@ -36,7 +36,7 @@ struct ClashMacGroupExcludesPage: View {
                 .onSubmit { Task { await model.submitPattern() } }
                 .accessibilityIdentifier("configuration.group.excludes.pattern")
                 if let refusal = model.refusal {
-                    Text(clash: refusal).font(.footnote).foregroundStyle(.red)
+                    Text(clash: refusal).font(.footnote).foregroundColor(.red)
                         .accessibilityIdentifier("configuration.group.excludes.pattern.refusal")
                 }
                 Button { Task { await model.addInfoNodes() } } label: { Text(clash: .copy("Leave Out Info Nodes")) }
@@ -61,10 +61,10 @@ struct ClashMacGroupExcludesPage: View {
                 if let summary = typesCopy?.summary { Text(verbatim: summary) }
             }
             if let failure = model.failure {
-                Section { Text(verbatim: failure).foregroundStyle(.orange) }
+                Section { Text(verbatim: failure).foregroundColor(.orange) }
             }
         }
-        .formStyle(.grouped)
+        Color.grouped
         .navigationTitle(Text(verbatim: ConfigurationGroupExcludes.title(fieldCopy, locale: locale)))
          
          

@@ -151,16 +151,16 @@ struct ClashTVExternalControllerScreen: View {
          
          
         .alert("Make a New Secret?", isPresented: $asksForNewSecret) {
-            Button("Make New Secret", role: .destructive) { makeNewSecret() }
-            Button("Cancel", role: .cancel) {}
+            Button("Make New Secret") { makeNewSecret() }
+            Button("Cancel") {}
         } message: {
             Text("Programs using the current secret stop working until they get the new one.")
         }
          
          
         .alert("Make a New Certificate?", isPresented: $asksForNewCertificate) {
-            Button("Make New Certificate", role: .destructive) { makeNewCertificate() }
-            Button("Cancel", role: .cancel) {}
+            Button("Make New Certificate") { makeNewCertificate() }
+            Button("Cancel") {}
         } message: {
             Text("Devices that trusted the current fingerprint must confirm the new one before they can connect again.")
         }
@@ -179,19 +179,19 @@ struct ClashTVExternalControllerScreen: View {
         VStack(alignment: .leading, spacing: 20) {
             Text("Lets clash-cli on a Mac control Clash on this Apple TV over the local network.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if settings.mode == .localNetwork {
                 if let line = Self.statusLine(status, tunnelBehind: tunnelBehind) {
                     Text(clash: line.text)
                         .font(.body)
-                        .foregroundStyle(line.failed ? Color.red : Color.secondary)
+                        .foregroundColor(line.failed ? Color.red : Color.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("tvos.externalController.status")
                 }
                 labeled("Address") {
                     if addresses.isEmpty {
-                        Text("Join a Wi-Fi or wired network to be reached.").font(.body).foregroundStyle(.secondary)
+                        Text("Join a Wi-Fi or wired network to be reached.").font(.body).foregroundColor(.secondary)
                     }
                     ForEach(ClashRemoteControlPresentation.addressLines(for: settings, hosts: addresses), id: \.self) { line in
                         Text(verbatim: line).font(.title3.monospaced())
@@ -211,11 +211,11 @@ struct ClashTVExternalControllerScreen: View {
                 }
                 Text("On a Mac, give clash-cli this address and secret. The first time, it shows the certificate fingerprint: check it matches the one above.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("While this is on, the configuration’s own controller address and secret are not used.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
@@ -224,7 +224,7 @@ struct ClashTVExternalControllerScreen: View {
 
     private func labeled<Content: View>(_ title: LocalizedStringKey, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).textCase(.uppercase).foregroundStyle(.secondary)
+            Text(title).font(.caption).textCase(.uppercase).foregroundColor(.secondary)
             content()
         }
     }

@@ -60,7 +60,7 @@ struct ClashMenuHoverHighlight: ViewModifier {
             .padding(.vertical, 3)
             .background(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(hovering ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear))
+                    .fill(hovering ? Color(UIColor.quaternarySystemFill) : Color.clear)
             )
             .onHover { hovering = $0 }
     }

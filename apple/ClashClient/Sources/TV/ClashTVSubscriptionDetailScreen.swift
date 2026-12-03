@@ -113,11 +113,11 @@ struct ClashTVSubscriptionDetailScreen: View {
             explanation
         }
         .alert(Self.removeQuestion, isPresented: $asksToRemove) {
-            Button(Verb.remove.title, role: .destructive) {
+            Button(Verb.remove.title) {
                 store.remove(id)
                 onDone()
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: {
             Text(Self.removeMessage(title: subscription?.title ?? ""))
         }
@@ -177,7 +177,7 @@ struct ClashTVSubscriptionDetailScreen: View {
             Text(title)
             Spacer()
             Text(value)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
         }
     }
 
@@ -212,7 +212,7 @@ struct ClashTVSubscriptionDetailScreen: View {
             Text("Profile")
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             if let subscription {
                 Text(subscription.title)
                     .font(.title2)
@@ -220,19 +220,19 @@ struct ClashTVSubscriptionDetailScreen: View {
                  
                 Text(subscription.displayURL.absoluteString)
                     .font(.body.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text(Self.status(isCurrent: isCurrent))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text(ClashTVSubscriptionUpdatedWords.text(updatedAt: subscription.updatedAt))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("tvos.subscription.updated")
                  
                  
                 Text(Self.scriptLine(for: subscription))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .accessibilityIdentifier("tvos.subscription.script")
                 if let updateFailure {
                      
@@ -240,7 +240,7 @@ struct ClashTVSubscriptionDetailScreen: View {
                      
                     Text(Self.updateFailure(updateFailure))
                         .font(.body)
-                        .foregroundStyle(.orange)
+                        .foregroundColor(.orange)
                         .accessibilityIdentifier("tvos.subscription.updateFailure")
                 }
                 if let shown = Self.feedbackToDraw(feedback, statusShowsFailure: updateFailure != nil) {
@@ -249,7 +249,7 @@ struct ClashTVSubscriptionDetailScreen: View {
             } else {
                 Text("This profile is no longer on this Apple TV.")
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer(minLength: 0)
         }

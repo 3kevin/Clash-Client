@@ -238,7 +238,7 @@ public struct ClashModulesView<AddModule: View, QuickAdd: View>: View {
                         Text("Certificate")
                         Spacer(minLength: ClashTheme.Spacing.compact)
                         Text(clash: certificate.state.rowValue)
-                            .foregroundStyle(certificate.state == .ready ? Color.secondary : Color.orange)
+                            .foregroundColor(certificate.state == .ready ? Color.secondary : Color.orange)
                             .multilineTextAlignment(.trailing)
                     }
                 }
@@ -307,16 +307,16 @@ public struct ClashModulesView<AddModule: View, QuickAdd: View>: View {
     private func noticeLabel(_ notice: ClashModulesSnapshot.Notice, isButton: Bool = false) -> some View {
         Label {
             Text(clash: notice.text)
-                .foregroundStyle(isButton ? AnyShapeStyle(.tint) : AnyShapeStyle(notice.tone == .onHold ? Color.secondary : Color.primary))
+                .foregroundColor(isButton ? Color.tint : notice.tone == .onHold ? Color.secondary : Color.primary)
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
              
             if notice.tone == .onHold {
                 Image(systemName: ClashSymbol.pauseCircleFill.rawValue)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             } else {
                 Image(systemName: ClashSymbol.exclamationmarkTriangleFill.rawValue)
-                    .foregroundStyle(Color.orange)
+                    .foregroundColor(Color.orange)
             }
         }
     }
@@ -475,7 +475,7 @@ public struct ClashModulesView<AddModule: View, QuickAdd: View>: View {
                 }
                 .accessibilityIdentifier("modules.module.copy-link")
             }
-            Button(role: .destructive) {
+            Button {
                 pendingDeletion = row
             } label: {
                 Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
@@ -525,7 +525,7 @@ public struct ClashModulesView<AddModule: View, QuickAdd: View>: View {
         }
         Divider()
          
-        Button(role: .destructive) {
+        Button {
             pendingDeletion = row
         } label: {
             Text("Delete")
@@ -548,14 +548,14 @@ public struct ClashModulesView<AddModule: View, QuickAdd: View>: View {
                 .truncationMode(.tail)
             Text(verbatim: [path, Self.entriesLine(row, locale: locale)].compactMap { $0 }.joined(separator: " · "))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .lineLimit(wraps ? nil : 1)
                 .truncationMode(.middle)
              
             if row.failure != nil {
                 Text("Update failed")
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundColor(.red)
             }
         }
     }
@@ -567,7 +567,7 @@ public struct ClashModulesView<AddModule: View, QuickAdd: View>: View {
             Image(systemName: ClashSymbol.infoCircle.rawValue)
                 .imageScale(.large)
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(CompatBorderlessButtonStyle())
         .accessibilityLabel(Text("Details"))
         .accessibilityIdentifier("modules.module.info.\(row.id)")
     }
@@ -673,7 +673,7 @@ struct ClashModulesSwitchStyle: ViewModifier {
 struct ClashModulesFormStyle: ViewModifier {
     func body(content: Content) -> some View {
 #if os(macOS)
-        content.formStyle(.grouped).modifier(ClashMacHardTopEdge())
+        contentColor.grouped.modifier(ClashMacHardTopEdge())
 #else
         content
 #endif

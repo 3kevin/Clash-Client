@@ -225,12 +225,12 @@ struct ConfigurationGroupExcludesPage: View {
                 TextField(text: $model.pattern, prompt: patternCopy?.example.map { Text(verbatim: $0) }) {
                     Text(verbatim: ConfigurationGroupExcludes.title(fieldCopy, locale: locale))
                 }
-                .textInputAutocapitalization(.never)
+                Color.never
                 .autocorrectionDisabled()
                 .onSubmit { Task { await model.submitPattern() } }
                 .accessibilityIdentifier("configuration.group.excludes.pattern")
                 if let refusal = model.refusal {
-                    Text(clash: refusal).font(.footnote).foregroundStyle(.red)
+                    Text(clash: refusal).font(.footnote).foregroundColor(.red)
                         .accessibilityIdentifier("configuration.group.excludes.pattern.refusal")
                 }
                 Button { Task { await model.addInfoNodes() } } label: { Text(clash: .copy("Leave Out Info Nodes")) }
@@ -264,7 +264,7 @@ struct ConfigurationGroupExcludesPage: View {
             }
             .disabled(reading)
             if let failure = model.failure {
-                Section { Text(verbatim: failure).foregroundStyle(.orange) }
+                Section { Text(verbatim: failure).foregroundColor(.orange) }
             }
             if let schemeNote {
                 Section {} footer: { Text(verbatim: schemeNote) }

@@ -199,7 +199,7 @@ public struct ClashTowerRulesLibraryView: View {
         let schemes = self.schemes
         return ScrollViewReader { scroller in
             ClashConfigurationLibraryList(palette: palette, accessibilityIdentifier: "configuration.library.rules.content") {
-                if updateAll == nil, let error { Text(verbatim: error).foregroundStyle(.orange) }
+                if updateAll == nil, let error { Text(verbatim: error).foregroundColor(.orange) }
                 ForEach(ClashConfigurationRuleLibrarySection.allCases, id: \.self) { group in
                     let items = schemes.filter { group.contains($0, library: library) }
                     let entries = Self.sectionEntries(group, collections: collections, schemes: schemes, library: library)
@@ -290,7 +290,7 @@ public struct ClashTowerRulesLibraryView: View {
                 sayRun(scroller)
             }
         }
-        .overlay {
+        .compatOverlay {
             if busy && schemes.isEmpty { ProgressView().allowsHitTesting(false) }
         }
         .modifier(ClashLibraryTabTitle(isCenterSection: isCenterSection, standalone: pageTitle ?? .copy("Manage Rule Schemes")))
@@ -484,7 +484,7 @@ public struct ClashTowerRulesLibraryView: View {
                     Label { Text("View Details") } icon: { Image(systemName: ClashSymbol.infoCircle.rawValue) }
                 }
                 if !bundled(scheme) {
-                    Button(role: .destructive) { if deletionUndoable { delete(scheme.id) } else { deleting = scheme } } label: {
+                    Button { if deletionUndoable { delete(scheme.id) } else { deleting = scheme } } label: {
                         Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
                     }
                 }
@@ -511,7 +511,7 @@ public struct ClashTowerRulesLibraryView: View {
                     .accessibilityIdentifier("configuration.rules.library.source.copy-link")
                 }
                 if deletable {
-                    Button(role: .destructive) { if deletionUndoable { deleteSource?(source.id) } else { deletingSource = source } } label: {
+                    Button { if deletionUndoable { deleteSource?(source.id) } else { deletingSource = source } } label: {
                         Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
                     }
                 }
@@ -1194,7 +1194,7 @@ public struct ClashTowerRuleCustomizationView: View {
                 Button {
                     var transaction = Transaction(); transaction.disablesAnimations = true
                     withTransaction(transaction) { reordering.toggle() }
-                } label: { ClashActionProgressLabel(.copy(reordering ? "Done" : "Edit"), isBusy: busy && pushed) }.foregroundStyle(.tint).disabled(busy)
+                } label: { ClashActionProgressLabel(.copy(reordering ? "Done" : "Edit"), isBusy: busy && pushed) }.foregroundColor(Color.accentColor).disabled(busy)
             } else {
                  
                  
@@ -1211,7 +1211,7 @@ public struct ClashTowerRuleCustomizationView: View {
         if !pushed, !reordering, !reorderingAList {
              
              
-            Button { if hasUnsavedChanges { persist(draft, then: close) } else { close() } } label: { ClashActionProgressLabel(.copy("Done"), isBusy: busy) }.foregroundStyle(.tint).disabled(busy || !loadingRuleSets.isEmpty)
+            Button { if hasUnsavedChanges { persist(draft, then: close) } else { close() } } label: { ClashActionProgressLabel(.copy("Done"), isBusy: busy) }.foregroundColor(Color.accentColor).disabled(busy || !loadingRuleSets.isEmpty)
         }
     }
     private func shows(_ part: ClashTowerRuleFocus) -> Bool { focus == .all || focus == part }
@@ -1251,18 +1251,18 @@ public struct ClashTowerRuleCustomizationView: View {
             if emojis {
                 ClashTowerGroupIconView(icon: ClashTowerGroupIcon.read(group.document), size: ClashTheme.Layout.proxyGroupIconSize) {
                     if let symbol = emoji(group.name) { Text(verbatim: symbol).font(.title3) }
-                    else { Image(systemName: "rectangle.3.group").font(.body).foregroundStyle(.secondary) }
+                    else { Image(systemName: "rectangle.3.group").font(.body).foregroundColor(.secondary) }
                 }.frame(width: 28, height: 28)
                     .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 7))
                     .accessibilityIdentifier("configuration.rules.group.row.icon")
             }
-            Text(verbatim: displayName(group.name)).foregroundStyle(Color.primary)
+            Text(verbatim: displayName(group.name)).foregroundColor(Color.primary)
                 .lineLimit(1).truncationMode(.tail).layoutPriority(1)
             Spacer(minLength: 12)
-            Text(clash: summary(group)).font(.subheadline).foregroundStyle(Color.secondary)
+            Text(clash: summary(group)).font(.subheadline).foregroundColor(Color.secondary)
                 .lineLimit(1).truncationMode(.middle).frame(maxWidth: 140, alignment: .trailing)
             if groupPage == nil {
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right").font(.caption).foregroundColor(Color(UIColor.tertiaryLabel))
             }
         }.frame(minHeight: 36).contentShape(Rectangle())
     }
@@ -1315,9 +1315,9 @@ public struct ClashTowerRuleCustomizationView: View {
                         Button("Save as New Scheme") { modal = .copy }
                         if !readOnly {
                             Divider()
-                            Button("Restore Initial Rules", role: .destructive) { confirmsReset = true }
+                            Button("Restore Initial Rules") { confirmsReset = true }
                         }
-                    } label: { Label("More", systemImage: "ellipsis").foregroundStyle(.tint) }.disabled(busy)
+                    } label: { Label("More", systemImage: "ellipsis").foregroundColor(Color.accentColor) }.disabled(busy)
                 }
             }
             ToolbarItemGroup(placement: .confirmationAction) {
@@ -1382,11 +1382,11 @@ public struct ClashTowerRuleCustomizationView: View {
             }.environment(\.clashProductModalDismiss, { modal = nil })
         }
         .alert("Restore Initial Rules?", isPresented: $confirmsReset) {
-            Button("Restore Initial Rules", role: .destructive) {
+            Button("Restore Initial Rules") {
                 let source = resetDocument
                 mutate { snapshot in var value = snapshot; try value.replaceContents(OrderedJSON.parse(source)); return value }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: { Text("Removes the rules, renames and reordering added after the scheme was created. My Rule Sets stay.") }
          
         .clashTextFieldAlert("Rename", isPresented: $renaming, text: $renameText,
@@ -1420,10 +1420,10 @@ public struct ClashTowerRuleCustomizationView: View {
              
             page.safeAreaInset(edge: .bottom, spacing: 0) {
                 if let error {
-                    Text(verbatim: error).font(.footnote).foregroundStyle(.orange)
+                    Text(verbatim: error).font(.footnote).foregroundColor(.orange)
                         .frame(maxWidth: .infinity, alignment: .leading).padding()
                 } else if let notice {
-                    Text(clash: notice).font(.footnote).foregroundStyle(.secondary)
+                    Text(clash: notice).font(.footnote).foregroundColor(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading).padding()
                 }
             }
@@ -1469,9 +1469,9 @@ public struct ClashTowerRuleCustomizationView: View {
      
     private var listPage: some View {
         List {
-            if let error { Text(verbatim: error).foregroundStyle(.orange) }
+            if let error { Text(verbatim: error).foregroundColor(.orange) }
             if let notice {
-                Text(clash: notice).font(.footnote).foregroundStyle(.secondary)
+                Text(clash: notice).font(.footnote).foregroundColor(.secondary)
                     .accessibilityIdentifier("configuration.rules.saved-as-own")
             }
              
@@ -1516,7 +1516,7 @@ public struct ClashTowerRuleCustomizationView: View {
                             Button { groupID = group.id; modal = .identity } label: {
                                 Label { Text("Edit Name and Icon") } icon: { Image(systemName: ClashSymbol.pencil.rawValue) }
                             }
-                            Button(role: .destructive) { deleteGroup(group.id) } label: {
+                            Button { deleteGroup(group.id) } label: {
                                 Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
                             }
                         }
@@ -1567,7 +1567,7 @@ public struct ClashTowerRuleCustomizationView: View {
                         Button { toggleCatalog(entry) } label: {
                             HStack(spacing: 12) {
                                 Text(entry.emoji).font(.title3).frame(width: 36, height: 36).background(.tint.opacity(0.11), in: RoundedRectangle(cornerRadius: 10))
-                                VStack(alignment: .leading, spacing: 3) { Text(verbatim: entry.name).font(.body).foregroundStyle(.primary); Text(verbatim: entry.provider.displayName + " · " + route(entry.defaultRoute)).font(.caption).foregroundStyle(.secondary) }
+                                VStack(alignment: .leading, spacing: 3) { Text(verbatim: entry.name).font(.body).foregroundColor(.primary); Text(verbatim: entry.provider.displayName + " · " + route(entry.defaultRoute)).font(.caption).foregroundColor(.secondary) }
                                 Spacer(minLength: 8)
                                 mark(installedRuleSets.contains("catalog-" + entry.id),
                                      loading: loadingRuleSets.contains("catalog-" + entry.id))
@@ -1575,7 +1575,7 @@ public struct ClashTowerRuleCustomizationView: View {
                         }.buttonStyle(.plain).listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                         .accessibilityIdentifier("configuration.rules.catalog.toggle.\(entry.id)")
                     }
-                    if entries.isEmpty { Text("No results").foregroundStyle(.secondary) }
+                    if entries.isEmpty { Text("No results").foregroundColor(.secondary) }
                 } header: {
                     HStack(alignment: .firstTextBaseline) {
                         Text("Online Rule Library")
@@ -1595,14 +1595,14 @@ public struct ClashTowerRuleCustomizationView: View {
             if insideProductModal {
                  
                  
-                Section("More") {
+                Section(header: Text("More")) {
                     Toggle("Show Group Icons", isOn: $emojis).accessibilityIdentifier("configuration.rules.emojis")
                     if !readOnly {
                         Button("Edit Rules Source") { modal = .manual }
                     }
                     Button("Save as New Scheme") { modal = .copy }
                     if !readOnly {
-                        Button("Restore Initial Rules", role: .destructive) { confirmsReset = true }
+                        Button("Restore Initial Rules") { confirmsReset = true }
                     }
                 }.disabled(busy)
             }
@@ -1636,12 +1636,12 @@ public struct ClashTowerRuleCustomizationView: View {
     private var localRuleSetsSection: some View {
             Section {
                 Button { localID = nil; open(.local) } label: {
-                    Label { VStack(alignment: .leading, spacing: 3) { Text("New Rule Set").font(.body).foregroundStyle(.primary); Text("Add manually or use a rule set link").font(.caption).foregroundStyle(Color.secondary) } } icon: { Image(systemName: "text.badge.plus").foregroundStyle(.primary) }
+                    Label { VStack(alignment: .leading, spacing: 3) { Text("New Rule Set").font(.body).foregroundColor(.primary); Text("Add manually or use a rule set link").font(.caption).foregroundColor(Color.secondary) } } icon: { Image(systemName: "text.badge.plus").foregroundColor(.primary) }
                 }.buttonStyle(.plain)
                 ForEach(localSets.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }) { item in
                     HStack(spacing: 12) {
                         Button { localID = item.id; open(.local) } label: {
-                            HStack { Text("🧩").font(.title3); VStack(alignment: .leading, spacing: 3) { Text(verbatim: item.name).foregroundStyle(.primary); Text(clash: .format("Local · %@ rules", [String(item.ruleCount)])).font(.caption).foregroundStyle(.secondary) }; Spacer() }.contentShape(Rectangle())
+                            HStack { Text("🧩").font(.title3); VStack(alignment: .leading, spacing: 3) { Text(verbatim: item.name).foregroundColor(.primary); Text(clash: .format("Local · %@ rules", [String(item.ruleCount)])).font(.caption).foregroundColor(.secondary) }; Spacer() }.contentShape(Rectangle())
                         }.buttonStyle(.plain)
                         Button { toggleLocal(item) } label: {
                             mark(installedRuleSets.contains("local-" + item.id), loading: false)
@@ -1653,7 +1653,7 @@ public struct ClashTowerRuleCustomizationView: View {
                         }
                          
                          
-                        Button(role: .destructive) { deletingLocal = item } label: {
+                        Button { deletingLocal = item } label: {
                             Label { Text("Delete") } icon: { Image(systemName: ClashSymbol.trash.rawValue) }
                         }
                     }
@@ -1673,7 +1673,7 @@ public struct ClashTowerRuleCustomizationView: View {
         } else {
             Image(systemName: selected ? "minus.circle" : "plus.circle")
                 .font(.title3)
-                .foregroundStyle(selected ? Color.red : .accentColor)
+                .foregroundColor(selected ? Color.red : .accentColor)
                 .frame(width: ClashTheme.Control.minimumHitTarget, height: ClashTheme.Control.minimumHitTarget)
                 .contentShape(Rectangle())
                 .accessibilityLabel(Text(ClashCopy.key(selected ? "Remove from Current Rules" : "Add to Current Rules")))
@@ -2104,7 +2104,7 @@ private struct ClashTowerNameEditor: View {
         Task { @MainActor in defer { busy = false }; do { try await save(name); completion(true) } catch { self.error = ClashTowerRulesErrorText.describe(error); completion(false) } }
     }
     var body: some View {
-        Form { Section("Scheme Name") { TextField("Name", text: $name).accessibilityIdentifier("configuration.rules.copy.name") }; if let error { Text(verbatim: error).foregroundStyle(.orange) } }
+        Form { Section(header: Text("Scheme Name")) { TextField("Name", text: $name).accessibilityIdentifier("configuration.rules.copy.name") }; if let error { Text(verbatim: error).foregroundColor(.orange) } }
             .clashPageTitle(.copy(title)).disabled(busy)
             .clashToolbarUnlessInPanel {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: close) }
@@ -2215,7 +2215,7 @@ public struct ClashTowerLocalRuleEditor: View {
                          
                          
                         Text("No rules yet. Tap Add Rule and build them one at a time. The policy chosen below applies to all of them.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("configuration.rules.set.empty")
                     }
@@ -2241,15 +2241,15 @@ public struct ClashTowerLocalRuleEditor: View {
             Section {
                 Button { pickingPolicy = true } label: {
                     HStack {
-                        Text("Policy").foregroundStyle(.primary)
+                        Text("Policy").foregroundColor(.primary)
                         Spacer()
-                        Text(verbatim: policy).foregroundStyle(.secondary).lineLimit(1)
-                        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: policy).foregroundColor(.secondary).lineLimit(1)
+                        Image(systemName: "chevron.right").font(.footnote).foregroundColor(.secondary)
                     }.contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityIdentifier("configuration.rules.set.policy")
             } footer: { Text("Traffic matching these rules goes to this policy. Saving adds the rule set to the current rules.") }
             }
-            if let error { Text(verbatim: error).foregroundStyle(.orange) }
+            if let error { Text(verbatim: error).foregroundColor(.orange) }
         }.disabled(busy).clashPageTitle(.copy(value == nil ? "New Rule Set" : "Edit Rule Set"))
             .clashToolbarUnlessInPanel {
                 ToolbarItem(placement: .cancellationAction) {
@@ -2280,7 +2280,7 @@ public struct ClashTowerLocalRuleEditor: View {
                     ClashModalActionBar(primaryTitle: confirmTitle, primaryDisabled: !ready, isBusy: busy, onPrimary: { commit() })
                 }
             }
-            .background {
+            .compatBackground {
                 ClashRoutedViewDestination(isPresented: $pickingPolicy) {
                     ClashRulePolicyPickerView(
                         title: "Select Policy",
@@ -2434,11 +2434,11 @@ public struct ClashTowerGroupIconView<Fallback: View>: View {
         case .emoji(let value)?:
             Text(verbatim: value).font(.title3)
         case .symbol(let symbol)?:
-            Image(systemName: symbol.drawableName).font(.body).foregroundStyle(.secondary)
+            Image(systemName: symbol.drawableName).font(.body).foregroundColor(.secondary)
         case .image(let address)?:
             ProxyGroupIconView(address: address, size: size, connected: true) {
                 RoundedRectangle(cornerRadius: ClashTheme.Layout.proxyGroupIconCornerRadius, style: .continuous)
-                    .fill(.quaternary)
+                    .fill(Color(UIColor.quaternarySystemFill))
                     .frame(width: size, height: size)
                     .accessibilityHidden(true)
             }
@@ -2458,12 +2458,12 @@ public struct ClashTowerGroupIconEchoRow: View {
         if let echo = ClashTowerGroupIconEcho.of(icon) {
             HStack {
                 Text(LocalizedStringKey(echo.label))
-                    .foregroundStyle(echo == .nothingDraws ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
+                    .foregroundColor(echo == .nothingDraws ? Color.secondary : Color.primary)
                 Spacer(minLength: 8)
                 switch echo {
-                case .emoji(let emoji): Text(verbatim: emoji).foregroundStyle(.secondary)
-                case .symbol(let symbol): Image(systemName: symbol.drawableName).foregroundStyle(.secondary)
-                case .image(let host): Text(verbatim: host).foregroundStyle(.secondary)
+                case .emoji(let emoji): Text(verbatim: emoji).foregroundColor(.secondary)
+                case .symbol(let symbol): Image(systemName: symbol.drawableName).foregroundColor(.secondary)
+                case .image(let host): Text(verbatim: host).foregroundColor(.secondary)
                 case .nothingDraws: EmptyView()
                 }
             }
@@ -2706,7 +2706,7 @@ private struct ClashTowerInlineRules: View {
                 move(offsets, destination)
             })
             if searching && results.query != current.query { ProgressView("Searching…") }
-            else if !searching && visible.isEmpty { Text("No results").foregroundStyle(.secondary) }
+            else if !searching && visible.isEmpty { Text("No results").foregroundColor(.secondary) }
             if let addRule, current.query.isEmpty {
                 ClashAddRow(Text(clash: .copy("Add Rule"))) { addRule() }
                     .accessibilityIdentifier("configuration.rules.rule.add")
@@ -2817,11 +2817,11 @@ struct ClashLibraryUpdateBar: View {
                 ProgressView().controlSize(.small)
             } else {
                 Image(systemName: (failed ? ClashSymbol.exclamationmarkTriangleFill : .checkmarkCircleFill).rawValue)
-                    .foregroundStyle(failed ? Color.orange : Color.green)
+                    .foregroundColor(failed ? Color.orange : Color.green)
                     .accessibilityHidden(true)
             }
             Text(verbatim: progress ?? status ?? "")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundColor(.secondary)
                 .lineLimit(2).truncationMode(.middle)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("configuration.library.rules.update-bar.text")
@@ -2829,7 +2829,7 @@ struct ClashLibraryUpdateBar: View {
                 Button(action: details) {
                     Text("Details").frame(minHeight: ClashTheme.Control.minimumHitTarget).contentShape(Rectangle())
                 }
-                .font(.footnote).buttonStyle(.borderless)
+                .font(.footnote).buttonStyle(CompatBorderlessButtonStyle())
                 .accessibilityIdentifier("configuration.library.rules.update-bar.details")
             }
             if let dismiss {
@@ -2838,7 +2838,7 @@ struct ClashLibraryUpdateBar: View {
                         .frame(minWidth: ClashTheme.Control.minimumHitTarget, minHeight: ClashTheme.Control.minimumHitTarget)
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.borderless).foregroundStyle(.secondary)
+                .buttonStyle(CompatBorderlessButtonStyle()).foregroundColor(.secondary)
                 .accessibilityLabel(ClashCopy.key("Dismiss"))
                 .accessibilityIdentifier("configuration.library.rules.update-bar.dismiss")
             }
@@ -2847,9 +2847,9 @@ struct ClashLibraryUpdateBar: View {
         .transaction { $0.animation = nil }
         .padding(.leading, 20).padding(.trailing, 8)
         .frame(maxWidth: .infinity, minHeight: 44)
-        .background(alignment: .top) {
+        .compatBackground(alignment: .top) {
             ZStack(alignment: .top) {
-                Rectangle().fill(.bar)
+                Rectangle().fill(Color(UIColor.systemBackground))
                 Divider()
             }
              

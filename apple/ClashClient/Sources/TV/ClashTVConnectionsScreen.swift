@@ -111,18 +111,18 @@ struct ClashTVConnectionsScreen: View {
                 Text(state.observations.connections.hasRuntimeSample ? Self.header(count: rows.count) : String(localized: "Connections"))
                     .font(.caption)
                     .textCase(.uppercase)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 ClashTVObservationNote(observation: state.observations.connections)
                 List {
                     if state.isConnected && !state.observations.connections.hasRuntimeSample {
-                        Text(verbatim: "—").foregroundStyle(.secondary)
+                        Text(verbatim: "—").foregroundColor(.secondary)
                     } else if let vacancy = Self.vacancy(connections: state.connections, kind: kind, isConnected: state.isConnected) {
                          
                          
                          
                          
                         Text(vacancy)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     ForEach(rows) { connection in
                         Button {
@@ -153,7 +153,7 @@ struct ClashTVConnectionsScreen: View {
 
     private var filters: some View {
         List {
-            Section("Live") {
+            Section(header: Text("Live")) {
                 ForEach(Filter.allCases, id: \.self) { candidate in
                     let count = Self.rows(state.connections, kind: candidate).count
                     Button {
@@ -177,7 +177,7 @@ struct ClashTVConnectionsScreen: View {
         return HStack(spacing: 20) {
             Text(connection.rule.isEmpty ? "—" : connection.rule)
                 .font(.caption.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .frame(minWidth: 180, alignment: .leading)
             Text(connection.destination)
                 .font(.body)
@@ -186,7 +186,7 @@ struct ClashTVConnectionsScreen: View {
             Spacer(minLength: 20)
             Text(Self.trailing(for: connection))
                 .font(.body)
-                .foregroundStyle(rejected ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+                .foregroundColor(rejected ? Color.red : Color.secondary)
                 .lineLimit(1)
         }
     }

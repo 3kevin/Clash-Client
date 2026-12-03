@@ -80,7 +80,7 @@ struct ConfigurationNotApplyingLabel: View {
 
     var body: some View {
         Text(clash: ConfigurationValueWords.notApplyingRow(count: count, device: ConfigurationDevice.name, locale: locale))
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
     }
 }
 
@@ -103,9 +103,9 @@ struct ConfigurationSettingsNotApplyingView: View {
                          
                         Text(verbatim: fieldCopy.title(for: item.field, key: item.title, locale: locale))
                         Text(clash: ConfigurationValueWords.categoryLine(for: item.decision, device: ConfigurationDevice.name))
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundColor(.secondary)
                         if let words = fieldCopy.platformWords(for: item.field, locale: locale) {
-                            Text(verbatim: words).font(.caption).foregroundStyle(.tertiary)
+                            Text(verbatim: words).font(.caption).foregroundColor(Color(UIColor.tertiaryLabel))
                         }
                     }
                     .accessibilityElement(children: .combine)

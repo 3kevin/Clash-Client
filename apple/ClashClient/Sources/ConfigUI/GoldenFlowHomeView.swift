@@ -715,7 +715,7 @@ struct GoldenFlowHomeAdapter: View {
             if refusal.offersNodeChoice {
                 Button("Choose Node") { openGlobalToChooseANode() }
             }
-            Button("OK", role: .cancel) {}
+            Button("OK") {}
         } message: { refusal in
             Text(clash: refusal.message)
         }
@@ -732,7 +732,7 @@ struct GoldenFlowHomeAdapter: View {
         ) { question in
             Button("Choose Node") { openGlobalToChooseANode() }
             Button("Switch Anyway") { switchToGlobalOverDirect(question) }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel") {}
         } message: { question in
             Text(clash: .copy(ClashTunnelOutboundMode.questionKey(question.exit)))
         }

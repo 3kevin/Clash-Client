@@ -58,10 +58,10 @@ struct ProxyTypeMacRow: View {
              
             HStack(spacing: ClashTheme.Spacing.compact) {
                 Text(displayName)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Image(systemName: ClashSymbol.chevronUpChevronDown.name)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)

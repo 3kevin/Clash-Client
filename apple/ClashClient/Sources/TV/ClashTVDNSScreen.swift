@@ -83,13 +83,13 @@ struct ClashTVDNSScreen: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(explained.kernelKey)
                     .font(.caption.monospaced())
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                 Text(explained.explanation)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 Text(Self.explanation)
                     .font(.body)
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color(UIColor.tertiaryLabel))
                     .padding(.top, 8)
                 Spacer(minLength: 0)
             }

@@ -25,7 +25,7 @@ public struct ClashIconWell<Icon: View>: View {
 
     public var body: some View {
         icon
-            .foregroundStyle(.white)
+            .foregroundColor(.white)
             .frame(width: size, height: size)
             .background(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)

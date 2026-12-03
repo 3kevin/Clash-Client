@@ -202,7 +202,7 @@ struct ClashTVHomeView: View {
                  
                 Text(presentation.statusLine)
                     .accessibilityIdentifier("tvos.home.status")
-                    .foregroundStyle(Self.tone(presentation.tone))
+                    .foregroundColor(Self.tone(presentation.tone))
                      
                      
                      
@@ -211,12 +211,12 @@ struct ClashTVHomeView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                 ForEach(ClashTVHomePresentation.readFailures(state), id: \.self) { message in
-                    Text(verbatim: message).font(.caption).foregroundStyle(.secondary)
+                    Text(verbatim: message).font(.caption).foregroundColor(.secondary)
                 }
             }
 
             if isConnected {
-                Section("Throughput") {
+                Section(header: Text("Throughput")) {
                      
                      
                     LabeledContent("Download", value: state.observations.traffic.value(ClashTVHomePresentation.throughput(state.downloadBytesPerSecond, unit: throughputUnit)))
@@ -224,7 +224,7 @@ struct ClashTVHomeView: View {
                 }
             }
 
-            Section("Using") {
+            Section(header: Text("Using")) {
                  
                  
                 Button { showsOutboundMode = true } label: {
@@ -309,10 +309,10 @@ struct ClashTVHomeView: View {
             Text(explained.label)
                 .font(.caption)
                 .textCase(.uppercase)
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
             Text(explained == .node ? ClashTVHomePresentation.nodeExplanation(mode: state.outboundMode) : explained.detail)
                 .font(.title3)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -87,7 +87,7 @@ private struct ClashModuleEntryButton: View {
             return AnyView(
                 Button(action: action) { label }
                     .buttonStyle(.glass)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
             )
         }
         return AnyView(quiet)
@@ -108,7 +108,7 @@ private struct ClashModuleEntryButton: View {
                 )
         }
         .buttonStyle(.plain)
-        .foregroundStyle(.primary)
+        .foregroundColor(.primary)
     }
 
     private var label: some View {

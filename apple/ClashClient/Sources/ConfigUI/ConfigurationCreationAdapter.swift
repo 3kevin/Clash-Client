@@ -84,7 +84,7 @@ struct ConfigurationCreationAdapter: View {
                     ClashOpeningCancelButton()
                 }
             }
-            .clashProductModal(item: $importKind, role: .page) { kind in
+            .clashProductModal(item: $importKind) { kind in
                 ConfigurationSourceImportAdapter(model: model, kind: kind, choosesKind: true,
                     finishImport: { importKind = nil }) { payload in
                         try Self.acceptImportedSource(payload, into: &draft, isEditing: editingProfileID != nil)
@@ -546,8 +546,8 @@ struct ConfigurationSourceUpdateConflict: ViewModifier {
 
     func body(content: Content) -> some View {
         content.confirmationDialog("Update Conflict", isPresented: $isPresented, titleVisibility: .visible) {
-            Button("Use Profile URL Rules", role: .destructive, action: replace)
-            Button("Cancel", role: .cancel) {}
+            Button("Use Profile URL Rules", action: replace)
+            Button("Cancel") {}
         } message: { Text(Self.message) }
     }
 
@@ -566,8 +566,8 @@ struct ConfigurationSourceUpdateConflictFor: ViewModifier {
         content.confirmationDialog("Update Conflict",
                                    isPresented: Binding(get: { id != nil }, set: { if !$0 { id = nil } }),
                                    titleVisibility: .visible, presenting: id) { presented in
-            Button("Use Profile URL Rules", role: .destructive) { replace(presented) }
-            Button("Cancel", role: .cancel) {}
+            Button("Use Profile URL Rules") { replace(presented) }
+            Button("Cancel") {}
         } message: { _ in Text(ConfigurationSourceUpdateConflict.message) }
     }
 }
@@ -835,14 +835,14 @@ struct ConfigurationSourceImportAdapter: View {
         .padding(.top, 14)
         .padding(.bottom, 2)
         .alert("Discard Changes?", isPresented: $confirmsTabDiscard) {
-            Button("Discard Changes", role: .destructive) {
+            Button("Discard Changes") {
                 nodeDraft.customRows = nodeDraft.openedWith
                 nodeDraft.pendingRenames = []
                 chainDraft.name = ""; chainDraft.entry = nil; chainDraft.exit = nil
                 chosenKind = pendingKind
                 pendingKind = nil
             }
-            Button("Keep Editing", role: .cancel) { pendingKind = nil }
+            Button("Keep Editing") { pendingKind = nil }
         } message: { Text("Switching tabs discards what you have not saved.") }
     }
     private func close() { if let finishImport { finishImport() } else { dismiss.closeModalOrDismiss() } }
@@ -1184,7 +1184,7 @@ struct ConfigurationSourceLibraryAdapter: View {
                    isPresented: Binding(get: { useOffer != nil && importKind == nil && !showsNewNode && !showsNewChain },
                                         set: { if !$0 { useOffer = nil } }),
                    presenting: useOffer) { offer in
-                Button(role: .cancel) { useOffer = nil } label: { Text(clash: NodeLibraryUseOffer.decline) }
+                Button { useOffer = nil } label: { Text(clash: NodeLibraryUseOffer.decline) }
                     .accessibilityIdentifier("configuration.library.use-offer.decline")
                 Button { use(offer) } label: { Text(clash: offer.accept) }
                     .accessibilityIdentifier("configuration.library.use-offer.accept")
@@ -1570,8 +1570,8 @@ private struct RuleAddPage: View {
                 }, initial: collectionPrefill)
         }
         .alert("Discard Changes?", isPresented: $confirmsDiscard) {
-            Button("Keep Editing", role: .cancel) { pendingDoor = nil }
-            Button("Discard Changes", role: .destructive) { if let next = pendingDoor { door = next }; pendingDoor = nil }
+            Button("Keep Editing") { pendingDoor = nil }
+            Button("Discard Changes") { if let next = pendingDoor { door = next }; pendingDoor = nil }
         } message: { Text("Switching tabs discards what you have not saved.") }
     }
 
@@ -2548,10 +2548,10 @@ private struct ConfigurationTowerRuleImportAdapter: View {
     var body: some View {
         ClashFeatureNavigationContainer {
             Form {
-                Section("Rule URL") { TextField("URL", text: $link, prompt: Text("https://…")).accessibilityIdentifier("configuration.rule.import.url").autocorrectionDisabled().textInputAutocapitalization(.never) }
-                Section("Name (Optional)") { TextField("Leave blank to use the file name", text: $name).accessibilityIdentifier("configuration.rule.import.name") }
-                Section { Text("Import Clash YAML rule schemes.").font(.footnote).foregroundStyle(.secondary) }
-                if let errorMessage { Text(verbatim: errorMessage).foregroundStyle(.orange) }
+                Section(header: Text("Rule URL")) { TextField("URL", text: $link, prompt: Text("https://…")).accessibilityIdentifier("configuration.rule.import.url").autocorrectionDisabled()Color.never }
+                Section(header: Text("Name (Optional)")) { TextField("Leave blank to use the file name", text: $name).accessibilityIdentifier("configuration.rule.import.name") }
+                Section { Text("Import Clash YAML rule schemes.").font(.footnote).foregroundColor(.secondary) }
+                if let errorMessage { Text(verbatim: errorMessage).foregroundColor(.orange) }
             }.disabled(busy).clashPageTitle("Import Rules")
             .clashToolbarUnlessInPanel {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: close).disabled(busy) }
@@ -2635,8 +2635,8 @@ struct ConfigurationChainEditor: View {
                 Text("Destination Website")
             } header: { Text("Connection Order") }
             if loadedGeneration == nil { ProgressView("Loading Nodes") }
-            else if choices.isEmpty { Text("Add nodes to Node Library first.").foregroundStyle(.secondary) }
-            if let errorMessage { Section { Text(verbatim: errorMessage).foregroundStyle(.orange) } }
+            else if choices.isEmpty { Text("Add nodes to Node Library first.").foregroundColor(.secondary) }
+            if let errorMessage { Section { Text(verbatim: errorMessage).foregroundColor(.orange) } }
             }
              
              
@@ -2681,12 +2681,12 @@ struct ConfigurationChainEditor: View {
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading) {
-                                        Text(verbatim: choice.hop.nodeName).foregroundStyle(.primary)
-                                        Text(verbatim: choice.sourceLabel).font(.caption).foregroundStyle(.secondary)
+                                        Text(verbatim: choice.hop.nodeName).foregroundColor(.primary)
+                                        Text(verbatim: choice.sourceLabel).font(.caption).foregroundColor(.secondary)
                                     }
                                     Spacer()
                                     Image(systemName: (pickingEntry == true ? entry : exit) == choice.hop ? ClashSymbol.checkmarkCircleFill.name : ClashSymbol.circle.name)
-                                        .foregroundStyle(.tint)
+                                        .foregroundColor(Color.accentColor)
                                 }.contentShape(Rectangle())
                             }.buttonStyle(.plain)
                         }
@@ -2703,12 +2703,12 @@ struct ConfigurationChainEditor: View {
     private func hopRow(_ title: String, hop: ConfigurationNodeChain.Hop?, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                Image(systemName: ClashSymbol.arrowDown.name).foregroundStyle(.secondary)
+                Image(systemName: ClashSymbol.arrowDown.name).foregroundColor(.secondary)
                 Text(ClashCopy.key(title))
                 Spacer()
                 if let hop { Text(verbatim: hop.nodeName).lineLimit(1).truncationMode(.middle) }
                 else { Text("Choose Node") }
-                Image(systemName: ClashSymbol.infoCircle.name).foregroundStyle(Color.blue)
+                Image(systemName: ClashSymbol.infoCircle.name).foregroundColor(Color.blue)
             }
         }.disabled(loadedGeneration == nil || choices.isEmpty)
     }
@@ -2770,7 +2770,7 @@ private struct ConfigurationChainDetail: View {
     @State private var errorMessage: String?
     private func chainHopLine(_ name: String) -> some View {
         HStack {
-            Image(systemName: ClashSymbol.arrowDown.name).foregroundStyle(.secondary)
+            Image(systemName: ClashSymbol.arrowDown.name).foregroundColor(.secondary)
             Text(verbatim: name).lineLimit(1).truncationMode(.middle)
         }
     }
@@ -2788,8 +2788,8 @@ private struct ConfigurationChainDetail: View {
                         Text("Destination Website")
                     } header: { Text("Connection Order") }
                 }
-                Section { Button("Delete Proxy Chain", role: .destructive) { deleteChain() } }
-                if let errorMessage { Text(verbatim: errorMessage).foregroundStyle(.orange) }
+                Section { Button("Delete Proxy Chain") { deleteChain() } }
+                if let errorMessage { Text(verbatim: errorMessage).foregroundColor(.orange) }
             }.disabled(busy)
             .clashPageTitle(ClashConfigurationSourceCopy.name(source), watchAs: "Proxy Chain")
             .clashToolbarUnlessInPanel {
@@ -2797,7 +2797,7 @@ private struct ConfigurationChainDetail: View {
                 ToolbarItem(placement: .primaryAction) { Button("Edit") { editing = true }.disabled(busy) }
             }
             .interactiveDismissDisabled(busy)
-            .clashProductModal(isPresented: $editing, role: .page) {
+            .clashProductModal(isPresented: $editing) {
                 ConfigurationChainEditor(model: model, existing: source, accept: { payload in
                     changed(try await model.saveConfigurationChain(.init(source), replacement: payload))
                 }, close: { editing = false })
@@ -2829,7 +2829,7 @@ struct ConfigurationNodeSourceEditor: View {
                 }
             } else if let errorMessage {
                 Form {
-                    Text(verbatim: errorMessage).foregroundStyle(.orange)
+                    Text(verbatim: errorMessage).foregroundColor(.orange)
                     Button("Retry") { Task { await load() } }
                     if ClashSheetSurface.coversOnThisSystem { ClashOpeningCancelButton() }
                 }
@@ -2907,7 +2907,7 @@ struct ConfigurationTowerManualRuleEditor: View {
                 }
             } else if let errorMessage {
                 Form {
-                    Text(verbatim: errorMessage).foregroundStyle(.orange)
+                    Text(verbatim: errorMessage).foregroundColor(.orange)
                     Button("Retry") { Task { await load() } }
                     Button("Close") { dismiss.closeModalOrDismiss() }
                 }
@@ -3438,7 +3438,7 @@ private struct ConfigurationDocumentBrowserAdapter: View {
                         self.editingNode = nil; editingIndex = nil
                     })
                     .safeAreaInset(edge: .bottom) {
-                        Button("Delete Node", role: .destructive) { remove(index) }.padding()
+                        Button("Delete Node") { remove(index) }.padding()
                     }
                 } else {
                     ClashConfigurationContentsView(title: .verbatim(title), sections: sections,
@@ -3611,9 +3611,9 @@ struct ConfigurationNodeScopeAdapter: View {
                                                     configurationName: configurationName, save: save, close: close)
                 } else if let error {
                     VStack(spacing: ClashTheme.Spacing.row) {
-                        Text(verbatim: error).foregroundStyle(.red)
+                        Text(verbatim: error).foregroundColor(.red)
                         if ClashSheetSurface.coversOnThisSystem {
-                            Button { close() } label: { Text(clash: .copy("Cancel")) }.buttonStyle(.bordered)
+                            Button { close() } label: { Text(clash: .copy("Cancel")) }.buttonStyle(CompatBorderedButtonStyle())
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -3668,7 +3668,7 @@ struct ConfigurationCollectionIdentitySections: View {
 
     var body: some View {
         Group {
-            Section("Source") { Text(clash: ClashConfigurationSourceCopy.name(entry.source)) }
+            Section(header: Text("Source")) { Text(clash: ClashConfigurationSourceCopy.name(entry.source)) }
             Section {
                 HStack { Text("Name"); Spacer(); Text(verbatim: entry.collection.name) }
                  
@@ -3763,9 +3763,9 @@ struct ConfigurationCollectionAdapter: View {
              
              
              
-            Section { Button("Edit Source") { editor = true }.buttonStyle(.plain).foregroundStyle(.primary) }
+            Section { Button("Edit Source") { editor = true }.buttonStyle(.plain).foregroundColor(.primary) }
                 .disabled(!entry.definitionIsEditable)
-            Section { Button("Delete Collection", role: .destructive) { deleting = true } }
+            Section { Button("Delete Collection") { deleting = true } }
                 .disabled(!entry.definitionIsEditable)
         }
         .clashDeleteConfirmation(entry.collection.name, isPresented: $deleting,
@@ -3874,13 +3874,13 @@ struct ConfigurationCollectionImportAdapter: View {
                 Section {
                     TextField("Name", text: $name)
                         .accessibilityIdentifier("configuration.rules.import.name")
-                    TextField("URL", text: $link).autocorrectionDisabled().textInputAutocapitalization(.never)
+                    TextField("URL", text: $link).autocorrectionDisabled()Color.never
                         .disabled(fileData != nil)
                         .accessibilityIdentifier("configuration.rules.import.url")
                     Button { pickingFile = true } label: {
                          
                         if let fileName { Text(verbatim: fileName) } else { Text("Choose File") }
-                    }.buttonStyle(.plain).foregroundStyle(.primary)
+                    }.buttonStyle(.plain).foregroundColor(.primary)
                     if fileData != nil { Button("Remove File") { fileData = nil; fileName = nil } }
                 }
                 Section {
@@ -3894,7 +3894,7 @@ struct ConfigurationCollectionImportAdapter: View {
                     }
                     .accessibilityIdentifier("configuration.rules.import.format")
                 }
-                if let error { Text(verbatim: error).foregroundStyle(.red) }
+                if let error { Text(verbatim: error).foregroundColor(.red) }
             }.disabled(busy)
                 .onChange(of: behavior) { if $0 == "classical" && format == "mrs" { format = "yaml" } }
                 .safeAreaInset(edge: .top, spacing: 0) { if let tabHeader { tabHeader(dirty).disabled(busy) } }

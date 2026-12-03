@@ -101,7 +101,7 @@ struct UDPFallbackSettingsView: View {
                     .accessibilityIdentifier("udp.fallback.coverage")
                     Text(verbatim: coverage.ruleText)
                         .font(.footnote.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 } footer: {
                     Text(clash: .copy(coverageFooter(coverage)))
                 }
@@ -170,14 +170,14 @@ struct UDPFallbackSettingsView: View {
                     if isSelected {
                         Image(systemName: ClashSymbol.checkmark.rawValue)
                             .font(.body)
-                            .foregroundStyle(.tint)
+                            .foregroundColor(Color.accentColor)
                     } else {
                         Color.clear
                     }
                 }
                 .frame(width: 20)
                 Text(clash: display ?? .copy(title ?? ""))
-                    .foregroundStyle(Color.primary)
+                    .foregroundColor(Color.primary)
                 Spacer(minLength: 0)
             }
             .frame(

@@ -68,7 +68,7 @@ public struct ClashMacSettingsFormContainer<Content: View>: View {
                 scopeSection
                 restoreSection
             }
-                .formStyle(.grouped)
+                Color.grouped
                 .environment(\.defaultMinListRowHeight, 0)
         } else {
             Form {
@@ -144,7 +144,7 @@ public struct ClashMacSettingsContainer<Content: View>: View {
         if ClashPlatformLayout.pageUsesSystemSettingsIdiom,
            #available(iOS 16.0, macOS 13.0, *) {
             Form(content: content)
-                .formStyle(.grouped)
+                Color.grouped
                 .environment(\.defaultMinListRowHeight, 0)
         } else {
             List(content: content)

@@ -743,7 +743,7 @@ struct ClashTVObservationNote: View {
                 ForEach(messages, id: \.self) { Text(verbatim: $0) }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .accessibilityElement(children: .combine)
         }
     }

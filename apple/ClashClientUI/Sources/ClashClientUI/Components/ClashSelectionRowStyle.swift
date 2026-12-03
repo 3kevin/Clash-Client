@@ -11,7 +11,7 @@ public extension View {
 #if os(macOS)
         self
             .buttonStyle(.plain)
-            .foregroundStyle(.primary)
+            .foregroundColor(.primary)
 #else
         self
 #endif

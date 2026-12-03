@@ -30,7 +30,7 @@ public struct ClashSectionCaption<Trailing: View>: View {
         HStack(alignment: .firstTextBaseline) {
             Text(clash: title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .textCase(.uppercase)
             Spacer(minLength: 8)
             trailing
@@ -60,7 +60,7 @@ public struct ClashSectionFooter: View {
     public var body: some View {
         Text(clash: text)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, ClashTheme.Spacing.compact)

@@ -44,7 +44,7 @@ struct EgressCard: View {
 
                 Text("Confirms the public address used by the active tunnel.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
         .accessibilityElement(children: .contain)
@@ -92,7 +92,7 @@ struct RuntimeCard: View {
                 if !runtime.memoryActionMessage.isEmpty {
                     Text(clash: .copy(runtime.memoryActionMessage))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .accessibilityIdentifier("overview.runtime.gc.status")
                 }
             }
@@ -110,11 +110,11 @@ struct RuntimeMetricRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: ClashTheme.Spacing.row) {
             Label { Text(clash: title) } icon: { Image(systemName: symbol.name).accessibilityHidden(true) }
-                .foregroundStyle(.primary)
+                .foregroundColor(.primary)
             Spacer(minLength: ClashTheme.Spacing.row)
             Text(clash: value)
                 .font(.system(.subheadline, design: .monospaced))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .multilineTextAlignment(.trailing)
                 .fixedSize(horizontal: false, vertical: true)
         }

@@ -522,7 +522,7 @@ struct ProxyNodeLibrarySections: View {
                     if let refusal = actions.removalRefusal {
                         Text(verbatim: refusal)
                             .font(.footnote)
-                            .foregroundStyle(.red)
+                            .foregroundColor(.red)
                             .textSelection(.enabled)
                             .accessibilityIdentifier("proxy-detail.remove.refusal")
                     }
@@ -535,7 +535,7 @@ struct ProxyNodeLibrarySections: View {
              
             if let built = facts.selfBuilt {
                 Section {
-                    Button(role: .destructive) {
+                    Button {
                         Task { await actions.delete(feedback: feedback, locale: locale) }
                     } label: {
                         Text(clash: .copy("Delete Node"))
@@ -545,7 +545,7 @@ struct ProxyNodeLibrarySections: View {
                     if let refusal = actions.deletionRefusal {
                         Text(verbatim: refusal)
                             .font(.footnote)
-                            .foregroundStyle(.red)
+                            .foregroundColor(.red)
                             .textSelection(.enabled)
                             .accessibilityIdentifier("proxy-detail.delete-node.refusal")
                     }
@@ -563,17 +563,17 @@ struct ProxyNodeLibrarySections: View {
         HStack(spacing: ClashTheme.Spacing.row) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: source.title)
-                    .foregroundStyle(.primary)
+                    .foregroundColor(.primary)
                     .lineLimit(1)
                 Text(verbatim: source.subtitle)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
             Image(systemName: ClashSymbol.chevronForward.name)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
+                .foregroundColor(Color(UIColor.tertiaryLabel))
                 .accessibilityHidden(true)
         }
         .contentShape(Rectangle())

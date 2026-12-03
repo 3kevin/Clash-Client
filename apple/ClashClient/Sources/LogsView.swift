@@ -388,8 +388,8 @@ struct LogsContent: View {
             .clashModalPresentation(.form)
         }
         .alert("Export This Log?", isPresented: $confirmsExport) {
-            Button("Export", role: .destructive) { performExport() }
-            Button("Cancel", role: .cancel) { confirmsExport = false }
+            Button("Export") { performExport() }
+            Button("Cancel") { confirmsExport = false }
         } message: {
             exportConfirmationMessage
         }
@@ -404,7 +404,7 @@ struct LogsContent: View {
                 }
             )
         ) {
-            Button("OK", role: .cancel) {
+            Button("OK") {
                 exportError = ""
             }
         } message: {

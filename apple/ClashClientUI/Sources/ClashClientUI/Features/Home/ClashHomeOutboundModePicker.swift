@@ -153,7 +153,7 @@ struct ClashHomeOutboundModePicker<Icon: View>: View {
          
          
          
-        .background {
+        .compatBackground {
             ClashHomeModeSelection(shape: selection)
                 .matchedGeometryEffect(id: lensAt, in: segments, isSource: false)
         }
@@ -540,7 +540,7 @@ private struct ClashHomeOutboundModePlainButtons<Icon: View>: View {
              
              
              
-            base.buttonStyle(.borderless)
+            base.buttonStyle(CompatBorderlessButtonStyle())
                 .tint(.primary)
                 .contentShape(Capsule())
         }
@@ -564,7 +564,7 @@ private struct ClashNotFocusable: ViewModifier {
 private struct ClashCapsuleButtonShape: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 15.0, macOS 14.0, tvOS 15.0, *) {
-            content.buttonBorderShape(.capsule)
+            contentColor.capsule
         } else {
             content
         }
