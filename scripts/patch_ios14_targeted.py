@@ -208,3 +208,24 @@ replace_in("apple/ClashClientUI/Sources/ClashClientUI/Components/ClashSelectionM
     (".foregroundColor(tint.map(AnyShapeStyle.init) ?? Color.tint)",
      ".foregroundColor(tint ?? Color.tint)"),
 ])
+
+
+# --- batch 2 ---
+replace_in("apple/ClashClientUI/Sources/ClashClientUI/Components/ClashMacSettingsRow.swift", [
+    ("TextField(placeholder, text: $text)", "TextField(prompt, text: $text)"),
+])
+replace_in("apple/ClashClientUI/Sources/ClashClientUI/Navigation/ClashRootSidebarRow.swift", [
+    ("contentStyle: AnyShapeStyle {", "contentStyle: Color {"),
+    (": AnyShapeStyle {", ": Color {"),
+])
+for d2 in dirs:
+    for f2 in d2.rglob("*.swift"):
+        if f2.name in SKIP:
+            continue
+        s2 = f2.read_text(encoding="utf-8")
+        o2 = s2
+        s2 = s2.replace(".map(AnyShapeStyle.init) ?? Color.tint", "?? Color.tint")
+        s2 = s2.replace(".map(Color.init) ?? Color.tint", "?? Color.tint")
+        if s2 != o2:
+            f2.write_text(s2, encoding="utf-8", newline="\n")
+            changed.append(str(f2) + " (anystyle-map)")
