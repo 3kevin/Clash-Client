@@ -77,7 +77,7 @@ for d in dirs:
         s = unwrap(s, ".controlGroupStyle(", mode="drop")
         s = unwrap(s, ".dynamicTypeSize(", mode="drop")
         s = unwrap(s, ".textInputAutocapitalization(", mode="drop")
-        s = s.replace("\n                .disabled(", "\n                .keyboardType(.default)\n                .disabled(", 1) if False else None
+
         s = unwrap(s, ".listRowSeparator(", mode="drop")
         s = s.replace(".safeAreaInset(", ".compatSafeAreaInset(")
         s = s.replace(".interactiveDismissDisabled(", ".compatInteractiveDismissDisabled(")
