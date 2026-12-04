@@ -279,8 +279,8 @@ public struct CompatFocusState<Value: Hashable & CompatFocusDefault> {
 }
 
 extension View {
-    public func compatFocused(_ binding: FocusState<Bool>.Binding) -> some View { self }
-    public func focused<Value>(_ binding: CompatFocusState<Value>.Binding, equals value: Value) -> some View { self }
+    public func compatFocused(_ binding: CompatFocusState<Bool>.Binding) -> some View { self }
+    public func compatFocused<Value>(_ binding: CompatFocusState<Value>.Binding, equals value: Value) -> some View { self }
 }
 
 // MARK: - LabeledContent (iOS 16+)
