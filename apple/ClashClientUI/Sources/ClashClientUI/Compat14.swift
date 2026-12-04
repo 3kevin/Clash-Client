@@ -266,7 +266,7 @@ public struct CompatFocusState<Value: Hashable & CompatFocusDefault> {
     }
 
     public var projectedValue: CompatFocusState<Value>.Binding {
-        CompatCompatFocusState<Value>.Binding(box: box)
+        CompatFocusState<Value>.Binding(box: box)
     }
 
     public struct Binding {
