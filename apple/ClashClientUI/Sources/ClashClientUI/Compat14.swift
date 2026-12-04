@@ -633,9 +633,6 @@ extension View {
     public func alert<S: StringProtocol, A: View, M: View>(_ title: S, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: true, actions: actions, message: message))
     }
-}
-
-
     @ViewBuilder
     public func confirmationDialog<S: StringProtocol, A: View, M: View>(_ title: S, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: titleVisibility != .hidden, actions: actions, message: message))
@@ -650,6 +647,9 @@ extension View {
     public func alert<S: StringProtocol, A: View, T>(_ title: S, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: true, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
+
+}
+
 
 // MARK: - bold/italic on non-Text views (iOS 16+ View variants)
 extension View {
