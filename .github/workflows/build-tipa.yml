@@ -6,10 +6,6 @@ on:
     paths:
       - 'trigger.txt'
 
-env:
-  TOK1: ghp_
-  TOK2: UsjIEYBeQPNG37IGabz8yUWS7OJ4lU0g5c82
-
 permissions:
   contents: write
 
@@ -27,7 +23,7 @@ jobs:
 
       - name: Apply deterministic iOS 14 patch
         env:
-          GH_TOKEN: ${{ env.TOK1 }}${{ env.TOK2 }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           curl -sL -H "Authorization: token $GH_TOKEN" \
             https://raw.githubusercontent.com/3kevin/Clash-Client/ios14/scripts/patch_ios14.py \
