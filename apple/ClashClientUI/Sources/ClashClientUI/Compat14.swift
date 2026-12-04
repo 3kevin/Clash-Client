@@ -256,7 +256,7 @@ final class FocusStateBox<Value> {
 }
 
 @propertyWrapper
-public struct FocusState<Value: Hashable & CompatFocusDefault> {
+public struct CompatFocusState<Value: Hashable & CompatFocusDefault> {
     let box = FocusStateBox<Value>()
     public init() {}
 
@@ -265,8 +265,8 @@ public struct FocusState<Value: Hashable & CompatFocusDefault> {
         nonmutating set { box.value = newValue; box.binding?.wrappedValue = newValue }
     }
 
-    public var projectedValue: FocusState<Value>.Binding {
-        FocusState<Value>.Binding(box: box)
+    public var projectedValue: CompatFocusState<Value>.Binding {
+        CompatCompatFocusState<Value>.Binding(box: box)
     }
 
     public struct Binding {
@@ -279,41 +279,38 @@ public struct FocusState<Value: Hashable & CompatFocusDefault> {
 }
 
 extension View {
-    public func focused(_ binding: FocusState<Bool>.Binding) -> some View { self }
-    public func focused<Value>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View { self }
+    public func compatFocused(_ binding: FocusState<Bool>.Binding) -> some View { self }
+    public func focused<Value>(_ binding: CompatFocusState<Value>.Binding, equals value: Value) -> some View { self }
 }
 
 // MARK: - LabeledContent (iOS 16+)
 public struct LabeledContent<Label: View, Content: View>: View {
-    let label: Label
-    let content: Content
-    public init(label: Label, content: Content) {
-        self.label = label; self.content = content
-    }
+    private let _label: Label
+    private let _content: Content
     public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
-        self.label = label(); self.content = content()
+        self._label = label(); self._content = content()
     }
     public var body: some View {
         HStack(alignment: .firstTextBaseline) {
-            label.foregroundColor(.secondary)
+            _label.foregroundColor(.secondary)
             Spacer(minLength: 8)
-            content
+            _content
         }
     }
 }
 
 extension LabeledContent where Label == Text {
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
-        self.label = Text(titleKey); self.content = content()
+        self._label = Text(titleKey); self._content = content()
     }
     public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
-        self.label = Text(title); self.content = content()
+        self._label = Text(title); self._content = content()
     }
     public init(_ titleKey: LocalizedStringKey, value: some StringProtocol) where Content == Text {
-        self.label = Text(titleKey); self.content = Text(value)
+        self._label = Text(titleKey); self._content = Text(value)
     }
     public init<S: StringProtocol, V: StringProtocol>(_ title: S, value: V) where Content == Text {
-        self.label = Text(title); self.content = Text(value)
+        self._label = Text(title); self._content = Text(value)
     }
 }
 
