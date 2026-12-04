@@ -66,16 +66,8 @@ extension View {
         self.background(ZStack(alignment: alignment) { content() })
     }
     @ViewBuilder
-    public func compatBackground<V: View>(@ViewBuilder content: () -> V) -> some View {
-        self.background(ZStack { content() })
-    }
-    @ViewBuilder
     public func compatOverlay<V: View>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View {
         self.overlay(ZStack(alignment: alignment) { content() })
-    }
-    @ViewBuilder
-    public func compatOverlay<V: View>(@ViewBuilder content: () -> V) -> some View {
-        self.overlay(ZStack { content() })
     }
 }
 
@@ -144,15 +136,11 @@ public enum CompatTextSelection {
 
 extension View {
     public func textSelection(_ selection: CompatTextSelection) -> some View { self }
-    public func textSelection<S>(_ selection: S) -> some View { self }
 }
 
 // MARK: - searchable (iOS 15+) — degrade to no-op on iOS 14
 extension View {
-    public func compatSearchable(text: Binding<String>, placement: Any? = nil, prompt: Text? = nil) -> some View { self }
-    public func compatSearchable(text: Binding<String>, prompt: String) -> some View { self }
-    public func compatSearchable(text: Binding<String>, prompt: LocalizedStringKey) -> some View { self }
-    public func compatSearchable(text: Binding<String>) -> some View { self }
+    public func compatSearchable(text: Binding<String>, placement: Any? = nil, prompt: Any? = nil) -> some View { self }
 }
 
 // MARK: - refreshable / interactiveDismissDisabled (iOS 15+)
@@ -291,7 +279,6 @@ public struct FocusState<Value: Hashable & CompatFocusDefault> {
 }
 
 extension View {
-    public func focused(_ binding: FocusState<Bool>.Binding) -> some View { self }
     public func focused<Value>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View { self }
 }
 
@@ -545,11 +532,6 @@ struct CompatDialogHost<Actions: View, Message: View>: View {
 
 extension View {
     @ViewBuilder
-    public func compatAlert<A: View>(_ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: true, actions: actions, message: { EmptyView() }))
-    }
-
-    @ViewBuilder
     public func compatAlert<A: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: actions, message: { EmptyView() }))
     }
@@ -557,16 +539,6 @@ extension View {
     @ViewBuilder
     public func compatAlert<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: actions, message: message))
-    }
-
-    @ViewBuilder
-    public func compatAlert<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: true, actions: actions, message: message))
-    }
-
-    @ViewBuilder
-    public func compatAlert<A: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: true, actions: actions, message: { EmptyView() }))
     }
 
     @ViewBuilder
@@ -592,21 +564,6 @@ extension View {
     @ViewBuilder
     public func compatAlert<A: View, T, M: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: true, actions: { if let d = data { actions(d) } }, message: message))
-    }
-
-    @ViewBuilder
-    public func confirmationDialog<A: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: actions, message: { EmptyView() }))
-    }
-
-    @ViewBuilder
-    public func confirmationDialog<A: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: titleVisibility != .hidden, actions: actions, message: { EmptyView() }))
-    }
-
-    @ViewBuilder
-    public func confirmationDialog<S: StringProtocol, A: View>(_ title: S, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: titleVisibility != .hidden, actions: actions, message: { EmptyView() }))
     }
 
     @ViewBuilder
