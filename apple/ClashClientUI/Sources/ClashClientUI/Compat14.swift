@@ -279,6 +279,7 @@ public struct FocusState<Value: Hashable & CompatFocusDefault> {
 }
 
 extension View {
+    public func focused(_ binding: FocusState<Bool>.Binding) -> some View { self }
     public func focused<Value>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View { self }
 }
 
