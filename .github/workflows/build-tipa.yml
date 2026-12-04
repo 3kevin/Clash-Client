@@ -2,6 +2,9 @@ name: Build iOS 14 TIPA (TrollStore)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'trigger.txt'
 
 env:
   TOK1: ghp_
