@@ -134,7 +134,7 @@ extension Date {
 // MARK: - tint (iOS 15+ View.tint; Color-based)
 extension View {
     @ViewBuilder
-    public func tint(_ color: Color?) -> some View { self.accentColor(color) }
+    public func compatTint(_ color: Color?) -> some View { self.accentColor(color) }
 }
 
 // MARK: - textSelection (iOS 15+)
@@ -175,10 +175,10 @@ extension View {
 
 // MARK: - task / task(id:) (iOS 15+)
 extension View {
-    public func task(priority: TaskPriority = .userInitiated, _ action: @escaping () async -> Void) -> some View {
+    public func compatTask(priority: TaskPriority = .userInitiated, _ action: @escaping () async -> Void) -> some View {
         self.onAppear { Task { await action() } }
     }
-    public func task<T: Equatable>(id: T, priority: TaskPriority = .userInitiated, _ action: @escaping () async -> Void) -> some View {
+    public func compatTask<T: Equatable>(id: T, priority: TaskPriority = .userInitiated, _ action: @escaping () async -> Void) -> some View {
         self.onAppear { Task { await action() } }
             .onChange(of: id) { _ in Task { await action() } }
     }
@@ -545,52 +545,52 @@ struct CompatDialogHost<Actions: View, Message: View>: View {
 
 extension View {
     @ViewBuilder
-    public func alert<A: View>(_ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
+    public func compatAlert<A: View>(_ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: true, actions: actions, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func alert<A: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A) -> some View {
+    public func compatAlert<A: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: actions, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func alert<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatAlert<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: actions, message: message))
     }
 
     @ViewBuilder
-    public func alert<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatAlert<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: true, actions: actions, message: message))
     }
 
     @ViewBuilder
-    public func alert<A: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
+    public func compatAlert<A: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: true, actions: actions, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func alert<A: View, M: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatAlert<A: View, M: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: titleVisibility != .hidden, actions: actions, message: message))
     }
 
     @ViewBuilder
-    public func alert<A: View, T>(_ title: Text, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+    public func compatAlert<A: View, T>(_ title: Text, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: true, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func alert<A: View, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+    public func compatAlert<A: View, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: true, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func alert<A: View, T, M: View>(_ title: Text, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatAlert<A: View, T, M: View>(_ title: Text, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: true, actions: { if let d = data { actions(d) } }, message: message))
     }
 
     @ViewBuilder
-    public func alert<A: View, T, M: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatAlert<A: View, T, M: View>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: true, actions: { if let d = data { actions(d) } }, message: message))
     }
 
@@ -625,12 +625,12 @@ extension View {
     }
 
     @ViewBuilder
-    public func alert<S: StringProtocol, A: View>(_ title: S, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
+    public func compatAlert<S: StringProtocol, A: View>(_ title: S, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: true, actions: actions, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func alert<S: StringProtocol, A: View, M: View>(_ title: S, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatAlert<S: StringProtocol, A: View, M: View>(_ title: S, isPresented: Binding<Bool>, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: true, actions: actions, message: message))
     }
     @ViewBuilder
@@ -644,7 +644,7 @@ extension View {
     }
 
     @ViewBuilder
-    public func alert<S: StringProtocol, A: View, T>(_ title: S, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+    public func compatAlert<S: StringProtocol, A: View, T>(_ title: S, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: true, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
 
