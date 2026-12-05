@@ -1,4 +1,5 @@
 import Foundation
+import ClashClientUI
 
 struct ProxyProtocolDetailRow: Equatable, Identifiable, Sendable {
     enum Kind: Equatable, Sendable {
