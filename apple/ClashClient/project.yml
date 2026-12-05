@@ -41,7 +41,6 @@ targets:
     productName: Clash
     sources:
     - path: Sources
-    - path: Sources/Compat14.swift
       excludes:
       - Mac
       - TV
