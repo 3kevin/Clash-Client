@@ -568,17 +568,17 @@ extension View {
     }
 
     @ViewBuilder
-    public func confirmationDialog<A: View, T>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+    public func compatConfirmationDialog<A: View, T>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func confirmationDialog<A: View, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+    public func compatConfirmationDialog<A: View, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: titleVisibility != .hidden, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
 
     @ViewBuilder
-    public func confirmationDialog<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatConfirmationDialog<A: View, M: View>(_ title: Text, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: title, showTitle: titleVisibility != .hidden, actions: actions, message: message))
     }
 
@@ -592,12 +592,12 @@ extension View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: true, actions: actions, message: message))
     }
     @ViewBuilder
-    public func confirmationDialog<S: StringProtocol, A: View, M: View>(_ title: S, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
+    public func compatConfirmationDialog<S: StringProtocol, A: View, M: View>(_ title: S, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, @ViewBuilder actions: @escaping () -> A, @ViewBuilder message: @escaping () -> M) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: titleVisibility != .hidden, actions: actions, message: message))
     }
 
     @ViewBuilder
-    public func confirmationDialog<S: StringProtocol, A: View, T>(_ title: S, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+    public func compatConfirmationDialog<S: StringProtocol, A: View, T>(_ title: S, isPresented: Binding<Bool>, titleVisibility: CompatVisibility = .automatic, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(String(title)), showTitle: titleVisibility != .hidden, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
 
