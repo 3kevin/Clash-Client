@@ -1,4 +1,5 @@
 import Foundation
+import ClashClientUI
 
 struct SubscriptionInfo: Codable, Equatable {
     var upload: Int64
