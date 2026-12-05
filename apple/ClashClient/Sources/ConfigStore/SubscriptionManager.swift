@@ -1,5 +1,6 @@
 import Foundation
 import ClashClientKit
+import ClashClientUI
 
 struct FetchedConfig {
     let yaml: String
