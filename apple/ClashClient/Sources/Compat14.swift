@@ -552,15 +552,7 @@ extension View {
     @ViewBuilder
     public func compatAlert<A: View, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
 
-    @ViewBuilder
-    public func compatAlert<A: View, M: View, T: Error>(isPresented: Binding<Bool>, error: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping (T) -> M) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text("Error"), showTitle: false, actions: { if let d = error { actions(d) } }, message: { if let d = error { message(d) } }))
-    }
 
-    @ViewBuilder
-    public func compatAlert<A: View, T: Error>(isPresented: Binding<Bool>, error: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
-        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text("Error"), showTitle: false, actions: { if let d = error { actions(d) } }, message: { EmptyView() }))
-    }
 
         self.overlay(CompatDialogHost(isPresented: isPresented, title: Text(titleKey), showTitle: true, actions: { if let d = data { actions(d) } }, message: { EmptyView() }))
     }
@@ -616,6 +608,19 @@ extension View {
 
 }
 
+
+
+// MARK: - compatAlert with error parameter
+extension View {
+    @ViewBuilder
+    public func compatAlert<A: View, M: View, T: Error>(isPresented: Binding<Bool>, error: T?, @ViewBuilder actions: @escaping (T) -> A, @ViewBuilder message: @escaping (T) -> M) -> some View {
+        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text("Error"), showTitle: false, actions: { if let d = error { actions(d) } }, message: { if let d = error { message(d) } }))
+    }
+    @ViewBuilder
+    public func compatAlert<A: View, T: Error>(isPresented: Binding<Bool>, error: T?, @ViewBuilder actions: @escaping (T) -> A) -> some View {
+        self.overlay(CompatDialogHost(isPresented: isPresented, title: Text("Error"), showTitle: false, actions: { if let d = error { actions(d) } }, message: { EmptyView() }))
+    }
+}
 
 // MARK: - bold/italic on non-Text views (iOS 16+ View variants)
 extension View {
