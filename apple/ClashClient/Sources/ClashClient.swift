@@ -1,6 +1,7 @@
 import Foundation
 import Clash
 import NetworkExtension
+import ClashClientUI
 
 struct ClashCommandHello: Decodable, Equatable {
     let schemaVersion: Int32
