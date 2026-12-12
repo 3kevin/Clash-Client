@@ -676,4 +676,142 @@ extension EnvironmentValues {
     }
 }
 
+
+// MARK: - Same-name shims for remaining iOS 15+ APIs (no rename needed)
+extension View {
+    // task(name:priority:file:line:_:) — iOS 15+
+    public func task(name: String? = nil, priority: TaskPriority? = nil, file: StaticString = #file, line: UInt = #line, _ action: @escaping @Sendable () async -> Void) -> some View {
+        self.onAppear { Task { await action() } }
+    }
+
+    // onSubmit(of:_:) — iOS 15+
+    public func onSubmit(of triggers: SomeCompatSubmitTriggers = .text, _ action: @escaping () -> Void) -> some View {
+        self
+    }
+
+    // refreshable(action:) — iOS 15+
+    public func refreshable(action: @escaping () async -> Void) -> some View {
+        self
+    }
+
+    // swipeActions(edge:allowsFullSwipe:content:) — iOS 15+
+    public func swipeActions<V: View>(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, @ViewBuilder actions: () -> V) -> some View {
+        self
+    }
+
+    // background(_:ignoresSafeAreaEdges:) — iOS 15+
+    public func background<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
+        self.background(ZStack { Color.clear.fill(style) }.ignoresSafeArea())
+    }
+
+    // controlGroupStyle — iOS 15+
+    public func controlGroupStyle<S: ControlGroupStyle>(_ style: S) -> some View { self }
+
+    // symbolRenderingMode — iOS 15+
+    public func symbolRenderingMode(_ mode: SymbolRenderingMode?) -> some View { self }
+}
+
+// ControlGroupStyle protocol shim — iOS 15+
+public protocol ControlGroupStyle {}
+
+// SymbolRenderingMode shim — iOS 15+
+public struct SymbolRenderingMode {
+    public static let monochrome = SymbolRenderingMode()
+    public static let hierarchical = SymbolRenderingMode()
+    public static let palette = SymbolRenderingMode()
+    public static let multicolor = SymbolRenderingMode()
+}
+
+// Button role init — iOS 15+
+extension Button where Label == Text {
+    public init(role: CompatButtonRole?, action: @escaping () -> Void, @ViewBuilder label: () -> Text) {
+        self.init(action: action, label: label)
+    }
+    public init(_ title: String, role: CompatButtonRole?, action: @escaping () -> Void) {
+        self.init(title, action: action)
+    }
+    public init(_ titleKey: LocalizedStringKey, role: CompatButtonRole?, action: @escaping () -> Void) {
+        self.init(titleKey, action: action)
+    }
+}
+
+// CompatButtonRole — iOS 15+ ButtonRole
+public enum CompatButtonRole {
+    case destructive
+    case cancel
+}
+
+// Material bar — iOS 15+
+extension ShapeStyle where Self == Color {
+    public static var bar: Color { Color(UIColor.systemBackground) }
+}
+
+// FormatStyle / Date.FormatStyle — iOS 15+
+extension Date {
+    public func formatted(date: CompatDateFormatStyle, time: CompatTimeFormatStyle) -> String {
+        let formatter = DateFormatter()
+        switch date {
+        case .numeric: formatter.dateStyle = .short
+        case .abbreviated: formatter.dateStyle = .medium
+        case .long: formatter.dateStyle = .long
+        case .complete: formatter.dateStyle = .full
+        }
+        switch time {
+        case .omitted: formatter.timeStyle = .none
+        case .shortened: formatter.timeStyle = .short
+        case .short: formatter.timeStyle = .short
+        case .standard: formatter.timeStyle = .medium
+        case .medium: formatter.timeStyle = .medium
+        case .complete: formatter.timeStyle = .long
+        }
+        return formatter.string(from: self)
+    }
+}
+
+// Number.formatted(.number.locale(...)) — iOS 15+
+extension Int {
+    public func formatted(_ style: CompatNumberStyle) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.locale = Locale.current
+        return formatter.string(from: NSNumber(value: self)) ?? String(self)
+    }
+}
+extension Double {
+    public func formatted(_ style: CompatNumberStyle) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.locale = Locale.current
+        return formatter.string(from: NSNumber(value: self)) ?? String(self)
+    }
+}
+
+public struct CompatNumberStyle {
+    public static var number: CompatNumberStyle { CompatNumberStyle() }
+    public func locale(_ locale: Locale) -> CompatNumberStyle { self }
+}
+
+// Section("...") { } — iOS 15+
+extension Section where Parent == EmptyView, Footer == EmptyView {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Parent == Text {
+        self.init(header: Text(titleKey), content: content)
+    }
+    public init(_ title: String, @ViewBuilder content: () -> Content) where Parent == Text {
+        self.init(header: Text(title), content: content)
+    }
+}
+
+// String.pointsOfInterest — iOS 15+
+extension String {
+    public static var pointsOfInterest: String { "pointsOfInterest" }
+}
+
+// ControlGroupStyle.navigation — iOS 15+
+extension ControlGroupStyle where Self == CompatNavigationControlGroupStyle {
+    public static var navigation: CompatNavigationControlGroupStyle { CompatNavigationControlGroupStyle() }
+}
+public struct CompatNavigationControlGroupStyle: ControlGroupStyle {}
+
+// dynamicTypeSize subscript(dynamicMember:) — the shim already handles this
+
 #endif
